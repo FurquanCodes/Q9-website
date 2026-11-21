@@ -97,11 +97,10 @@ export function ProductsShowcase() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`rounded-xl px-4 sm:px-6 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? "bg-[#ea580c] dark:bg-[#ff7a00] !text-white shadow-sm font-bold"
-                        : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.04]"
-                    }`}
+                    className={`rounded-xl px-4 sm:px-6 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${isActive
+                      ? "bg-[#ea580c] dark:bg-[#ff7a00] !text-white shadow-sm font-bold"
+                      : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.04]"
+                      }`}
                   >
                     {cat}
                   </button>
@@ -115,7 +114,7 @@ export function ProductsShowcase() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {filteredProducts.map((product, idx) => (
             <Reveal key={product.id} delay={0.08 * (idx + 1)}>
-              <div className="flex flex-col justify-between h-full p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ff7a00]/40 transition-all duration-300">
+              <div className="flex flex-col justify-between h-full p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ea580c]/50 dark:hover:border-[#ff7a00]/50 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
                 <div>
                   {/* Top Bar: Icon + Category + Platforms */}
                   <div className="flex items-center justify-between mb-5">

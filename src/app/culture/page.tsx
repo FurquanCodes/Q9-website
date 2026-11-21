@@ -46,9 +46,9 @@ export default function CulturePage() {
       bg: "bg-amber-500/10 border-amber-500/30",
     },
     {
-      icon: <Users className="h-6 w-6 text-zinc-200" />,
-      glow: "rgba(255, 255, 255, 0.12)",
-      bg: "bg-white/[0.06] border-white/20",
+      icon: <Users className="h-6 w-6 text-blue-600 dark:text-blue-400" />,
+      glow: "rgba(37, 99, 235, 0.18)",
+      bg: "bg-blue-500/10 border-blue-500/20",
     },
     {
       icon: <GraduationCap className="h-6 w-6 text-emerald-400" />,

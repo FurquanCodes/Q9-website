@@ -47,6 +47,10 @@ export function SpotlightCard({
     setOpacity(0);
   };
 
+  const resolvedSpotlight = spotlightColor.includes("255, 255, 255")
+    ? "rgba(234, 88, 12, 0.14)"
+    : spotlightColor;
+
   return (
     <div
       ref={divRef}
@@ -56,17 +60,17 @@ export function SpotlightCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "q9-card group relative overflow-hidden rounded-[22px] border border-slate-200/80 dark:border-[rgba(255,255,255,0.08)] bg-white dark:bg-[#13151f]/85 p-7 sm:p-8 dark:backdrop-blur-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] dark:shadow-2xl transition-all duration-300",
+        "q9-card group relative overflow-hidden rounded-[22px] border border-slate-200/90 dark:border-[rgba(255,255,255,0.08)] bg-white dark:bg-[#13151f]/85 p-7 sm:p-8 dark:backdrop-blur-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.06)] dark:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#ea580c]/50 dark:hover:border-[#ff7a00]/50",
         className
       )}
       {...props}
     >
-      {/* Dynamic Cursor-following Spotlight Gradient */}
+      {/* Dynamic Cursor-following Spotlight Gradient (Optimized for both Light & Dark modes) */}
       <div
         className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           opacity,
-          background: `radial-gradient(400px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 75%)`,
+          background: `radial-gradient(420px circle at ${position.x}px ${position.y}px, ${resolvedSpotlight}, transparent 75%)`,
         }}
         aria-hidden="true"
       />
@@ -76,7 +80,7 @@ export function SpotlightCard({
         className="pointer-events-none absolute -inset-px rounded-[22px] border border-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           opacity,
-          background: `radial-gradient(300px circle at ${position.x}px ${position.y}px, rgba(255, 140, 26, 0.4), transparent 70%) border-box`,
+          background: `radial-gradient(320px circle at ${position.x}px ${position.y}px, rgba(234, 88, 12, 0.5), transparent 70%) border-box`,
           WebkitMask:
             "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor",

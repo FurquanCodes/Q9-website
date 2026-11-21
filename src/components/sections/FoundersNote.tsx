@@ -30,7 +30,7 @@ export function FoundersNote() {
     <Section id="founders-note" variant="alt" className="py-20 lg:py-24">
       <Container>
         <Reveal>
-          <div className="relative mx-auto max-w-4xl rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] p-8 sm:p-12 lg:p-14 shadow-sm">
+          <div className="relative mx-auto max-w-4xl rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] p-8 sm:p-12 lg:p-14 shadow-sm hover:border-[#ea580c]/40 dark:hover:border-[#ff7a00]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
             <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
               {/* Founder Avatar & Credentials */}
               <div className="shrink-0 flex flex-col items-center sm:items-start lg:items-center text-center">

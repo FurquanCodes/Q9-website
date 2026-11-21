@@ -48,7 +48,7 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
 
   return (
     <div
-      className={`group relative h-[430px] sm:h-[460px] lg:h-[480px] w-full overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${shapeClasses} ${themeClasses}`}
+      className={`group relative h-[430px] sm:h-[460px] lg:h-[480px] w-full overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-orange-400/80 dark:hover:border-[#ff7a00]/70 ${shapeClasses} ${themeClasses}`}
     >
       {/* Top Floating Action: LinkedIn Button */}
       <a
@@ -97,15 +97,15 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
         </div>
       )}
 
-      {/* Integrated Bottom Vignette & Typography (Matching Template) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end bg-gradient-to-t from-black/95 via-black/65 via-45% to-transparent p-5 sm:p-6 pt-24 text-left transition-all duration-300">
-        {/* Name (Bold White like template) */}
-        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md">
+      {/* Integrated Bottom Vignette & Typography */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end bg-gradient-to-t from-slate-950/95 via-slate-950/75 via-50% to-transparent p-5 sm:p-6 pt-24 text-left transition-all duration-300">
+        {/* Name (Bold White in both themes) */}
+        <h3 className="text-xl sm:text-2xl font-extrabold !text-white tracking-tight drop-shadow-md">
           {member.name}
         </h3>
 
-        {/* Role (Readable white/off-white subtitle like template) */}
-        <p className="mt-0.5 text-xs sm:text-sm font-medium text-white/90 drop-shadow-sm">
+        {/* Role (Readable white subtitle) */}
+        <p className="mt-0.5 text-xs sm:text-sm font-medium !text-white/95 drop-shadow-sm">
           {member.role}
         </p>
 
@@ -117,7 +117,7 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
         {/* Narrative Bio & Specialties (Smoothly revealed on hover) */}
         <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-400 ease-in-out">
           <div className="overflow-hidden">
-            <p className="mt-2.5 text-xs text-white/90 leading-relaxed font-light line-clamp-3">
+            <p className="mt-2.5 text-xs !text-white/95 leading-relaxed font-light line-clamp-3">
               {member.bio}
             </p>
 
@@ -125,7 +125,7 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
               {member.specialties.map((spec) => (
                 <span
                   key={spec}
-                  className="rounded-full bg-white/20 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[10px] font-medium text-white shadow-sm"
+                  className="rounded-full bg-white/20 backdrop-blur-md border border-white/25 px-2.5 py-0.5 text-[10px] font-medium !text-white shadow-sm"
                 >
                   {spec}
                 </span>

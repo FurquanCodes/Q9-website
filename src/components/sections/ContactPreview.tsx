@@ -43,7 +43,7 @@ export function ContactPreview() {
               href={`mailto:${site.email}`}
               className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] rounded-2xl group"
             >
-              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ff7a00]/40 transition-all duration-200">
+              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ea580c]/50 dark:hover:border-[#ff7a00]/50 hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-[#ea580c] dark:text-[#ff8c1a] mb-5">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </div>
@@ -66,7 +66,7 @@ export function ContactPreview() {
               href={`tel:${site.phoneTel}`}
               className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffaa00] rounded-2xl group"
             >
-              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ffaa00]/40 transition-all duration-200">
+              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-amber-500/50 dark:hover:border-[#ffaa00]/50 hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 border border-amber-500/20 text-[#d97706] dark:text-[#ffaa00] mb-5">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </div>
@@ -91,7 +91,7 @@ export function ContactPreview() {
               rel="noopener noreferrer"
               className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-2xl group"
             >
-              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-emerald-500/40 transition-all duration-200">
+              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-emerald-500/50 dark:hover:border-emerald-400/50 hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 mb-5">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
@@ -116,7 +116,7 @@ export function ContactPreview() {
               rel="noopener noreferrer"
               className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-2xl group"
             >
-              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-blue-500/40 transition-all duration-200">
+              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-blue-500/50 dark:hover:border-blue-400/50 hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 mb-5">
                   <LinkedinIcon className="h-5 w-5" />
                 </div>

@@ -51,7 +51,7 @@ export function CollaborationSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {principles.map((item, idx) => (
             <Reveal key={item.title} delay={0.1 * (idx + 1)}>
-              <div className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ff7a00]/40 transition-all duration-300">
+              <div className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ea580c]/50 dark:hover:border-[#ff7a00]/50 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
                 <div className={`flex h-12 w-12 items-center justify-center rounded-xl border mb-5 ${item.iconBg}`}>
                   {item.icon}
                 </div>

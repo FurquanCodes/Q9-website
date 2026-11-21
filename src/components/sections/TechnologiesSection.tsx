@@ -53,7 +53,7 @@ export function TechnologiesSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {techStacks.map((stack, idx) => (
             <Reveal key={stack.title} delay={0.1 * (idx + 1)}>
-              <div className="flex flex-col justify-between h-full p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ff7a00]/40 transition-all duration-300">
+              <div className="flex flex-col justify-between h-full p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ea580c]/50 dark:hover:border-[#ff7a00]/50 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
                 <div>
                   <div className={`flex h-12 w-12 items-center justify-center rounded-xl border mb-5 ${stack.iconBg}`}>
                     {stack.icon}

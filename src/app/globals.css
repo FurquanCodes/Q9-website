@@ -327,17 +327,17 @@ html.light .q9-bg-grid {
 }
 
 /* 2. Crisp, Solid White Card Surfaces with High-Definition Borders */
-html.light .q9-card,
-[data-theme="light"] .q9-card,
-html.light [class*="bg-[#13151f]"],
-html.light [class*="bg-[#0e1017]"],
-html.light [class*="bg-[#181a26]"],
-html.light [class*="bg-[#181b28]"],
-html.light [class*="bg-[#181a24]"],
-html.light [class*="bg-[#161822]"],
-html.light [class*="from-[#181b28]"]:not([class*="from-orange"]):not([class*="from-[#ff6a00]"]),
-html.light [class*="from-[#161822]"]:not([class*="from-orange"]):not([class*="from-[#ff6a00]"]),
-html.light [class*="from-[#181a24]"]:not([class*="from-orange"]):not([class*="from-[#ff6a00]"]) {
+html.light .q9-card:not(:hover),
+[data-theme="light"] .q9-card:not(:hover),
+html.light [class*="bg-[#13151f]"]:not(:hover),
+html.light [class*="bg-[#0e1017]"]:not(:hover),
+html.light [class*="bg-[#181a26]"]:not(:hover),
+html.light [class*="bg-[#181b28]"]:not(:hover),
+html.light [class*="bg-[#181a24]"]:not(:hover),
+html.light [class*="bg-[#161822]"]:not(:hover),
+html.light [class*="from-[#181b28]"]:not(:hover):not([class*="from-orange"]):not([class*="from-[#ff6a00]"]),
+html.light [class*="from-[#161822]"]:not(:hover):not([class*="from-orange"]):not([class*="from-[#ff6a00]"]),
+html.light [class*="from-[#181a24]"]:not(:hover):not([class*="from-orange"]):not([class*="from-[#ff6a00]"]) {
   background-color: #ffffff !important;
   background-image: none !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
@@ -346,29 +346,52 @@ html.light [class*="from-[#181a24]"]:not([class*="from-orange"]):not([class*="fr
   -webkit-backdrop-filter: none !important;
 }
 
-html.light [class*="bg-[#12141c]"] {
+html.light [class*="bg-[#12141c]"]:not(:hover) {
   background-color: #f8fafc !important;
   background-image: none !important;
   border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
+/* Card Hover Animation & Glow in Light Mode (Enables smooth lift, orange accent border & shadow) */
 html.light .q9-card:hover,
-[data-theme="light"] .q9-card:hover {
-  border-color: rgba(255, 106, 0, 0.5) !important;
-  box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.1), 0 0 24px rgba(255, 106, 0, 0.18) !important;
+[data-theme="light"] .q9-card:hover,
+html.light [class*="bg-[#0e1017]"]:hover,
+html.light [class*="bg-[#13151f]"]:hover {
+  background-color: #ffffff !important;
+  border-color: rgba(234, 88, 12, 0.45) !important;
+  box-shadow: 0 20px 40px -4px rgba(15, 23, 42, 0.12), 0 0 24px rgba(234, 88, 12, 0.12) !important;
+  transform: translateY(-5px);
 }
 
 /* 3. High-Legibility Typography Rules (No Faded or Disappearing Text) */
-html.light h1,
-html.light h2,
-html.light h3,
-html.light h4,
-html.light h5,
-html.light h6 {
+html.light h1:not([class*="text-white"]):not([class*="from-black"] *):not([class*="from-slate-950"] *):not([class*="bg-gradient-to-t"] *),
+html.light h2:not([class*="text-white"]):not([class*="from-black"] *):not([class*="from-slate-950"] *):not([class*="bg-gradient-to-t"] *),
+html.light h3:not([class*="text-white"]):not([class*="from-black"] *):not([class*="from-slate-950"] *):not([class*="bg-gradient-to-t"] *),
+html.light h4:not([class*="text-white"]):not([class*="from-black"] *):not([class*="from-slate-950"] *):not([class*="bg-gradient-to-t"] *),
+html.light h5:not([class*="text-white"]):not([class*="from-black"] *):not([class*="from-slate-950"] *):not([class*="bg-gradient-to-t"] *),
+html.light h6:not([class*="text-white"]):not([class*="from-black"] *):not([class*="from-slate-950"] *):not([class*="bg-gradient-to-t"] *) {
   color: #0f172a !important;
 }
 
-html.light .text-white:not(.q9-btn-primary):not(.q9-btn-primary *):not([class*="bg-gradient-to-r"][class*="from-orange"] *):not([class*="bg-gradient-to-r"][class*="from-[#ff6a00]"] *):not([class*="from-black"] *):not([class*="via-black"] *):not([class*="bg-black"] *):not([class*="bg-black/"] *):not([class*="bg-[#090a0f]"] *):not([class*="bg-[#ff"]):not([class*="bg-[#ff"] *):not([class*="bg-orange"]):not([class*="bg-orange"] *) {
+/* Keep headings and text crisp white when overlaid on dark gradients in Light Mode */
+html.light [class*="from-black"] h1,
+html.light [class*="from-black"] h2,
+html.light [class*="from-black"] h3,
+html.light [class*="from-black"] h4,
+html.light [class*="from-black"] p,
+html.light [class*="from-black"] span,
+html.light [class*="from-slate-950"] h1,
+html.light [class*="from-slate-950"] h2,
+html.light [class*="from-slate-950"] h3,
+html.light [class*="from-slate-950"] h4,
+html.light [class*="from-slate-950"] p,
+html.light [class*="from-slate-950"] span,
+html.light [class*="bg-gradient-to-t"] h3,
+html.light [class*="bg-gradient-to-t"] p {
+  color: #ffffff !important;
+}
+
+html.light .text-white:not(.q9-btn-primary):not(.q9-btn-primary *):not([class*="bg-gradient-to-r"][class*="from-orange"] *):not([class*="bg-gradient-to-r"][class*="from-[#ff6a00]"] *):not([class*="from-black"] *):not([class*="from-slate-950"] *):not([class*="via-black"] *):not([class*="bg-black"] *):not([class*="bg-black/"] *):not([class*="bg-[#090a0f]"] *):not([class*="bg-[#ff"]):not([class*="bg-[#ff"] *):not([class*="bg-orange"]):not([class*="bg-orange"] *):not([class*="bg-gradient-to-t"] *) {
   color: #0f172a !important;
 }
 

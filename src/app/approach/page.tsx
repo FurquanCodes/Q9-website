@@ -40,8 +40,8 @@ export default function ApproachPage() {
     },
     {
       icon: <Wrench className="h-7 w-7 text-zinc-200" aria-hidden="true" />,
-      glow: "rgba(255, 255, 255, 0.14)",
-      bg: "bg-white/[0.06] border-white/20",
+      glow: "rgba(234, 88, 12, 0.18)",
+      bg: "bg-orange-500/10 border-orange-500/20",
       deliverable: "Purposeful Architecture & Ergonomic UI",
     },
     {

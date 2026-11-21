@@ -119,11 +119,10 @@ export function HeroSlider() {
                     role="tab"
                     aria-selected={idx === current}
                     aria-label={`Jump to slide ${idx + 1}`}
-                    className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === current
-                        ? "w-7 bg-[#ff7a00]"
-                        : "w-2 bg-slate-300 dark:bg-zinc-700 hover:bg-slate-400 dark:hover:bg-zinc-500"
-                    }`}
+                    className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${idx === current
+                      ? "w-7 bg-[#ff7a00]"
+                      : "w-2 bg-slate-300 dark:bg-zinc-700 hover:bg-slate-400 dark:hover:bg-zinc-500"
+                      }`}
                   />
                 ))}
               </div>

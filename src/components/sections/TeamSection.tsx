@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { teamMembers, teamContent } from "@/content/team";
 
@@ -22,38 +22,118 @@ function LinkedinIcon({ className }: { className?: string }) {
   );
 }
 
-function TeamAvatar({
-  name,
-  initials,
-  avatarUrl,
-}: {
-  name: string;
-  initials: string;
-  avatarUrl?: string;
-}) {
+interface TeamCardProps {
+  member: (typeof teamMembers)[number];
+  index: number;
+}
+
+function TeamMemberCard({ member, index }: TeamCardProps) {
   const [imageError, setImageError] = useState(false);
 
+  // Alternating asymmetrical corner shapes from the reference template:
+  // Even index: Top-Left & Bottom-Right large curves
+  // Odd index: Top-Right & Bottom-Left large curves
+  const isEven = index % 2 === 0;
+
+  const shapeClasses = isEven
+    ? "rounded-tl-[48px] sm:rounded-tl-[64px] rounded-br-[48px] sm:rounded-br-[64px] rounded-tr-2xl rounded-bl-2xl"
+    : "rounded-tr-[48px] sm:rounded-tr-[64px] rounded-bl-[48px] sm:rounded-bl-[64px] rounded-tl-2xl rounded-br-2xl";
+
+  // Alternating warm peach (even) vs cool periwinkle (odd) pastel backdrops
+  const themeClasses = isEven
+    ? "bg-gradient-to-b from-[#fef6ed] via-[#fdecd8] to-[#fce2c2] border-orange-200/70 shadow-[0_12px_36px_-12px_rgba(234,88,12,0.12)] dark:bg-gradient-to-b dark:from-[#1e150f] dark:via-[#160f0a] dark:to-[#0c0805] dark:border-[#ff7a00]/30 dark:shadow-[0_12px_36px_-12px_rgba(255,122,0,0.14)]"
+    : "bg-gradient-to-b from-[#f0f4fa] via-[#e4ecf7] to-[#d6e3f5] border-blue-200/70 shadow-[0_12px_36px_-12px_rgba(37,99,235,0.12)] dark:bg-gradient-to-b dark:from-[#0f1726] dark:via-[#0b101d] dark:to-[#060a12] dark:border-blue-500/30 dark:shadow-[0_12px_36px_-12px_rgba(59,130,246,0.14)]";
+
+  const hasPhoto = Boolean(member.avatarUrl && !imageError);
+
   return (
-    <div className="relative mx-auto mb-5 h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-[26px] border-2 border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-gradient-to-br dark:from-[#181a26] dark:via-[#10121a] dark:to-[#090a0f] p-1.5 shadow-xl dark:shadow-2xl transition-all duration-300 group-hover:border-[#ff7a00]/50 group-hover:shadow-[0_0_25px_rgba(255,106,0,0.25)]">
-      {avatarUrl && !imageError ? (
-        <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-slate-200 dark:bg-[#12141c]">
+    <div
+      className={`group relative h-[430px] sm:h-[460px] lg:h-[480px] w-full overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${shapeClasses} ${themeClasses}`}
+    >
+      {/* Top Floating Action: LinkedIn Button */}
+      <a
+        href={member.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-white/90 hover:bg-[#0077b5] hover:border-[#0077b5] hover:text-white hover:scale-110 transition-all duration-300 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        aria-label={`View ${member.name}'s LinkedIn profile`}
+        title={`Connect with ${member.name} on LinkedIn`}
+      >
+        <LinkedinIcon className="h-4 w-4" />
+        <ArrowUpRight className="sr-only" />
+      </a>
+
+      {/* Main Portrait or Architectural Monogram Avatar */}
+      {hasPhoto ? (
+        <div className="relative h-full w-full">
           <Image
-            src={avatarUrl}
-            alt={name}
+            src={member.avatarUrl!}
+            alt={member.name}
             fill
-            sizes="128px"
-            className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover object-[center_18%] transition-transform duration-700 ease-out group-hover:scale-105"
             onError={() => setImageError(true)}
-            priority
+            priority={index < 2}
           />
         </div>
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center rounded-[20px] bg-gradient-to-br from-orange-500/20 via-amber-500/10 to-transparent border border-white/5">
-          <span className="text-2xl sm:text-3xl font-black font-mono tracking-tight bg-gradient-to-r from-white via-zinc-100 to-[#ffaa00] bg-clip-text text-transparent">
-            {initials}
+        <div className="relative flex h-full w-full flex-col items-center justify-center p-6 pb-28">
+          {/* Frosted Executive Monogram Avatar */}
+          <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-3xl bg-white/75 dark:bg-white/[0.08] backdrop-blur-md border border-white/60 dark:border-white/15 shadow-xl transition-transform duration-500 group-hover:scale-105">
+            <span
+              className={`text-3xl sm:text-4xl font-black font-mono tracking-wider ${
+                isEven
+                  ? "bg-gradient-to-r from-orange-600 via-amber-500 to-orange-400 bg-clip-text text-transparent dark:from-white dark:via-orange-200 dark:to-[#ffaa00]"
+                  : "bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400 bg-clip-text text-transparent dark:from-white dark:via-blue-200 dark:to-[#60a5fa]"
+              }`}
+            >
+              {member.initials}
+            </span>
+          </div>
+
+          <span className="mt-4 inline-flex items-center rounded-full bg-white/60 dark:bg-white/[0.06] backdrop-blur-sm border border-black/5 dark:border-white/10 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+            {member.department.split("&")[0].trim()}
           </span>
         </div>
       )}
+
+      {/* Integrated Bottom Vignette & Typography (Matching Template) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end bg-gradient-to-t from-black/95 via-black/65 via-45% to-transparent p-5 sm:p-6 pt-24 text-left transition-all duration-300">
+        {/* Name (Bold White like template) */}
+        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight drop-shadow-md">
+          {member.name}
+        </h3>
+
+        {/* Role (Readable white/off-white subtitle like template) */}
+        <p className="mt-0.5 text-xs sm:text-sm font-medium text-white/90 drop-shadow-sm">
+          {member.role}
+        </p>
+
+        {/* Department Eyebrow */}
+        <p className="mt-1 text-[11px] font-mono uppercase tracking-wider text-[#ffaa00] font-semibold drop-shadow-sm">
+          {member.department}
+        </p>
+
+        {/* Narrative Bio & Specialties (Smoothly revealed on hover) */}
+        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-400 ease-in-out">
+          <div className="overflow-hidden">
+            <p className="mt-2.5 text-xs text-white/90 leading-relaxed font-light line-clamp-3">
+              {member.bio}
+            </p>
+
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {member.specialties.map((spec) => (
+                <span
+                  key={spec}
+                  className="rounded-full bg-white/20 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[10px] font-medium text-white shadow-sm"
+                >
+                  {spec}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -62,9 +142,15 @@ export function TeamSection() {
   return (
     <Section variant="surface">
       <Container>
-        {/* Section Header */}
-        <Reveal>
-          <div className="mx-auto max-w-2xl text-center mb-12">
+        {/* Editorial Section Header with Top-Left Ambient Warm Glow */}
+        <div className="relative mb-12 sm:mb-16 max-w-2xl text-left">
+          {/* Subtle warm ambient aura matching reference screenshot */}
+          <div
+            className="pointer-events-none absolute -top-16 -left-12 h-64 w-64 rounded-full bg-gradient-to-br from-orange-400/20 via-amber-300/10 to-transparent blur-3xl dark:from-orange-500/10 dark:via-transparent"
+            aria-hidden="true"
+          />
+
+          <Reveal>
             <div className="q9-eyebrow mb-2">
               <span>{teamContent.eyebrow}</span>
             </div>
@@ -74,68 +160,14 @@ export function TeamSection() {
             <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-400 leading-relaxed">
               {teamContent.subtitle}
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
-        {/* 4-Column Responsive Executive Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4-Column Responsive Grid with Alternating Shapes & Pastels */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
           {teamMembers.map((member, index) => (
             <Reveal key={member.id} delay={0.1 * (index + 1)}>
-              <SpotlightCard
-                spotlightColor="rgba(255, 122, 0, 0.16)"
-                className="h-full flex flex-col justify-between p-6 text-center group border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0e1017]/90 hover:border-[#ff7a00]/40 transition-all duration-300 shadow-sm dark:shadow-none"
-              >
-                <div>
-                  {/* Avatar / Initials Container */}
-                  <TeamAvatar
-                    name={member.name}
-                    initials={member.initials}
-                    avatarUrl={member.avatarUrl}
-                  />
-
-                  {/* Name & Role */}
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-[#ffaa00] transition-colors">
-                    {member.name}
-                  </h3>
-                  <div className="mt-1 inline-flex items-center rounded-full bg-[#ff7a00]/10 border border-[#ff7a00]/30 px-3 py-0.5 text-xs font-semibold text-[#ea580c] dark:text-[#ff8c1a]">
-                    {member.role}
-                  </div>
-                  <div className="mt-1 text-[11px] font-mono text-slate-500 dark:text-zinc-400">
-                    {member.department}
-                  </div>
-
-                  {/* Bio */}
-                  <p className="mt-3.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed text-left">
-                    {member.bio}
-                  </p>
-
-                  {/* Specialties Pills */}
-                  <div className="mt-4 flex flex-wrap gap-1.5 justify-center">
-                    {member.specialties.map((spec) => (
-                      <span
-                        key={spec}
-                        className="rounded-md bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] px-2 py-0.5 text-[10px] text-slate-700 dark:text-zinc-400"
-                      >
-                        {spec}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Verified LinkedIn Action */}
-                <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/[0.08]">
-                  <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/[0.04] px-4 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-[#ff7a00]/50 hover:bg-[#ff7a00]/10 transition-all duration-200 shadow-sm dark:shadow-none"
-                    aria-label={`Connect with ${member.name} on LinkedIn`}
-                  >
-                    <LinkedinIcon className="h-4 w-4 text-[#ff8c1a]" />
-                    <span>LinkedIn Profile</span>
-                  </a>
-                </div>
-              </SpotlightCard>
+              <TeamMemberCard member={member} index={index} />
             </Reveal>
           ))}
         </div>

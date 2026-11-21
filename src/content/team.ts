@@ -41,7 +41,6 @@ export const teamMembers: TeamMember[] = [
     bio: "Directing product execution, engineering sprints, and quality assurance to ensure every Q9 release meets rigorous native performance benchmarks.",
     linkedin: "https://www.linkedin.com/in/raja-hussnain-ali-721ba11ba/",
     initials: "RH",
-    avatarUrl: "/images/team/raja-husnain-ali.jpg",
     specialties: ["Sprint Execution", "Engineering Quality", "Native Performance", "Release Delivery"],
   },
   {
@@ -52,14 +51,13 @@ export const teamMembers: TeamMember[] = [
     bio: "Architecting end-to-end full-stack systems, cloud APIs, and responsive digital interfaces with modern TypeScript, Next.js, and cloud backends.",
     linkedin: "https://www.linkedin.com/in/asjad-raja-2775331a3/",
     initials: "MA",
-    avatarUrl: "/images/team/muhammad-asjad.jpg",
     specialties: ["Full-Stack Architecture", "Next.js & TypeScript", "Cloud APIs", "System Integration"],
   },
 ];
 
 export const teamContent = {
   eyebrow: "Our Team",
-  title: "Leadership & Engineering Team",
+  title: "Meet our team!",
   subtitle:
     "Experienced leaders and engineers working collaboratively to build accessible, reliable mobile software and industry partnerships.",
 } as const;

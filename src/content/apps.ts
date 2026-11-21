@@ -7,11 +7,6 @@ export interface ProductItem {
   description: string;
   platforms: ("iOS" | "Android")[];
   highlights: string[];
-  specs: {
-    engine: string;
-    targetFps: string;
-    sync: string;
-  };
 }
 
 export const productsList: ProductItem[] = [
@@ -20,21 +15,16 @@ export const productsList: ProductItem[] = [
     name: "Lumina RAW Studio",
     category: "Photography",
     status: "Active Engineering",
-    tagline: "Pro Mobile Camera & Non-Destructive RAW Grading",
+    tagline: "Pro Mobile Camera & Clean Photo Editing",
     description:
-      "Engineered for photographers who demand tactile, low-latency control. Features full manual exposure tuning, real-time RGB histogram telemetry, 48MP capture pipeline, and hardware-accelerated color grading.",
+      "A fast, tactile mobile camera built for everyday photography. Full manual shutter and exposure controls, quick color presets, and clean high-resolution capture without lag.",
     platforms: ["iOS", "Android"],
     highlights: [
-      "Hardware-accelerated Metal & Vulkan rendering",
-      "Manual ISO, shutter speed & Kelvin white-balance",
-      "Lossless 14-bit RAW & DNG export",
-      "Zero-latency focus-peaking reticle",
+      "Hardware-accelerated rendering on Metal & Vulkan",
+      "Manual ISO, shutter speed, and focus controls",
+      "Lossless RAW and high-resolution export",
+      "Fast, clutter-free viewfinder interface",
     ],
-    specs: {
-      engine: "Core Image + CameraX",
-      targetFps: "60.0 FPS",
-      sync: "Local Offline Storage",
-    },
   },
   {
     id: "flowstate-tasks",
@@ -43,19 +33,14 @@ export const productsList: ProductItem[] = [
     status: "Private Beta",
     tagline: "Distraction-Free Daily Sprints & Task Flow",
     description:
-      "A high-speed personal productivity tool designed to reduce cognitive overhead. Features friction-free gesture capture, local-first database caching, and instant cloud sync across devices.",
+      "A lightweight personal productivity tool designed to reduce mental clutter. Fast gesture capture, reliable offline storage, and simple daily focus timers.",
     platforms: ["iOS", "Android"],
     highlights: [
-      "Sub-millisecond local SQLite persistence",
-      "Distraction-free focus timer with ambient acoustics",
-      "Zero-dependency instant gesture navigation",
-      "Bidirectional encrypted cloud synchronization",
+      "Instant offline task capture with SQLite persistence",
+      "Distraction-free focus timer with calm ambient sounds",
+      "Clean gestures without multi-layered menus",
+      "Private and encrypted device sync",
     ],
-    specs: {
-      engine: "SwiftData + Room SQLite",
-      targetFps: "120Hz ProMotion",
-      sync: "End-to-End Encrypted Sync",
-    },
   },
   {
     id: "omnitool-utility",
@@ -64,40 +49,30 @@ export const productsList: ProductItem[] = [
     status: "Active Engineering",
     tagline: "High-Performance Everyday Pocket Utilities",
     description:
-      "A consolidated suite of lightweight, essential utilities including multi-unit scientific conversions, rapid file inspection, and network latency diagnostics—packaged in a featherweight footprint.",
+      "A consolidated suite of lightweight, essential utilities including multi-unit conversions, rapid document inspection, and clean offline calculations.",
     platforms: ["iOS", "Android"],
     highlights: [
-      "Featherweight footprint under 20MB",
+      "Featherweight app size under 20MB",
       "Instant launch time with zero startup delay",
-      "Comprehensive offline capability without internet",
-      "Strict privacy: zero telemetry or tracking SDKs",
+      "Full offline functionality without internet required",
+      "Strict privacy: zero tracking SDKs or ads",
     ],
-    specs: {
-      engine: "Native Swift & Kotlin",
-      targetFps: "60.0 FPS",
-      sync: "100% Offline Capable",
-    },
   },
   {
     id: "cleanpulse-monitor",
-    name: "CleanPulse Diagnostic",
+    name: "CleanPulse Monitor",
     category: "Utilities",
     status: "In Development",
-    tagline: "Hardware Health & Storage Telemetry",
+    tagline: "Device Health & Storage Optimizer",
     description:
-      "Deep device diagnostic telemetry that monitors real-time battery thermal cycles, memory heap allocation, and storage clutter with complete transparency and user privacy.",
+      "A straightforward mobile utility that helps users clear cached clutter, monitor battery health trends, and keep their phone running smoothly.",
     platforms: ["Android", "iOS"],
     highlights: [
-      "Real-time thermal throttling telemetry",
-      "Memory leak and dormant cache detection",
-      "Battery health cycle tracking",
-      "Battery-efficient background scheduling",
+      "One-tap orphan cache and storage cleanup",
+      "Battery charge cycle and health monitoring",
+      "Duplicate file and media detection",
+      "All analysis processed securely on-device",
     ],
-    specs: {
-      engine: "WorkManager + CoreGraphics",
-      targetFps: "60.0 FPS",
-      sync: "On-Device Processing",
-    },
   },
 ];
 
@@ -106,7 +81,7 @@ export const productsContent = {
     eyebrow: "Our Products",
     title: "Applications & Products",
     subtitle:
-      "Explore our suite of purposeful mobile applications engineered to simplify routine tasks, streamline daily workflows, and create better digital experiences.",
+      "Explore mobile applications engineered to solve everyday problems with speed, simplicity, and respect for your time.",
   },
   filters: [
     { id: "all", label: "All Products" },

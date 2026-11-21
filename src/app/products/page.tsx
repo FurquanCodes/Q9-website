@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProductsShowcase } from "@/components/products/ProductsShowcase";
-import { TechnologiesSection } from "@/components/sections/TechnologiesSection";
-import { CollaborationSection } from "@/components/sections/CollaborationSection";
+import { CTABanner } from "@/components/sections/CTABanner";
 import { productsContent } from "@/content/apps";
 import { constructMetadata, generateBreadcrumbsJsonLd } from "@/lib/seo";
 
@@ -45,11 +44,8 @@ export default function ProductsPage() {
       {/* 2. Products Showcase Section */}
       <ProductsShowcase />
 
-      {/* 3. Technologies We Work On */}
-      <TechnologiesSection />
-
-      {/* 4. Collaboration & Working Together */}
-      <CollaborationSection />
+      {/* 3. Product Roadmap & Custom Development CTA */}
+      <CTABanner />
     </>
   );
 }

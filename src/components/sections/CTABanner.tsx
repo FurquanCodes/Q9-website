@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,7 +13,7 @@ interface CTABannerProps {
 
 export function CTABanner({
   headline = "Simpler Tomorrow",
-  paragraph = "At Q9 Technologies, we see every product as an opportunity to understand users better, solve a meaningful problem, and create something useful.",
+  paragraph = "Have an app idea or need native iOS and Android engineering? Let's connect and build something people will actually use.",
   buttonText = "Get in touch",
   buttonHref = "/contact",
 }: CTABannerProps) {
@@ -33,8 +33,7 @@ export function CTABanner({
 
             <div className="relative z-10 mx-auto max-w-2xl">
               <div className="q9-eyebrow mb-5">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Q9 Technologies</span>
+                <span>Start a Project</span>
               </div>
 
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">

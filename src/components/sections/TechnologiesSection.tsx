@@ -1,103 +1,87 @@
 "use client";
 
 import React from "react";
-import { Smartphone, Layers, Code, Database, Cpu, ShieldCheck } from "lucide-react";
+import { Smartphone, Layers, Database } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { technologiesData, technologiesContent } from "@/content/technologies";
+
+const techStacks = [
+  {
+    title: "iOS Development",
+    description: "Native applications for iPhone and iPad built for smooth performance and fluid user experiences.",
+    icon: <Smartphone className="h-6 w-6 text-[#ea580c] dark:text-[#ff8c1a]" />,
+    iconBg: "bg-orange-500/10 border-orange-500/20",
+    skills: ["Swift", "SwiftUI", "Core Data", "StoreKit", "Metal"],
+  },
+  {
+    title: "Android Development",
+    description: "Modern native Android applications optimized for responsive performance across diverse devices.",
+    icon: <Layers className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />,
+    iconBg: "bg-emerald-500/10 border-emerald-500/20",
+    skills: ["Kotlin", "Jetpack Compose", "Room SQLite", "Coroutines", "CameraX"],
+  },
+  {
+    title: "Web & Backend Systems",
+    description: "Fast, reliable web platforms and cloud APIs to power mobile applications and administrative dashboards.",
+    icon: <Database className="h-6 w-6 text-blue-600 dark:text-blue-400" />,
+    iconBg: "bg-blue-500/10 border-blue-500/20",
+    skills: ["TypeScript", "Next.js", "React", "Node.js", "Tailwind CSS"],
+  },
+];
 
 export function TechnologiesSection() {
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case "Smartphone":
-        return <Smartphone className="h-6 w-6 text-[#ff8c1a]" />;
-      case "Layers":
-        return <Layers className="h-6 w-6 text-[#ffaa00]" />;
-      case "Code":
-        return <Code className="h-6 w-6 text-[#38bdf8]" />;
-      case "Database":
-        return <Database className="h-6 w-6 text-[#10b981]" />;
-      case "Cpu":
-        return <Cpu className="h-6 w-6 text-[#ff8c1a]" />;
-      default:
-        return <ShieldCheck className="h-6 w-6 text-[#ffaa00]" />;
-    }
-  };
-
   return (
-    <Section variant="alt">
+    <Section variant="alt" className="py-20 lg:py-24">
       <Container>
-        {/* Section Header */}
+        {/* Simple & Clean Header */}
         <Reveal>
-          <div className="mx-auto max-w-3xl text-center mb-12">
+          <div className="mx-auto max-w-2xl text-center mb-14">
             <div className="q9-eyebrow mb-2">
-              <span>{technologiesContent.eyebrow}</span>
+              <span>Technologies</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              {technologiesContent.title}
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Technologies We Work With
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-400 leading-relaxed">
-              {technologiesContent.subtitle}
+            <p className="mt-3 text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+              We leverage modern, native, and scalable tools to build dependable software for our users and partners.
             </p>
           </div>
         </Reveal>
 
-        {/* 2x2 Grid of Tech Stacks */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {technologiesData.map((group, idx) => (
-            <Reveal key={group.id} delay={0.1 * (idx + 1)}>
-              <SpotlightCard
-                spotlightColor="rgba(255, 122, 0, 0.14)"
-                className="h-full p-6 sm:p-8 flex flex-col justify-between border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0e1017]/90 rounded-3xl group shadow-sm dark:shadow-none"
-              >
+        {/* 3 Clean, Focused Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {techStacks.map((stack, idx) => (
+            <Reveal key={stack.title} delay={0.1 * (idx + 1)}>
+              <div className="flex flex-col justify-between h-full p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ff7a00]/40 transition-all duration-300">
                 <div>
-                  {/* Category Header */}
-                  <div className="flex items-center gap-3.5 mb-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 group-hover:border-[#ff7a00]/40 transition-colors shadow-inner">
-                      {getIcon(group.iconName)}
-                    </div>
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-[#ffaa00] transition-colors">
-                        {group.category}
-                      </h3>
-                      <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
-                        {group.description}
-                      </p>
-                    </div>
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl border mb-5 ${stack.iconBg}`}>
+                    {stack.icon}
                   </div>
 
-                  {/* High-density Technology Badges */}
-                  <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    {group.technologies.map((tech) => (
-                      <div
-                        key={tech.name}
-                        className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] p-2.5 transition-all duration-200 hover:border-slate-300 dark:hover:border-white/20 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+                    {stack.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed font-normal">
+                    {stack.description}
+                  </p>
+                </div>
+
+                {/* Tech Pills */}
+                <div className="mt-6 pt-5 border-t border-slate-100 dark:border-white/[0.06]">
+                  <div className="flex flex-wrap gap-1.5">
+                    {stack.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-zinc-300"
                       >
-                        <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                          {tech.name}
-                        </div>
-                        <div className="flex items-center justify-between mt-1 text-[10px]">
-                          <span className="text-slate-500 dark:text-zinc-400 truncate">{tech.level}</span>
-                          <span className="font-mono text-[#ea580c] dark:text-[#ff8c1a] bg-orange-500/10 px-1 py-0.2 rounded text-[9px] shrink-0">
-                            {tech.tag}
-                          </span>
-                        </div>
-                      </div>
+                        {skill}
+                      </span>
                     ))}
                   </div>
                 </div>
-
-                {/* Bottom Verification Note */}
-                <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
-                  <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                    <span>Production Verified</span>
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-400 dark:text-zinc-500">Native Standards</span>
-                </div>
-              </SpotlightCard>
+              </div>
             </Reveal>
           ))}
         </div>

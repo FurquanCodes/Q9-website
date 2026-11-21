@@ -18,9 +18,9 @@ export function MapEmbed() {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
             </span>
             <span className="text-xs font-bold text-slate-900 dark:text-white tracking-wide">
-              Q9 Rawalpindi Studio HQ
+              Engineering Studio
             </span>
-            <span className="hidden sm:inline-block rounded-full bg-slate-200/60 dark:bg-white/[0.06] border border-slate-300 dark:border-white/10 px-2 py-0.5 text-[10px] font-mono text-slate-700 dark:text-zinc-300">
+            <span className="hidden sm:inline-block rounded-md bg-slate-200/60 dark:bg-white/[0.06] border border-slate-300 dark:border-white/10 px-2 py-0.5 text-[10px] font-mono text-slate-700 dark:text-zinc-300">
               Active Studio
             </span>
           </div>
@@ -36,7 +36,7 @@ export function MapEmbed() {
               href={site.mapLinkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#ff7a00]/40 bg-[#ff7a00]/15 px-3.5 py-1.5 text-xs font-bold text-[#ea580c] dark:text-[#ffaa00] hover:bg-[#ff7a00]/25 hover:text-white transition-all duration-300 shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#ff7a00]/40 bg-[#ff7a00]/15 px-3.5 py-1.5 text-xs font-bold text-[#ea580c] dark:text-[#ffaa00] hover:bg-[#ea580c] hover:text-white transition-all duration-300 shadow-sm"
             >
               <Navigation className="h-3.5 w-3.5" />
               <span>Get Directions</span>

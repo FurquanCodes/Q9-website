@@ -128,7 +128,7 @@ export default function CulturePage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-black font-mono text-[#ea580c] dark:text-[#ff8c1a] bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/30">
+                      <span className="text-xs font-bold font-mono text-[#ea580c] dark:text-[#ff8c1a]">
                         {val.number}
                       </span>
                     </div>

@@ -5,6 +5,13 @@ export interface WhatWeBuildCard {
   iconName: "Camera" | "CheckSquare" | "Wrench" | "LayoutGrid";
 }
 
+export interface StudioCredential {
+  id: string;
+  label: string;
+  title: string;
+  detail: string;
+}
+
 export interface FactItem {
   id: string;
   value: number;
@@ -15,15 +22,41 @@ export interface FactItem {
 
 export const homeContent = {
   hero: {
-    eyebrow: "Simpler Tomorrow • Mobile Software Studio",
+    eyebrow: "Mobile Software Studio",
     headline: "Great People Building Useful Apps",
     subheadline:
-      "Guided by our core motto 'Simpler Tomorrow', we build mobile applications that solve everyday problems, eliminate digital friction, and create purposeful software.",
+      "We design and engineer native iOS and Android apps that people rely on every day — simple, fast, and built without digital clutter.",
     introParagraph:
-      "Guided by our core mission — 'Simpler Tomorrow' — we engineer native Android and iOS applications that solve real-world problems, simplify routine tasks, and create accessible, reliable digital experiences.",
-    primaryCta: "Contact us",
-    secondaryCta: "Explore products",
+      "We craft native iOS and Android applications that make everyday tasks simpler, smoother, and distraction-free.",
+    primaryCta: "Work with us",
+    secondaryCta: "Explore our apps",
   },
+  credentials: [
+    {
+      id: "focus",
+      label: "Focus",
+      title: "Native Mobile",
+      detail: "Handcrafted in Swift and Kotlin for genuine device speed",
+    },
+    {
+      id: "inhouse",
+      label: "Craft",
+      title: "100% In-House",
+      detail: "Zero outsourcing. Every screen and backend built by our team",
+    },
+    {
+      id: "privacy",
+      label: "Integrity",
+      title: "Privacy First",
+      detail: "Clean architecture without third-party tracking or digital bloat",
+    },
+    {
+      id: "collaboration",
+      label: "Access",
+      title: "Direct Collaboration",
+      detail: "Direct communication with the engineers building your software",
+    },
+  ] as StudioCredential[],
   facts: [
     {
       id: "platforms",
@@ -44,77 +77,67 @@ export const homeContent = {
       sublabel: "Guiding principles",
     },
   ] as FactItem[],
+  founderNote: {
+    quote:
+      "We build with a simple rule: never ship an app you wouldn't gladly put on your own phone. The world doesn't need another app with ten menus and push notifications every hour. We build software that gets straight to the point, works reliably offline, and respects the person holding the device.",
+    author: "Nadir Abbas",
+    role: "CEO & Co-founder",
+    avatarUrl: "/images/team/nadir-abbas.jpg",
+    linkedin: "https://www.linkedin.com/in/nadir-abbas-942176313/",
+  },
   whatWeBuild: {
     eyebrow: "What we build",
     title: "Practical Mobile Applications",
     subtitle:
-      "Q9 Technologies is a mobile app development company focused on Android and iOS applications across photography, productivity, utilities, and other practical categories.",
+      "We focus on everyday categories where simple design and fast native code make a genuine difference in daily life.",
     cards: [
       {
         id: "photography",
         category: "Photography",
-        description: "Mobile apps for photography.",
+        description: "Fast, responsive camera and photo tools built for real moments.",
         iconName: "Camera",
       },
       {
         id: "productivity",
         category: "Productivity",
-        description: "Mobile apps that simplify routine tasks.",
+        description: "Distraction-free tools that help you finish tasks and move on.",
         iconName: "CheckSquare",
       },
       {
         id: "utilities",
-        category: "Utilities",
-        description: "Practical mobile apps that solve everyday problems.",
+        category: "Daily Utilities",
+        description: "Reliable mobile utilities that solve specific problems offline.",
         iconName: "Wrench",
       },
       {
         id: "more-apps",
-        category: "More practical apps",
-        description:
-          "Other practical categories, built around real user needs.",
+        category: "Industry Apps",
+        description: "Co-developed mobile solutions for specialized client needs.",
         iconName: "LayoutGrid",
       },
     ] as WhatWeBuildCard[],
-  },
-  aboutSnippet: {
-    eyebrow: "About us",
-    title: "Building Products that Serve Real Needs",
-    paragraphs: [
-      "At Q9 Technologies, we approach app development with a clear purpose: build products that serve real needs.",
-      "Every application begins with a problem worth solving. We explore how people approach that problem, identify opportunities to make the experience simpler, and develop solutions that fit naturally into their daily lives.",
-    ],
-    ctaText: "Learn more about us",
-    ctaHref: "/about",
   },
   approachPreview: {
     eyebrow: "Our approach",
     title: "How We Build Applications",
     subtitle:
-      "We see app development as an ongoing process rather than a one-time delivery.",
+      "A disciplined, human-centered engineering approach from first prototype to everyday release.",
     ctaText: "See how we work",
     ctaHref: "/approach",
-  },
-  cultureHighlight: {
-    eyebrow: "Our culture",
-    title: "Why Q9 Technologies",
-    subtitle:
-      "We believe a strong company is built by people who are trusted, respected, and given the opportunity to grow.",
-    ctaText: "Learn more about our culture",
-    ctaHref: "/culture",
   },
   ctaBanner: {
     headline: "Simpler Tomorrow",
     paragraph:
-      "At Q9 Technologies, we see every product as an opportunity to understand users better, solve a meaningful problem, and create something useful.",
+      "Have an app idea or need native iOS and Android engineering? Let's connect and build something people will actually use.",
     buttonText: "Get in touch",
     buttonHref: "/contact",
   },
   contactPreview: {
-    eyebrow: "Contact",
-    title: "Get in Touch with Q9",
-    subtitle: "Let's talk about your next idea.",
-    ctaText: "Contact us",
+    eyebrow: "Get in Touch",
+    title: "Let's Talk About Your Next App",
+    subtitle:
+      "We are always open to discussing new ideas, co-development partnerships, and client roadmaps.",
+    ctaText: "Contact our studio",
     ctaHref: "/contact",
   },
 } as const;

@@ -3,7 +3,6 @@ import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/config/site";
 import { homeContent } from "@/content/home";
@@ -27,7 +26,7 @@ export function ContactPreview() {
   const { contactPreview } = homeContent;
 
   return (
-    <Section id="contact-preview" variant="alt">
+    <Section id="contact-preview" variant="alt" className="py-20 lg:py-24">
       <Container>
         <Reveal>
           <SectionHeader
@@ -42,25 +41,22 @@ export function ContactPreview() {
           <Reveal delay={0.08}>
             <a
               href={`mailto:${site.email}`}
-              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] rounded-[24px]"
+              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] rounded-2xl group"
             >
-              <SpotlightCard
-                spotlightColor="rgba(255, 106, 0, 0.22)"
-                className="flex flex-col h-full group"
-              >
-                <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-orange-500/15 border border-orange-400/30 text-[#ff6a00] mb-5 transition-transform duration-300 group-hover:scale-110 shadow-lg">
-                  <Mail className="h-6 w-6" aria-hidden="true" />
+              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ff7a00]/40 transition-all duration-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-[#ea580c] dark:text-[#ff8c1a] mb-5">
+                  <Mail className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a]">
-                  Email
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a] font-mono">
+                  Email Studio
                 </span>
-                <span className="mt-2 text-sm font-semibold text-slate-900 dark:text-white break-all transition-colors group-hover:text-[#ff8c1a]">
+                <span className="mt-2 text-sm font-semibold text-slate-900 dark:text-white break-all transition-colors group-hover:text-[#ea580c] dark:group-hover:text-[#ff8c1a]">
                   {site.email}
                 </span>
                 <span className="mt-1 text-xs text-slate-500 dark:text-zinc-500">
-                  Send us an email
+                  Direct reply from Nadir & team
                 </span>
-              </SpotlightCard>
+              </div>
             </a>
           </Reveal>
 
@@ -68,25 +64,22 @@ export function ContactPreview() {
           <Reveal delay={0.16}>
             <a
               href={`tel:${site.phoneTel}`}
-              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffaa00] rounded-[24px]"
+              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffaa00] rounded-2xl group"
             >
-              <SpotlightCard
-                spotlightColor="rgba(255, 170, 0, 0.22)"
-                className="flex flex-col h-full group"
-              >
-                <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-400/30 text-[#d97706] dark:text-[#ffaa00] mb-5 transition-transform duration-300 group-hover:scale-110 shadow-lg">
-                  <Phone className="h-6 w-6" aria-hidden="true" />
+              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ffaa00]/40 transition-all duration-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 border border-amber-500/20 text-[#d97706] dark:text-[#ffaa00] mb-5">
+                  <Phone className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#d97706] dark:text-[#ffaa00]">
-                  Phone
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#d97706] dark:text-[#ffaa00] font-mono">
+                  Phone & WhatsApp
                 </span>
-                <span className="mt-2 text-sm font-semibold text-slate-900 dark:text-white transition-colors group-hover:text-[#ffaa00]">
+                <span className="mt-2 text-sm font-semibold text-slate-900 dark:text-white transition-colors group-hover:text-[#d97706] dark:group-hover:text-[#ffaa00]">
                   {site.phoneDisplay}
                 </span>
                 <span className="mt-1 text-xs text-slate-500 dark:text-zinc-500">
-                  Direct mobile & voice
+                  Monday to Friday, PKT
                 </span>
-              </SpotlightCard>
+              </div>
             </a>
           </Reveal>
 
@@ -96,25 +89,22 @@ export function ContactPreview() {
               href={site.mapLinkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-[24px]"
+              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-2xl group"
             >
-              <SpotlightCard
-                spotlightColor="rgba(16, 185, 129, 0.22)"
-                className="flex flex-col h-full group"
-              >
-                <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-600 dark:text-emerald-400 mb-5 transition-transform duration-300 group-hover:scale-110 shadow-lg">
-                  <MapPin className="h-6 w-6" aria-hidden="true" />
+              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-emerald-500/40 transition-all duration-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 mb-5">
+                  <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Office
+                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-mono">
+                  Office Location
                 </span>
-                <span className="mt-2 text-sm font-semibold text-slate-900 dark:text-white leading-snug transition-colors group-hover:text-emerald-400">
+                <span className="mt-2 text-sm font-semibold text-slate-900 dark:text-white leading-snug transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
                   {site.address.line1}, {site.address.city}
                 </span>
                 <span className="mt-1 text-xs text-slate-500 dark:text-zinc-500">
-                  View on Google Maps
+                  Open in Google Maps
                 </span>
-              </SpotlightCard>
+              </div>
             </a>
           </Reveal>
 
@@ -124,34 +114,31 @@ export function ContactPreview() {
               href={site.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-[24px]"
+              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-2xl group"
             >
-              <SpotlightCard
-                spotlightColor="rgba(255, 255, 255, 0.15)"
-                className="flex flex-col h-full group"
-              >
-                <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-700 dark:text-zinc-200 mb-5 transition-transform duration-300 group-hover:scale-110 shadow-lg">
-                  <LinkedinIcon className="h-6 w-6" />
+              <div className="flex flex-col h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-blue-500/40 transition-all duration-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 mb-5">
+                  <LinkedinIcon className="h-5 w-5" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 font-mono">
                   LinkedIn
                 </span>
-                <span className="mt-2 text-sm font-semibold text-slate-900 dark:text-white transition-colors group-hover:text-[#ff8c1a]">
-                  Q9 Technologies
+                <span className="mt-2 text-sm font-semibold text-slate-900 dark:text-white transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                  Connect on LinkedIn
                 </span>
                 <span className="mt-1 text-xs text-slate-500 dark:text-zinc-500">
-                  Official company page
+                  Follow updates & openings
                 </span>
-              </SpotlightCard>
+              </div>
             </a>
           </Reveal>
         </div>
 
-        <div className="mt-14 text-center">
+        <div className="mt-12 text-center">
           <Reveal delay={0.4}>
             <Button href={contactPreview.ctaHref} variant="primary" size="lg" className="group">
               <span>{contactPreview.ctaText}</span>
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Button>
           </Reveal>
         </div>

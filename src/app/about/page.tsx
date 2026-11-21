@@ -4,7 +4,6 @@ import { ArrowRight, Target, Eye, Sparkles, Smartphone, TrendingUp } from "lucid
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { PageHero } from "@/components/layout/PageHero";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { aboutContent } from "@/content/about";
 import { Reveal } from "@/components/ui/Reveal";
 import { TeamSection } from "@/components/sections/TeamSection";
@@ -76,7 +75,7 @@ export default function AboutPage() {
                     &ldquo;{ongoingProcessCallout}&rdquo;
                   </p>
                   <span className="mt-3 inline-block text-xs font-bold uppercase tracking-widest text-[#ea580c] dark:text-[#ff8c1a]">
-                    Q9 Development Philosophy
+                    Development Philosophy
                   </span>
                 </div>
               </Reveal>
@@ -85,52 +84,52 @@ export default function AboutPage() {
             {/* Right Architecture Highlights Column */}
             <div className="lg:col-span-5 space-y-4">
               <Reveal delay={0.2}>
-                <SpotlightCard spotlightColor="rgba(255, 122, 0, 0.16)" className="p-6">
+                <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] p-6 shadow-sm hover:border-[#ff7a00]/40 transition-all">
                   <div className="flex items-center gap-3.5 mb-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/30 text-[#ff8c1a]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-[#ea580c] dark:text-[#ff8c1a]">
                       <Sparkles className="h-5 w-5" />
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">Problem Solving First</h3>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed font-normal">
                     Every app begins with a problem worth solving. We identify opportunities to make the user experience simpler and more natural.
                   </p>
-                </SpotlightCard>
+                </div>
               </Reveal>
 
               <Reveal delay={0.3}>
-                <SpotlightCard spotlightColor="rgba(255, 255, 255, 0.12)" className="p-6">
+                <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] p-6 shadow-sm hover:border-[#ff7a00]/40 transition-all">
                   <div className="flex items-center gap-3.5 mb-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/20 text-slate-700 dark:text-zinc-200">
                       <Smartphone className="h-5 w-5" />
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">Full App Lifecycle</h3>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed font-normal">
                     From finding product opportunities to design, launch, and evaluating performance, we stay involved at every step.
                   </p>
-                </SpotlightCard>
+                </div>
               </Reveal>
 
               <Reveal delay={0.4}>
-                <SpotlightCard spotlightColor="rgba(52, 211, 153, 0.14)" className="p-6">
+                <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] p-6 shadow-sm hover:border-[#ff7a00]/40 transition-all">
                   <div className="flex items-center gap-3.5 mb-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
                       <TrendingUp className="h-5 w-5" />
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">Guided by Feedback</h3>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed font-normal">
                     We rely on real feedback, usability testing, and performance insights to continuously evolve our products.
                   </p>
-                </SpotlightCard>
+                </div>
               </Reveal>
             </div>
           </div>
         </Container>
       </Section>
 
-      {/* 3. Bespoke Mission & Vision Comparison */}
+      {/* 3. Mission & Vision */}
       <Section variant="alt">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -142,47 +141,47 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             <Reveal delay={0.1}>
-              <SpotlightCard spotlightColor="rgba(255, 122, 0, 0.18)" className="h-full p-8 sm:p-10 flex flex-col justify-between">
+              <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] p-8 sm:p-10 flex flex-col justify-between h-full shadow-sm">
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/10 border border-orange-500/30 text-[#ff8c1a]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-[#ea580c] dark:text-[#ff8c1a]">
                       <Target className="h-6 w-6" />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#ea580c] dark:text-[#ff8c1a] rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a]">
                       {mission.eyebrow}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
                     {mission.title}
                   </h3>
-                  <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-zinc-400">
+                  <p className="text-base leading-relaxed text-slate-600 dark:text-zinc-400 font-normal">
                     {mission.statement}
                   </p>
                 </div>
-              </SpotlightCard>
+              </div>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <SpotlightCard spotlightColor="rgba(255, 255, 255, 0.14)" className="h-full p-8 sm:p-10 flex flex-col justify-between">
+              <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] p-8 sm:p-10 flex flex-col justify-between h-full shadow-sm">
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/20 text-slate-700 dark:text-zinc-200">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/20 text-slate-700 dark:text-zinc-200">
                       <Eye className="h-6 w-6" />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-zinc-300 rounded-full border border-slate-200 dark:border-white/20 bg-slate-100 dark:bg-white/[0.05] px-3 py-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                       {vision.eyebrow}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
                     {vision.title}
                   </h3>
-                  <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-zinc-400">
+                  <p className="text-base leading-relaxed text-slate-600 dark:text-zinc-400 font-normal">
                     {vision.statement}
                   </p>
                 </div>
-              </SpotlightCard>
+              </div>
             </Reveal>
           </div>
         </Container>

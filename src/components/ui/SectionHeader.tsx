@@ -29,11 +29,14 @@ export function SectionHeader({
       {eyebrow && (
         <div
           className={cn(
-            "mb-3 inline-block rounded-full border border-[#ff7a00]/30 bg-[#ff7a00]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#ffaa00] shadow-[0_0_15px_rgba(255,106,0,0.12)]",
-            isCenter && "mx-auto"
+            "mb-3 inline-flex items-center gap-2",
+            isCenter ? "justify-center mx-auto" : "justify-start"
           )}
         >
-          {eyebrow}
+          <span className="h-[2px] w-4 rounded-full bg-[#ea580c] dark:bg-[#ff8c1a]" />
+          <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a]">
+            {eyebrow}
+          </span>
         </div>
       )}
       <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl leading-tight">

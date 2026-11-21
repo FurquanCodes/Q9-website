@@ -1,119 +1,89 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { Camera, CheckSquare, Wrench, LayoutGrid, ArrowRight } from "lucide-react";
+import { Camera, CheckSquare, Wrench, Sparkles, ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { homeContent } from "@/content/home";
-import { features } from "@/config/features";
 import { Reveal } from "@/components/ui/Reveal";
 
+const areas = [
+  {
+    title: "Photography Apps",
+    description: "Intuitive camera and media tools designed for capturing, editing, and sharing everyday moments.",
+    icon: <Camera className="h-6 w-6 text-[#ea580c] dark:text-[#ff8c1a]" />,
+    iconBg: "bg-orange-500/10 border-orange-500/20",
+  },
+  {
+    title: "Productivity Tools",
+    description: "Distraction-free task and workflow applications that help users stay organized and get things done.",
+    icon: <CheckSquare className="h-6 w-6 text-[#d97706] dark:text-[#ffaa00]" />,
+    iconBg: "bg-amber-500/10 border-amber-500/20",
+  },
+  {
+    title: "Daily Utilities",
+    description: "Lightweight, practical tools built to solve routine problems quickly and reliably offline.",
+    icon: <Wrench className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />,
+    iconBg: "bg-emerald-500/10 border-emerald-500/20",
+  },
+  {
+    title: "Custom Solutions",
+    description: "Purpose-built mobile applications developed collaboratively to meet specific industry needs.",
+    icon: <Sparkles className="h-6 w-6 text-blue-600 dark:text-blue-400" />,
+    iconBg: "bg-blue-500/10 border-blue-500/20",
+  },
+];
+
 export function WhatWeBuild() {
-  const { whatWeBuild } = homeContent;
-
-  const cardVisuals = {
-    photography: {
-      icon: <Camera className="h-6 w-6 text-[#ff8c1a]" />,
-      badge: "Visual & Media",
-      glow: "rgba(255, 122, 0, 0.2)",
-      iconBg: "bg-orange-500/10 border-orange-500/30",
-      tags: ["iOS & Android", "Image Processing"],
-    },
-    productivity: {
-      icon: <CheckSquare className="h-6 w-6 text-zinc-200" />,
-      badge: "Routine Tasks",
-      glow: "rgba(255, 255, 255, 0.15)",
-      iconBg: "bg-white/[0.06] border-white/20",
-      tags: ["Task Automation", "Daily Focus"],
-    },
-    utilities: {
-      icon: <Wrench className="h-6 w-6 text-[#ffaa00]" />,
-      badge: "Daily Solutions",
-      glow: "rgba(255, 170, 0, 0.2)",
-      iconBg: "bg-amber-500/10 border-amber-500/30",
-      tags: ["Device Tools", "Native Performance"],
-    },
-    "more-apps": {
-      icon: <LayoutGrid className="h-6 w-6 text-emerald-400" />,
-      badge: "Practical Needs",
-      glow: "rgba(16, 185, 129, 0.2)",
-      iconBg: "bg-emerald-500/10 border-emerald-500/30",
-      tags: ["Focused Utility", "Clean UX"],
-    },
-  };
-
   return (
-    <Section id="what-we-build" variant="default">
+    <Section id="what-we-build" variant="default" className="py-20 lg:py-24">
       <Container>
+        {/* Simple & Clean Header */}
         <Reveal>
-          <SectionHeader
-            eyebrow={whatWeBuild.eyebrow}
-            title={whatWeBuild.title}
-            subtitle={whatWeBuild.subtitle}
-          />
+          <div className="mx-auto max-w-2xl text-center mb-14">
+            <div className="q9-eyebrow mb-2">
+              <span>What We Build</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Practical Mobile Applications
+            </h2>
+            <p className="mt-3 text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+              We engineer clean, reliable native apps across practical categories to make everyday life simpler.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {whatWeBuild.cards.map((card, idx) => {
-            const visual =
-              cardVisuals[card.id as keyof typeof cardVisuals] ||
-              cardVisuals.photography;
-
-            return (
-              <Reveal key={card.id} delay={0.08 * (idx + 1)}>
-                <SpotlightCard
-                  spotlightColor={visual.glow}
-                  className="flex flex-col justify-between h-full group"
-                >
-                  <div>
-                    {/* Top Row: Icon Container + Category Tag */}
-                    <div className="flex items-center justify-between gap-4 mb-6">
-                      <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-300 group-hover:scale-105 shadow-md ${visual.iconBg}`}
-                      >
-                        {visual.icon}
-                      </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-400 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/[0.04] px-2.5 py-1">
-                        {visual.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white transition-colors duration-200 group-hover:text-[#ff8c1a]">
-                      {card.category}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-                      {card.description}
-                    </p>
-
-                    {/* Technical Capability Micro-Tags */}
-                    <div className="mt-5 flex flex-wrap gap-1.5">
-                      {visual.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/5 rounded-lg px-2.5 py-1"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+        {/* 4 Clean, Balanced Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {areas.map((item, idx) => (
+            <Reveal key={item.title} delay={0.08 * (idx + 1)}>
+              <div className="flex flex-col justify-between h-full p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ff7a00]/40 hover:shadow-md transition-all duration-300 group">
+                <div>
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl border mb-5 ${item.iconBg}`}>
+                    {item.icon}
                   </div>
 
-                  {features.apps && (
-                    <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10">
-                      <Link
-                        href="/products"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ea580c] dark:text-[#ff8c1a] hover:text-[#c2410c] dark:hover:text-white transition-colors"
-                      >
-                        <span>Explore apps</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  )}
-                </SpotlightCard>
-              </Reveal>
-            );
-          })}
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-[#ea580c] dark:group-hover:text-[#ffaa00] transition-colors">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed font-normal">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
+                  <Link
+                    href="/products"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ea580c] dark:text-[#ffaa00] group-hover:gap-2 transition-all"
+                  >
+                    <span>View applications</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </Section>

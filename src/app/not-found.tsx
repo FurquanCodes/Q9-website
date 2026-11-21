@@ -13,9 +13,9 @@ export default function NotFound() {
       />
 
       <Container className="relative z-10 max-w-xl">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#ffaa00] rounded-full border border-[#ff7a00]/30 bg-[#ff7a00]/10 px-4 py-1.5 inline-block mb-6 shadow-[0_0_15px_rgba(255,106,0,0.15)]">
-          404 Error
-        </span>
+        <div className="q9-eyebrow mb-6">
+          <span>404 Error</span>
+        </div>
 
         <h1 className="text-5xl sm:text-7xl font-black tracking-tight text-white font-mono">
           404

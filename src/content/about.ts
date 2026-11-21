@@ -1,42 +1,42 @@
 export const aboutContent = {
   hero: {
-    eyebrow: "About us",
-    title: "About Us",
+    eyebrow: "About Us",
+    title: "Software Built by People, for People",
     subtitle:
-      "At Q9 Technologies, we approach app development with a clear purpose: build products that serve real needs.",
+      "We believe the best mobile apps are quiet, fast, and respectful of your time.",
   },
   introParagraphs: [
-    "At Q9 Technologies, we approach app development with a clear purpose: build products that serve real needs.",
-    "Every application begins with a problem worth solving. We explore how people approach that problem, identify opportunities to make the experience simpler, and develop solutions that fit naturally into their daily lives.",
-    "Our work spans the mobile app lifecycle, from identifying product opportunities and developing user-friendly experiences to launching, evaluating performance, and making continuous improvements. We use feedback, practical insights, and product performance to guide our decisions and help our applications evolve with users' needs.",
+    "We began with a small, focused group of engineers who were frustrated by bloated apps that clutter your day with ads and push notifications. We wanted to build something different: mobile software that gets out of your way — tools that do their job exceptionally well and run smoothly every time you open them.",
+    "Today, we engineer native applications for Android and iOS across photography, daily productivity, and system utilities. Because our development is 100% in-house, every UI interaction, native gesture, and backend API is crafted by people who genuinely care about the craft.",
+    "We don't chase vanity metrics or design for design's sake. We listen to everyday people who use our apps, find where the friction is, and push continuous refinements so our software stays dependable for years to come.",
   ],
   ongoingProcessCallout:
-    "We see app development as an ongoing process rather than a one-time delivery. A successful product requires attention to usability, reliability, performance, and the changing expectations of its audience.",
+    "Great software feels invisible. It solves your problem in three seconds, respects your privacy, and lets you get right back to your life.",
   mission: {
-    eyebrow: "Mission",
-    title: "Our Mission",
+    eyebrow: "Our Mission",
+    title: "Simpler Everyday Software",
     statement:
-      "To build useful Android and iOS applications that address real user needs through simple, accessible, and reliable digital experiences.",
+      "To build native iOS and Android applications that solve real-world hassles through honest design, reliable offline-first performance, and zero bloat.",
   },
   vision: {
-    eyebrow: "Vision",
-    title: "Our Vision",
+    eyebrow: "Our Vision",
+    title: "A Studio Built on Craft & Merit",
     statement:
-      "To make technology more practical and accessible through mobile products that improve everyday experiences, while building a workplace where people and partners can develop their capabilities, contribute meaningfully, and grow through opportunity and merit.",
+      "To grow an independent engineering house respected globally for mobile craftsmanship, where passionate developers and designers build world-class products and advance through true merit and ownership.",
   },
   lookingAhead: {
     eyebrow: "Looking Ahead",
-    title: "Looking Ahead",
+    title: "Building for Tomorrow",
     paragraphs: [
-      "At Q9 Technologies, we see every product as an opportunity to understand users better, solve a meaningful problem, and create something useful.",
-      "We are committed to building with purpose, learning through experience, and improving through consistent effort. As technology and user expectations continue to change, our focus remains on creating mobile applications that offer practical value and experiences people can rely on.",
+      "Hardware and platforms will keep evolving — new chipsets, new screen form factors, and emerging technologies. But the human desire for tools that work reliably and respect your attention will never change.",
+      "As long as people rely on phones in their daily routines, our mission stays steady: stay curious, stay humble, and build mobile software that makes tomorrow just a little bit simpler.",
     ],
-    signoff: "Q9 Technologies — Simpler Tomorrow",
+    signoff: "Simpler Tomorrow",
   },
   ctaBanner: {
     headline: "Simpler Tomorrow",
     paragraph:
-      "We are committed to building with purpose, learning through experience, and improving through consistent effort.",
+      "Have an app concept, need native mobile engineering, or want to explore co-development? Let's have a conversation.",
     buttonText: "Get in touch",
     buttonHref: "/contact",
   },

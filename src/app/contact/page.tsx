@@ -40,7 +40,7 @@ export default function ContactPage() {
       {/* 1. Page Hero */}
       <PageHero
         eyebrow="Studio Inquiries"
-        title="Contact Q9 Technologies"
+        title="Get in Touch"
         subtitle="Let's discuss your product roadmap, mobile engineering requirements, and collaborative opportunities."
       />
 

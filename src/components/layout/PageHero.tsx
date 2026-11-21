@@ -32,8 +32,11 @@ export function PageHero({
 
       <Container className="relative z-10 text-center">
         {eyebrow && (
-          <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#ff7a00]/30 bg-[#ff7a00]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#ffaa00] shadow-[0_0_15px_rgba(255,106,0,0.15)]">
-            {eyebrow}
+          <div className="mb-4 inline-flex items-center gap-2 justify-center">
+            <span className="h-[2px] w-4 rounded-full bg-[#ea580c] dark:bg-[#ff8c1a]" />
+            <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a]">
+              {eyebrow}
+            </span>
           </div>
         )}
         <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl leading-[1.12]">

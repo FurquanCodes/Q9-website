@@ -48,7 +48,7 @@ export default function ApproachPage() {
       icon: <MessageSquare className="h-7 w-7 text-[#ffaa00]" aria-hidden="true" />,
       glow: "rgba(255, 170, 0, 0.2)",
       bg: "bg-amber-500/10 border-amber-500/30",
-      deliverable: "Product Telemetry & User Insights",
+      deliverable: "Real User Feedback & Usage Insights",
     },
     {
       icon: <RefreshCw className="h-7 w-7 text-emerald-400" aria-hidden="true" />,
@@ -91,9 +91,10 @@ export default function ApproachPage() {
                       <div className={`lg:col-span-6 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
                         <SpotlightCard spotlightColor={meta.glow} className="p-8 sm:p-10 relative">
                           <div className="flex items-center justify-between gap-4 mb-5">
-                            <span className="text-xs font-bold uppercase tracking-widest text-[#ff8c1a] rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1">
-                              Phase {step.step}
-                            </span>
+                            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a] font-mono">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c] dark:bg-[#ff8c1a]" />
+                              <span>Phase {step.step}</span>
+                            </div>
                             <div className={`flex h-12 w-12 items-center justify-center rounded-2xl border shadow-md ${meta.bg}`}>
                               {meta.icon}
                             </div>
@@ -137,9 +138,9 @@ export default function ApproachPage() {
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-6 border-t border-slate-200 dark:border-white/10">
                   <div className="flex items-center gap-3">
-                    <div className="h-2 w-2 rounded-full bg-[#ff7a00] animate-ping" />
+                    <div className="h-2 w-2 rounded-full bg-[#ff7a00]" />
                     <span className="text-xs font-bold uppercase tracking-widest text-[#ea580c] dark:text-[#ff8c1a]">
-                      Q9 Lifecycle Assurance
+                      Lifecycle Assurance
                     </span>
                   </div>
                   <Link

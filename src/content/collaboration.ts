@@ -12,7 +12,7 @@ export const collaborationPillars: CollaborationPillar[] = [
     title: "Specialized Mobile Co-Engineering",
     subtitle: "Partnering with fellow software houses and digital agencies",
     description:
-      "When peer agencies, tech firms, or web software houses require dedicated native iOS (Swift) or Android (Kotlin) expertise, Q9 integrates seamlessly as a reliable engineering co-development partner.",
+      "When peer agencies, tech firms, or web software houses require dedicated native iOS (Swift) or Android (Kotlin) expertise, our team integrates seamlessly as a reliable engineering co-development partner.",
     benefits: [
       "White-label or collaborative co-delivery",
       "Strict NDA & IP ownership protection",

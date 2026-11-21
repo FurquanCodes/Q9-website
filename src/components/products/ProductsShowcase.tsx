@@ -2,151 +2,174 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Camera, CheckSquare, Wrench, Smartphone, ArrowRight, Check, Sparkles } from "lucide-react";
+import { Camera, CheckSquare, Wrench, Activity, ArrowRight, Check } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { productsList, productsContent } from "@/content/apps";
+
+interface SimpleProduct {
+  id: string;
+  name: string;
+  category: "Photography" | "Productivity" | "Utilities";
+  tagline: string;
+  description: string;
+  platforms: string[];
+  features: string[];
+}
+
+const products: SimpleProduct[] = [
+  {
+    id: "lumina-raw",
+    name: "Lumina RAW Studio",
+    category: "Photography",
+    tagline: "Pro Mobile Camera & Photo Editing",
+    description:
+      "A mobile camera application designed for photographers, offering manual exposure controls, RAW photo capture, and clean image editing tools.",
+    platforms: ["iOS", "Android"],
+    features: ["Manual ISO & shutter controls", "Lossless RAW image capture", "Clean, tactile interface"],
+  },
+  {
+    id: "flowstate-tasks",
+    name: "FlowState Workspace",
+    category: "Productivity",
+    tagline: "Distraction-Free Task Management",
+    description:
+      "A lightweight personal productivity app built to help individuals plan daily tasks, track progress, and stay focused without digital clutter.",
+    platforms: ["iOS", "Android"],
+    features: ["Fast local task capture", "Distraction-free sprint timer", "Seamless offline functionality"],
+  },
+  {
+    id: "omnitool-utility",
+    name: "OmniTool Suite",
+    category: "Utilities",
+    tagline: "Everyday Pocket Utilities",
+    description:
+      "An all-in-one suite of essential tools including quick unit converters, simple calculators, and diagnostic utilities in a compact, fast app.",
+    platforms: ["iOS", "Android"],
+    features: ["Under 20MB lightweight footprint", "100% offline functionality", "Zero tracking or telemetry"],
+  },
+  {
+    id: "cleanpulse-monitor",
+    name: "CleanPulse Monitor",
+    category: "Utilities",
+    tagline: "Device Health & Storage Telemetry",
+    description:
+      "A straightforward mobile utility that helps users monitor storage space, battery health trends, and memory usage with complete privacy.",
+    platforms: ["Android", "iOS"],
+    features: ["Storage and cache overview", "Battery cycle tracking", "Completely private on-device processing"],
+  },
+];
 
 export function ProductsShowcase() {
-  const [activeFilter, setActiveFilter] = useState<string>("all");
+  const [activeCategory, setActiveCategory] = useState<string>("All");
 
-  const filteredProducts = productsList.filter((product) => {
-    if (activeFilter === "all") return true;
-    return product.category.toLowerCase() === activeFilter.toLowerCase();
+  const categories = ["All", "Photography", "Productivity", "Utilities"];
+
+  const filteredProducts = products.filter((p) => {
+    if (activeCategory === "All") return true;
+    return p.category === activeCategory;
   });
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
+  const getCategoryIcon = (cat: string) => {
+    switch (cat) {
       case "Photography":
-        return <Camera className="h-5 w-5 text-[#ff8c1a]" />;
+        return <Camera className="h-5 w-5 text-[#ea580c] dark:text-[#ff8c1a]" />;
       case "Productivity":
-        return <CheckSquare className="h-5 w-5 text-[#ffaa00]" />;
+        return <CheckSquare className="h-5 w-5 text-[#d97706] dark:text-[#ffaa00]" />;
       case "Utilities":
-        return <Wrench className="h-5 w-5 text-emerald-400" />;
+        return <Wrench className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />;
       default:
-        return <Sparkles className="h-5 w-5 text-[#ff7a00]" />;
+        return <Activity className="h-5 w-5 text-blue-600 dark:text-blue-400" />;
     }
   };
 
   return (
-    <Section variant="default">
+    <Section variant="default" className="py-16 sm:py-20">
       <Container>
-        {/* Category Filter Pills */}
+        {/* Segmented Category Filter */}
         <Reveal>
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-            {productsContent.filters.map((filter) => {
-              const isActive = activeFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  onClick={() => setActiveFilter(filter.id)}
-                  className={`rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "bg-gradient-to-r from-[#ff6a00] to-[#ffaa00] text-white shadow-[0_0_20px_rgba(255,106,0,0.35)]"
-                      : "border border-slate-200 dark:border-white/10 bg-white dark:bg-[#13151f] text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-[#ff7a00]/40 shadow-sm dark:shadow-none"
-                  }`}
-                >
-                  {filter.label}
-                </button>
-              );
-            })}
+          <div className="flex justify-center mb-12 sm:mb-16">
+            <div className="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-100 dark:bg-[#12141c] border border-slate-200/80 dark:border-white/10 gap-1 shadow-sm">
+              {categories.map((cat) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`rounded-xl px-4 sm:px-6 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? "bg-[#ea580c] dark:bg-[#ff7a00] !text-white shadow-sm font-bold"
+                        : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Clean, Simple 2-Column Product Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {filteredProducts.map((product, idx) => (
-            <Reveal key={product.id} delay={0.1 * (idx + 1)}>
-              <SpotlightCard
-                spotlightColor="rgba(255, 122, 0, 0.16)"
-                className="h-full p-6 sm:p-8 flex flex-col justify-between border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#0e1017]/90 rounded-3xl group shadow-sm dark:shadow-none"
-              >
+            <Reveal key={product.id} delay={0.08 * (idx + 1)}>
+              <div className="flex flex-col justify-between h-full p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0e1017] shadow-sm hover:border-[#ff7a00]/40 transition-all duration-300">
                 <div>
-                  {/* Top Row: Category Icon & Status Badge */}
-                  <div className="flex items-center justify-between mb-4">
+                  {/* Top Bar: Icon + Category + Platforms */}
+                  <div className="flex items-center justify-between mb-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 group-hover:border-[#ff7a00]/40 transition-colors">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04]">
                         {getCategoryIcon(product.category)}
                       </div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                         {product.category}
                       </span>
                     </div>
 
-                    <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
-                      {product.status}
-                    </span>
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
+                      {product.platforms.join(" & ")}
+                    </div>
                   </div>
 
-                  {/* Product Title & Tagline */}
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-[#ffaa00] transition-colors">
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                     {product.name}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-slate-700 dark:text-zinc-300">
+
+                  <p className="mt-1 text-xs font-semibold text-[#ea580c] dark:text-[#ffaa00]">
                     {product.tagline}
                   </p>
 
-                  {/* Detailed Description */}
-                  <p className="mt-3.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                  <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed font-normal">
                     {product.description}
                   </p>
 
-                  {/* Feature Highlights */}
-                  <div className="mt-5 space-y-2 border-t border-slate-200 dark:border-white/[0.08] pt-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                      Engineering Highlights
-                    </span>
-                    {product.highlights.map((highlight) => (
-                      <div key={highlight} className="flex items-start gap-2 text-xs text-slate-700 dark:text-zinc-300">
-                        <Check className="h-3.5 w-3.5 text-[#ff8c1a] shrink-0 mt-0.5" />
-                        <span>{highlight}</span>
+                  {/* Clean 3 Feature Bullets */}
+                  <div className="mt-5 space-y-2 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
+                    {product.features.map((feat) => (
+                      <div key={feat} className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-zinc-300">
+                        <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span>{feat}</span>
                       </div>
                     ))}
                   </div>
-
-                  {/* Technical Telemetry Specs */}
-                  <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-black/40 p-3 text-[11px]">
-                    <div>
-                      <span className="text-[10px] text-slate-500 dark:text-zinc-500 uppercase tracking-wider">Engine</span>
-                      <div className="font-mono text-slate-800 dark:text-zinc-200 truncate">{product.specs.engine}</div>
-                    </div>
-                    <div>
-                      <span className="text-[10px] text-slate-500 dark:text-zinc-500 uppercase tracking-wider">Target FPS</span>
-                      <div className="font-mono text-emerald-600 dark:text-emerald-400 truncate">{product.specs.targetFps}</div>
-                    </div>
-                    <div>
-                      <span className="text-[10px] text-slate-500 dark:text-zinc-500 uppercase tracking-wider">Storage</span>
-                      <div className="font-mono text-[#d97706] dark:text-[#ffaa00] truncate">{product.specs.sync}</div>
-                    </div>
-                  </div>
                 </div>
 
-                {/* Card Footer: Platforms & Request Action */}
-                <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    {product.platforms.map((platform) => (
-                      <span
-                        key={platform}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-zinc-300"
-                      >
-                        <Smartphone className="h-3 w-3 text-[#ff8c1a]" />
-                        <span>{platform} Native</span>
-                      </span>
-                    ))}
-                  </div>
-
+                {/* Footer Action */}
+                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between">
+                  <span className="text-xs font-medium text-slate-500 dark:text-zinc-500">
+                    {product.category}
+                  </span>
                   <Link
-                    href="/contact"
+                    href={`/contact?subject=Product+Inquiry:+${encodeURIComponent(product.name)}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ea580c] dark:text-[#ffaa00] hover:text-[#c2410c] dark:hover:text-white transition-colors"
                   >
-                    <span>Beta Access</span>
+                    <span>Inquire about app</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
-              </SpotlightCard>
+              </div>
             </Reveal>
           ))}
         </div>

@@ -209,10 +209,10 @@ export const productsList: ProductItem[] = [
 
 export const productsContent = {
   hero: {
-    eyebrow: "Google Play Portfolio",
+    eyebrow: "Our Products",
     title: "Applications & Products",
     subtitle:
-      "Explore our real live applications published on the Google Play Store across photography, productivity, and essential daily utilities.",
+      "Explore mobile applications engineered across photography, productivity, and essential daily utilities.",
   },
   developerUrl: "https://play.google.com/store/apps/dev?id=6609088483229624636&hl=en",
   filters: [

@@ -6,7 +6,7 @@ import { ExternalLink, Check, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { productsList, productsContent, ProductItem } from "@/content/apps";
+import { productsList, ProductItem } from "@/content/apps";
 
 function GooglePlayIcon({ className }: { className?: string }) {
   return (
@@ -35,36 +35,6 @@ export function ProductsShowcase() {
   return (
     <Section variant="default" className="py-14 sm:py-20">
       <Container>
-        {/* Google Play Store Developer Profile Banner */}
-        <Reveal>
-          <div className="mb-10 sm:mb-12 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#12141c] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-            <div className="flex items-center gap-3.5 text-center sm:text-left">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 text-[#ea580c] dark:text-[#ff8c1a]">
-                <GooglePlayIcon className="h-5 w-5 fill-current" />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
-                  Live on Google Play Store as{" "}
-                  <span className="text-[#ea580c] dark:text-[#ff8c1a]">ZYRO APPS</span>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-zinc-400">
-                  12 published Android applications across photography, daily productivity, and utility tools
-                </p>
-              </div>
-            </div>
-
-            <a
-              href={productsContent.developerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.04] text-slate-800 dark:text-white hover:border-[#ff7a00] hover:text-[#ea580c] dark:hover:text-[#ff8c1a] transition-all shrink-0 shadow-sm"
-            >
-              <span>View Developer Profile</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </Reveal>
-
         {/* Segmented Category Filter */}
         <Reveal>
           <div className="flex justify-center mb-10 sm:mb-14">

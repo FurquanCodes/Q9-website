@@ -72,7 +72,7 @@ export function HeroSlider() {
   return (
     <div className="relative mx-auto w-full max-w-[500px]">
       {/* 1. Pure, Clean Photo Showcase — Zero Pills, Zero Overlaid Cards */}
-      <div className="relative h-[380px] sm:h-[420px] w-full overflow-hidden rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-lg dark:shadow-2xl bg-slate-100 dark:bg-[#0e1017]">
+      <div className="relative h-[290px] xs:h-[340px] sm:h-[420px] w-full overflow-hidden rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-lg dark:shadow-2xl bg-slate-100 dark:bg-[#0e1017]">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSlide.id}

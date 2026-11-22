@@ -46,7 +46,7 @@ export function MapEmbed() {
         </div>
 
         {/* Commanding Large Map Viewport */}
-        <div className="relative h-[440px] sm:h-[500px] lg:h-[560px] w-full bg-slate-100 dark:bg-[#11131e]">
+        <div className="relative h-[300px] sm:h-[450px] lg:h-[560px] w-full bg-slate-100 dark:bg-[#11131e]">
           <iframe
             src={site.mapEmbedUrl}
             title="Q9 Technologies Rawalpindi Studio Location"

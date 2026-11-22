@@ -21,7 +21,7 @@ export function CTABanner({
     <section className="relative overflow-hidden py-16 sm:py-24">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-[36px] border border-slate-200 dark:border-white/10 bg-white dark:bg-gradient-to-br dark:from-[#181a24]/95 dark:via-[#13151f]/95 dark:to-[#0c0d13]/98 px-8 py-16 sm:px-16 sm:py-24 text-center shadow-xl dark:shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_50px_rgba(255,106,0,0.1)] backdrop-blur-2xl">
+          <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-slate-200 dark:border-white/10 bg-white dark:bg-gradient-to-br dark:from-[#181a24]/95 dark:via-[#13151f]/95 dark:to-[#0c0d13]/98 px-5 py-12 sm:px-16 sm:py-24 text-center shadow-xl dark:shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_50px_rgba(255,106,0,0.1)] backdrop-blur-2xl">
             {/* Top illuminated laser line */}
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff7a00] to-transparent shadow-[0_0_20px_rgba(255,122,0,0.8)]" />
 

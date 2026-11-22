@@ -29,6 +29,7 @@ interface TeamCardProps {
 
 function TeamMemberCard({ member, index }: TeamCardProps) {
   const [imageError, setImageError] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   // Alternating asymmetrical corner shapes from the reference template:
   // Even index: Top-Left & Bottom-Right large curves
@@ -36,8 +37,8 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
   const isEven = index % 2 === 0;
 
   const shapeClasses = isEven
-    ? "rounded-tl-[48px] sm:rounded-tl-[64px] rounded-br-[48px] sm:rounded-br-[64px] rounded-tr-2xl rounded-bl-2xl"
-    : "rounded-tr-[48px] sm:rounded-tr-[64px] rounded-bl-[48px] sm:rounded-bl-[64px] rounded-tl-2xl rounded-br-2xl";
+    ? "rounded-tl-[44px] sm:rounded-tl-[64px] rounded-br-[44px] sm:rounded-br-[64px] rounded-tr-2xl rounded-bl-2xl"
+    : "rounded-tr-[44px] sm:rounded-tr-[64px] rounded-bl-[44px] sm:rounded-bl-[64px] rounded-tl-2xl rounded-br-2xl";
 
   // Alternating warm peach (even) vs cool periwinkle (odd) pastel backdrops
   const themeClasses = isEven
@@ -48,13 +49,15 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
 
   return (
     <div
-      className={`group relative h-[430px] sm:h-[460px] lg:h-[480px] w-full overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-orange-400/80 dark:hover:border-[#ff7a00]/70 ${shapeClasses} ${themeClasses}`}
+      onClick={() => setIsExpanded((prev) => !prev)}
+      className={`group relative h-[420px] sm:h-[460px] lg:h-[480px] w-full overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-orange-400/80 dark:hover:border-[#ff7a00]/70 cursor-pointer ${shapeClasses} ${themeClasses}`}
     >
       {/* Top Floating Action: LinkedIn Button */}
       <a
         href={member.linkedin}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={(e) => e.stopPropagation()}
         className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-white/90 hover:bg-[#0077b5] hover:border-[#0077b5] hover:text-white hover:scale-110 transition-all duration-300 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         aria-label={`View ${member.name}'s LinkedIn profile`}
         title={`Connect with ${member.name} on LinkedIn`}
@@ -114,14 +117,20 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
           {member.department}
         </p>
 
-        {/* Narrative Bio & Specialties (Smoothly revealed on hover) */}
-        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-400 ease-in-out">
+        {/* Narrative Bio & Specialties (Smoothly revealed on hover on desktop, or tap on mobile) */}
+        <div
+          className={`grid transition-all duration-400 ease-in-out ${
+            isExpanded
+              ? "grid-rows-[1fr]"
+              : "grid-rows-[0fr] lg:group-hover:grid-rows-[1fr]"
+          }`}
+        >
           <div className="overflow-hidden">
-            <p className="mt-2.5 text-xs !text-white/95 leading-relaxed font-light line-clamp-3">
+            <p className="mt-2 text-xs !text-white/95 leading-relaxed font-light line-clamp-3">
               {member.bio}
             </p>
 
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
               {member.specialties.map((spec) => (
                 <span
                   key={spec}
@@ -132,6 +141,12 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Touch device helper hint */}
+        <div className="lg:hidden mt-2 pt-1 border-t border-white/10 flex items-center justify-between text-[11px] font-medium text-white/70">
+          <span>{isExpanded ? "Tap to collapse" : "Tap for bio & skills"}</span>
+          <span className="text-[#ffaa00] text-xs font-bold">{isExpanded ? "▲" : "▼"}</span>
         </div>
       </div>
     </div>

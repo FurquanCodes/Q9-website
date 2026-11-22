@@ -97,7 +97,7 @@ export function ProductsShowcase() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`rounded-xl px-4 sm:px-6 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${isActive
+                    className={`rounded-xl px-3 sm:px-6 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${isActive
                       ? "bg-[#ea580c] dark:bg-[#ff7a00] !text-white shadow-sm font-bold"
                       : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.04]"
                       }`}

@@ -9,6 +9,7 @@ export const site = {
   phoneTel: "+923275005540",
   whatsapp: "https://wa.me/923275005540", // shown only if features.whatsapp is true
   linkedin: "https://www.linkedin.com/company/116006515/",
+  playStore: "https://play.google.com/store/apps/dev?id=6609088483229624636&hl=en",
   address: {
     line1: "44b Commercial Market Rd",
     city: "Rawalpindi City",

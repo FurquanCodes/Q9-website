@@ -23,6 +23,20 @@ function LinkedinIcon({ className }: { className?: string }) {
   );
 }
 
+function GooglePlayIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="m3.609 1.814.004-.002A1.91 1.91 0 0 0 3 3.327v17.346c0 .61.275 1.155.71 1.517l.003.002 9.718-9.717v-.036L3.609 1.814zm11.13 8.358-2.264 2.264 2.264 2.264 2.668-1.528c.762-.437.762-1.144 0-1.58l-2.668-1.42zm-3.676-1.412L4.797 2.493a1.455 1.455 0 0 1 .846-.264c.386 0 .764.12 1.077.34l7.986 4.57-3.643 1.621zm0 6.478 3.643 1.622-7.986 4.569a1.983 1.983 0 0 1-1.077.34 1.455 1.455 0 0 1-.846-.263l6.266-6.268z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -56,6 +70,17 @@ export function Footer() {
                 aria-label="Q9 Technologies on LinkedIn"
               >
                 <LinkedinIcon className="h-5 w-5" />
+              </a>
+
+              <a
+                href={site.playStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#13151f] text-[#ea580c] dark:text-[#ffaa00] transition-all hover:bg-[#ff6a00] hover:text-white hover:border-[#ff6a00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00]"
+                aria-label="ZYRO APPS by Q9 on Google Play"
+                title="Google Play Developer Portfolio"
+              >
+                <GooglePlayIcon className="h-4 w-4 fill-current" />
               </a>
             </div>
           </div>

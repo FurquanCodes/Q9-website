@@ -214,7 +214,7 @@ export const productsContent = {
     subtitle:
       "Explore our real live applications published on the Google Play Store across photography, productivity, and essential daily utilities.",
   },
-  developerUrl: "https://play.google.com/store/apps/developer?id=ZYRO+APPS",
+  developerUrl: "https://play.google.com/store/apps/dev?id=6609088483229624636&hl=en",
   filters: [
     { id: "All", label: "All Products" },
     { id: "Photography", label: "Photography" },

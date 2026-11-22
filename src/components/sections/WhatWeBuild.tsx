@@ -10,25 +10,25 @@ import { Reveal } from "@/components/ui/Reveal";
 const areas = [
   {
     title: "Photography Apps",
-    description: "Intuitive camera and media tools designed for capturing, editing, and sharing everyday moments.",
+    description: "Creative visual tools like SLDR Photo Collage and Cam Trace AR designed for everyday creators.",
     icon: <Camera className="h-6 w-6 text-[#ea580c] dark:text-[#ff8c1a]" />,
     iconBg: "bg-orange-500/10 border-orange-500/20",
   },
   {
     title: "Productivity Tools",
-    description: "Distraction-free task and workflow applications that help users stay organized and get things done.",
+    description: "Task and language assistants like AI Translator, Docket To-Do, and Expense Manager to keep life organized.",
     icon: <CheckSquare className="h-6 w-6 text-[#d97706] dark:text-[#ffaa00]" />,
     iconBg: "bg-amber-500/10 border-amber-500/20",
   },
   {
     title: "Daily Utilities",
-    description: "Lightweight, practical tools built to solve routine problems quickly and reliably offline.",
+    description: "Essential mobile tools like Recoverit, MiPlay 4K, GPS GO, Flik Screen, and Files Manager built for speed.",
     icon: <Wrench className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />,
     iconBg: "bg-emerald-500/10 border-emerald-500/20",
   },
   {
     title: "Custom Solutions",
-    description: "Purpose-built mobile applications developed collaboratively to meet specific industry needs.",
+    description: "Purpose-built native mobile applications developed collaboratively for partners worldwide.",
     icon: <Sparkles className="h-6 w-6 text-blue-600 dark:text-blue-400" />,
     iconBg: "bg-blue-500/10 border-blue-500/20",
   },

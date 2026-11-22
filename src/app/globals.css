@@ -555,3 +555,28 @@ html.light ::-webkit-scrollbar-thumb {
 html.light ::-webkit-scrollbar-thumb:hover {
   background: #ea580c;
 }
+
+/* 11. Mobile High-Performance & 60-120fps Smooth Touch Scrolling Optimizations */
+@media (max-width: 768px) {
+  /* Eliminate heavy GPU rasterization overhead from multi-layer blurs on iOS WebKit */
+  .q9-card,
+  html:not(.light) .q9-card,
+  [data-theme="dark"] .q9-card,
+  .dark .q9-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Prevent horizontal touch jitter and ensure silky native momentum scrolling */
+  html, body {
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  /* Header on mobile: fast, crisp blur */
+  header.fixed {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+}

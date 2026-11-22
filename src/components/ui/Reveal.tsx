@@ -16,10 +16,10 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.85,
-  yOffset = 28,
+  duration = 0.5,
+  yOffset = 20,
   className,
-  amount = 0.2,
+  amount = 0.1,
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -31,11 +31,11 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount, margin: "0px 0px -60px 0px" }}
+      viewport={{ once: true, amount, margin: "0px 0px -20px 0px" }}
       transition={{
         duration,
         delay,
-        ease: [0.22, 1, 0.36, 1], // Smooth luxury cubic-bezier deceleration
+        ease: [0.22, 1, 0.36, 1], // Smooth cubic-bezier deceleration
       }}
       className={cn(className)}
     >

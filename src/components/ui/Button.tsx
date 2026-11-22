@@ -45,6 +45,10 @@ export function Button({
     className
   );
 
+  const handleClick: React.MouseEventHandler<HTMLElement> | undefined = props.onClick
+    ? (e) => props.onClick?.(e as unknown as React.MouseEvent<HTMLButtonElement>)
+    : undefined;
+
   if (href) {
     if (isExternal) {
       return (
@@ -53,13 +57,18 @@ export function Button({
           className={combinedClass}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={handleClick}
         >
           {children}
         </a>
       );
     }
     return (
-      <Link href={href} className={combinedClass}>
+      <Link
+        href={href}
+        className={combinedClass}
+        onClick={handleClick}
+      >
         {children}
       </Link>
     );

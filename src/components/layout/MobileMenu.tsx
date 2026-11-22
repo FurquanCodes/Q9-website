@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, ArrowRight } from "lucide-react";
@@ -19,10 +19,14 @@ interface MobileMenuProps {
 
 export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
   const pathname = usePathname();
+  const prevPathname = useRef(pathname);
 
-  // Close menu on route change
+  // Close menu only when route actually changes (NOT on initial mount!)
   useEffect(() => {
-    onClose();
+    if (prevPathname.current !== pathname) {
+      prevPathname.current = pathname;
+      onClose();
+    }
   }, [pathname, onClose]);
 
   // Lock body scroll and handle Escape key
@@ -52,7 +56,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation"
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-white/98 dark:bg-[#090a0f]/98 backdrop-blur-2xl lg:hidden p-6 overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex flex-col justify-between bg-white dark:bg-[#090a0f] lg:hidden p-6 overflow-y-auto"
     >
       {/* Top Header */}
       <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] pb-6">
@@ -100,17 +104,18 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
       </nav>
 
       {/* Bottom Actions & Contact Info */}
-      <div className="border-t border-white/[0.08] pt-6 flex flex-col gap-4">
+      <div className="border-t border-slate-200 dark:border-white/[0.08] pt-6 flex flex-col gap-4">
         <Button
           href="/contact"
           variant="primary"
           size="lg"
+          onClick={onClose}
           className="w-full text-base justify-center shadow-lg"
         >
           Contact us
         </Button>
-        <div className="text-center text-xs text-zinc-400">
-          <p className="text-zinc-300 font-medium">{site.tagline}</p>
+        <div className="text-center text-xs text-slate-500 dark:text-zinc-400">
+          <p className="text-slate-700 dark:text-zinc-300 font-medium">{site.tagline}</p>
           <p className="mt-1">{site.email}</p>
         </div>
       </div>

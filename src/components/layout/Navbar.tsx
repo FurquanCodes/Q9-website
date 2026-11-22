@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
@@ -19,6 +19,10 @@ export function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const pathname = usePathname();
+
+  const handleCloseMobile = useCallback(() => {
+    setIsMobileOpen(false);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -108,7 +112,7 @@ export function Navbar() {
             {/* Mobile Hamburger Button */}
             <button
               type="button"
-              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              onClick={() => setIsMobileOpen((prev) => !prev)}
               className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#12141c] text-slate-800 dark:text-white transition-colors hover:border-[#ff7a00]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] lg:hidden cursor-pointer shadow-sm dark:shadow-none"
               aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMobileOpen}
@@ -127,7 +131,7 @@ export function Navbar() {
       {/* Mobile Navigation Drawer */}
       <MobileMenu
         isOpen={isMobileOpen}
-        onClose={() => setIsMobileOpen(false)}
+        onClose={handleCloseMobile}
         links={activeLinks}
       />
 

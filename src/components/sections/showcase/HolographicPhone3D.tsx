@@ -7,7 +7,6 @@ import { useReducedMotion } from "framer-motion";
 import { Rotate3d, RefreshCw } from "lucide-react";
 import * as THREE from "three";
 import { HOLOGRAPHIC_PHONE_3D_CONFIG } from "@/config/holographicPhone3D";
-import { useIsScrolling } from "@/hooks/useIsScrolling";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import type { ProductItem } from "@/content/apps";
 import {
@@ -121,6 +120,14 @@ function EntranceTimelineDriver({
   return null;
 }
 
+function PhoneFrameloopWake({ isActive }: { isActive: boolean }) {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    if (isActive) invalidate();
+  }, [isActive, invalidate]);
+  return null;
+}
+
 /**
  * Keeps the 3D Android phone & hologram projector centered cleanly across narrow & wide columns.
  */
@@ -134,14 +141,15 @@ function PhoneCameraRig() {
     const { camera } = getThree();
     const persp = camera as THREE.PerspectiveCamera;
     const aspect = width / Math.max(1, height);
-    const isNarrow = width < 380;
+    const isNarrow = width < 460;
 
     persp.fov = isNarrow ? camCfg.mobileFov : camCfg.fov;
     // Guarantee vertical + horizontal fit while keeping the flagship phone large and commanding
     const vHalfTan = Math.tan(THREE.MathUtils.degToRad(persp.fov) / 2);
     const hHalfTan = vHalfTan * aspect;
-    const neededZForWidth = hHalfTan > 0 ? 1.98 / hHalfTan : camCfg.position[2];
-    const neededZForHeight = vHalfTan > 0 ? 2.42 / vHalfTan : camCfg.position[2];
+    const neededZForWidth =
+      hHalfTan > 0 ? (isNarrow ? 2.08 : 1.98) / hHalfTan : camCfg.position[2];
+    const neededZForHeight = vHalfTan > 0 ? 2.74 / vHalfTan : camCfg.position[2];
 
     persp.position.set(
       camCfg.position[0],
@@ -345,8 +353,7 @@ export function HolographicPhone3D({
     pointerRef.current.y = 0;
   };
 
-  const isScrolling = useIsScrolling(120);
-  const isActive = isVisible && !isTabHidden && !isScrolling;
+  const isActive = isVisible && !isTabHidden;
 
   return (
     <div ref={stageContainerRef} className="relative flex w-full max-w-[540px] flex-col items-center">
@@ -358,7 +365,7 @@ export function HolographicPhone3D({
         onPointerCancel={finishDrag}
         onPointerLeave={handlePointerLeave}
         aria-label={`Interactive 3D flagship Android phone showcasing ${activeApp.name}. Drag horizontally to rotate 360 degrees.`}
-        className={`relative w-full h-[430px] sm:h-[570px] lg:h-[630px] touch-pan-y select-none ${
+        className={`relative w-full h-[455px] sm:h-[570px] lg:h-[630px] touch-pan-y select-none ${
           isDraggingUI ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -374,7 +381,7 @@ export function HolographicPhone3D({
           >
             <Canvas
               frameloop={isActive ? "always" : "demand"}
-              dpr={[camCfg.dpr[0], camCfg.dpr[1]]}
+              dpr={isLowEnd ? [1.25, 1.75] : [camCfg.dpr[0], camCfg.dpr[1]]}
               camera={{
                 position: [
                   camCfg.position[0],
@@ -407,6 +414,7 @@ export function HolographicPhone3D({
               }}
               style={{ background: "transparent" }}
             >
+              <PhoneFrameloopWake isActive={isActive} />
               <PhoneCameraRig />
               <EntranceTimelineDriver
                 hasEntered={hasEntered}

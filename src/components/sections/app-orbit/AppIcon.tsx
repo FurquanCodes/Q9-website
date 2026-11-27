@@ -305,7 +305,7 @@ function SingleAppIcon({
           position={[0, 0, 0.068]}
           onPointerOver={(e) => {
             e.stopPropagation();
-            if (!isMobile) {
+            if (!isMobile && e.pointerType === "mouse") {
               document.body.style.cursor = "pointer";
               const pos = rootRef.current?.position;
               const iconY = pos?.y ?? 0;
@@ -324,7 +324,7 @@ function SingleAppIcon({
           }}
           onPointerOut={(e) => {
             e.stopPropagation();
-            if (!isMobile) {
+            if (!isMobile && e.pointerType === "mouse") {
               document.body.style.cursor = "auto";
               onHoverChange(null);
             }

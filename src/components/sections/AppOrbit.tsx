@@ -8,7 +8,6 @@ import * as THREE from "three";
 import { APP_ORBIT_CONFIG } from "@/config/appOrbit";
 import { apps, ECOSYSTEM_SECTION_COPY } from "@/data/apps";
 import { useOrbitSimulation } from "@/hooks/useOrbitSimulation";
-import { useIsScrolling } from "@/hooks/useIsScrolling";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { GlassPanel } from "./app-orbit/GlassPanel";
 import { Q9Logo } from "./app-orbit/Q9Logo";
@@ -106,8 +105,11 @@ function CameraRig({
 
     const vFovRad = THREE.MathUtils.degToRad(targetFov);
     const hHalfTan = Math.tan(vFovRad / 2) * aspect;
+    const fitHalfWidth = isNarrow
+      ? APP_ORBIT_CONFIG.camera.minFitHalfWidthMobile
+      : APP_ORBIT_CONFIG.camera.minFitHalfWidth;
     const neededZ =
-      hHalfTan > 0 ? APP_ORBIT_CONFIG.camera.minFitHalfWidth / hHalfTan : baseZ;
+      hHalfTan > 0 ? fitHalfWidth / hHalfTan : baseZ;
 
     baseZRef.current = Math.max(baseZ, neededZ);
     persp.position.set(px, py, baseZRef.current);
@@ -214,6 +216,11 @@ function AppOrbitScene({
 }: AppOrbitSceneProps) {
   const [hoveredAppId, setHoveredAppId] = useState<string | null>(null);
   const hoveredWorldPosRef = useRef<THREE.Vector3 | null>(null);
+  const invalidate = useThree((s) => s.invalidate);
+
+  useEffect(() => {
+    if (!isPaused) invalidate();
+  }, [isPaused, invalidate]);
 
   const { simRef, entranceRef } = useOrbitSimulation({
     isHoverPaused: hoveredAppId !== null,
@@ -289,7 +296,6 @@ export function AppOrbit({ hasLogoSvg = false }: AppOrbitProps) {
   const [isInView, setIsInView] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
-  const isScrolling = useIsScrolling(120);
   const isInViewRef = useRef(false);
 
   const colors = APP_ORBIT_CONFIG.colors;
@@ -389,7 +395,7 @@ export function AppOrbit({ hasLogoSvg = false }: AppOrbitProps) {
 
   const reducedMotion = Boolean(prefersReducedMotion);
   const liteMode = isLowEnd;
-  const isActive = isInView && !isTabHidden && !isScrolling;
+  const isActive = isInView && !isTabHidden;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isMobile) return;
@@ -534,7 +540,7 @@ export function AppOrbit({ hasLogoSvg = false }: AppOrbitProps) {
           delay: reducedMotion ? 0 : 0.14,
           ease: EASE_OUT_WORD,
         }}
-        className="relative z-10 mx-auto mt-1 sm:mt-3 w-full h-[340px] sm:h-[470px] lg:h-[540px] overflow-visible"
+        className="relative z-10 mx-auto mt-1 sm:mt-3 w-full h-[395px] sm:h-[480px] lg:h-[540px] touch-pan-y overflow-visible"
       >
         {!webglAvailable ? (
           <AppOrbitFallback apps={apps} isDark={isDark} />
@@ -546,7 +552,7 @@ export function AppOrbit({ hasLogoSvg = false }: AppOrbitProps) {
           <WebGLErrorBoundary fallback={<AppOrbitFallback apps={apps} isDark={isDark} />}>
             <Canvas
               frameloop={isActive ? "always" : "demand"}
-              dpr={isMobile ? [1, 1.1] : [cam.dpr[0], cam.dpr[1]]}
+              dpr={isMobile ? [1.25, 1.75] : [cam.dpr[0], cam.dpr[1]]}
               camera={{
                 position: [cam.position[0], cam.position[1], cam.position[2]],
                 fov: cam.fov,
@@ -555,7 +561,7 @@ export function AppOrbit({ hasLogoSvg = false }: AppOrbitProps) {
               }}
               gl={{
                 alpha: true,
-                antialias: !isMobile,
+                antialias: true,
                 stencil: false,
                 depth: true,
                 preserveDrawingBuffer: false,

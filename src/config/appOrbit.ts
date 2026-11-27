@@ -33,14 +33,15 @@ export const APP_ORBIT_CONFIG = {
 
   camera: {
     fov: 36,
-    mobileFov: 44,
+    mobileFov: 40,
     position: [0, 0.24, 8.15] as const,
     lookAt: [0, -0.14, 0] as const,
     near: 0.1,
     far: 45,
-    dpr: [1, 1.25] as const,
+    dpr: [1, 2] as const,
     /** Minimum horizontal half-span (world units) guaranteed to fit inside narrow viewports */
     minFitHalfWidth: 4.35,
+    minFitHalfWidthMobile: 3.85,
     hoverNudgeFactor: 0.14,
     scrollDollyMax: 0.42,
     scrollYawMax: 0.08,

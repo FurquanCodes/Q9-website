@@ -466,7 +466,7 @@ export function AppShowcaseSection() {
           </div>
 
           {/* STEP 2.4 - 2.7: Center Interactive 360° 3D Flagship Android Phone, Hologram Podium & Orbiting Icons */}
-          <div className="lg:col-span-5 flex justify-center">
+          <div className="lg:col-span-5 mt-3 sm:mt-4 lg:mt-0 flex justify-center">
             <HolographicPhone3DDynamic
               apps={showcaseApps}
               activeApp={activeApp}

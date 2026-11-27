@@ -15,7 +15,7 @@ function AppOrbitPlaceholder() {
         <div className="mx-auto mt-4 h-10 w-80 max-w-full rounded-xl bg-[#14110D]/10 dark:bg-white/10" />
         <div className="mx-auto mt-3 h-5 w-96 max-w-full rounded-lg bg-[#14110D]/5 dark:bg-white/5" />
       </div>
-      <div className="mx-auto mt-1 sm:mt-3 h-[340px] sm:h-[470px] lg:h-[540px] w-full flex items-center justify-center">
+      <div className="mx-auto mt-1 sm:mt-3 h-[395px] sm:h-[480px] lg:h-[540px] w-full flex items-center justify-center">
         <div className="h-52 w-52 rounded-[34px] bg-gradient-to-br from-amber-200/30 via-white/70 to-orange-200/25 dark:from-[#161926] dark:via-[#11131d] dark:to-[#161926] border border-[#D4A24C]/25 dark:border-white/10" />
       </div>
     </section>
@@ -94,7 +94,7 @@ export function AppOrbitDynamic(props: AppOrbitProps) {
           <div className="mx-auto mt-4 h-10 w-80 max-w-full rounded-xl bg-[#14110D]/10 dark:bg-white/10" />
           <div className="mx-auto mt-3 h-5 w-96 max-w-full rounded-lg bg-[#14110D]/5 dark:bg-white/5" />
         </div>
-        <div className="mx-auto mt-1 sm:mt-3 h-[340px] sm:h-[470px] lg:h-[540px] w-full flex items-center justify-center">
+        <div className="mx-auto mt-1 sm:mt-3 h-[395px] sm:h-[480px] lg:h-[540px] w-full flex items-center justify-center">
           <div className="h-52 w-52 rounded-[34px] bg-gradient-to-br from-amber-200/30 via-white/70 to-orange-200/25 dark:from-[#161926] dark:via-[#11131d] dark:to-[#161926] border border-[#D4A24C]/25 dark:border-white/10" />
         </div>
       </section>

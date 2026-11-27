@@ -23,10 +23,10 @@ export const HOLOGRAPHIC_PHONE_3D_CONFIG = {
     fov: 35,
     mobileFov: 38,
     position: [0, 0.12, 6.25] as const,
-    lookAt: [0, -0.06, 0] as const,
+    lookAt: [0, 0.1, 0] as const,
     near: 0.1,
     far: 40,
-    dpr: [1, 1.25] as const,
+    dpr: [1.25, 2] as const,
   },
 
   /** Authentic flagship Android proportions (~9:19.5 tall, bold hero scale — NOT iPhone) */

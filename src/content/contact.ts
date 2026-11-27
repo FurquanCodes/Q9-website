@@ -28,13 +28,6 @@ export const contactContent = {
     linkedinValue: "Q9 Technologies",
     whatsappLabel: "WhatsApp",
   },
-  hours: {
-    title: "Studio hours",
-    weekdaysLabel: "Monday – Friday",
-    weekdaysValue: "09:00 – 18:00 PKT",
-    weekendLabel: "Saturday – Sunday",
-    weekendValue: "By scheduled appointment",
-  },
   form: {
     heading: "Send a message",
     subtitle: "Tell us what you're working on and we'll follow up directly.",

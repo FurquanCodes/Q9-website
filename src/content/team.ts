@@ -14,7 +14,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "nadir-abbas",
     name: "Nadir Abbas",
-    role: "CEO",
+    role: "CEO & Founder",
     department: "Executive Leadership",
     bio: "Guiding Q9 Technologies with a focused vision: building purposeful mobile applications that solve real-world problems and create a simpler tomorrow.",
     linkedin: "https://www.linkedin.com/in/nadir-abbas-942176313/",

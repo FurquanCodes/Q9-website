@@ -294,27 +294,6 @@ export function FoundersNote() {
                     </motion.p>
                   )}
                 </blockquote>
-
-                {/* Studio Credibility Strip */}
-                <motion.div
-                  initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : undefined}
-                  transition={{
-                    duration: shouldReduceMotion ? 0.22 : 0.42,
-                    delay: shouldReduceMotion ? 0 : 0.56,
-                    ease: EASE_OUT_UI,
-                  }}
-                  className="pt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-zinc-400 border-t border-slate-100 dark:border-white/[0.06]"
-                >
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-zinc-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500 dark:bg-[#ff6a00]" />
-                    Rawalpindi Studio HQ
-                  </span>
-                  <span>•</span>
-                  <span>100% In-House Team</span>
-                  <span>•</span>
-                  <span>Zero Bloatware</span>
-                </motion.div>
               </motion.div>
             </div>
           </motion.div>

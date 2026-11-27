@@ -83,7 +83,7 @@ export const homeContent = {
     quote:
       "We build with a simple rule: never ship an app you wouldn't gladly put on your own phone. The world doesn't need another app with ten menus and push notifications every hour. We build software that gets straight to the point, works reliably offline, and respects the person holding the device.",
     author: "Nadir Abbas",
-    role: "CEO & Co-founder",
+    role: "CEO & Founder",
     avatarUrl: "/images/team/nadir-abbas.jpg",
     linkedin: "https://www.linkedin.com/in/nadir-abbas-942176313/",
   },

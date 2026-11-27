@@ -103,7 +103,7 @@ export function generateOrganizationJsonLd() {
     slogan: site.tagline,
     description:
       "Q9 Technologies is an engineering-driven mobile app development studio specializing in iOS (Swift) and Android (Kotlin) applications across photography, productivity, and utilities.",
-    sameAs: [site.linkedin],
+    sameAs: [site.linkedin, site.playStore, site.instagram, site.youtube, site.facebook],
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.line1,
@@ -160,7 +160,7 @@ export function generateProfessionalServiceJsonLd() {
         closes: "18:00",
       },
     ],
-    sameAs: [site.linkedin],
+    sameAs: [site.linkedin, site.playStore, site.instagram, site.youtube, site.facebook],
     knowsAbout: [
       "Mobile Application Development",
       "iOS Native Engineering (Swift & SwiftUI)",

@@ -30,6 +30,8 @@ export const homeContent = {
       "We craft native iOS and Android applications that make everyday tasks simpler, smoother, and distraction-free.",
     primaryCta: "Work with us",
     secondaryCta: "Explore our apps",
+    backgroundLight: "/hero/light.webp",
+    backgroundDark: "/hero/dark.webp",
   },
   credentials: [
     {
@@ -126,11 +128,31 @@ export const homeContent = {
     ctaHref: "/approach",
   },
   ctaBanner: {
+    eyebrow: "Start Your Project",
     headline: "Simpler Tomorrow",
     paragraph:
       "Have an app idea or need native iOS and Android engineering? Let's connect and build something people will actually use.",
     buttonText: "Get in touch",
     buttonHref: "/contact",
+    secondaryButtonText: "Explore Published Apps",
+    secondaryButtonHref: "/products",
+    trustItems: [
+      {
+        id: "direct-founder",
+        label: "Direct Founder Access",
+        iconName: "Users" as const,
+      },
+      {
+        id: "native-platforms",
+        label: "Swift & Kotlin Native",
+        iconName: "Smartphone" as const,
+      },
+      {
+        id: "in-house-team",
+        label: "100% In-House Engineering",
+        iconName: "ShieldCheck" as const,
+      },
+    ],
   },
   contactPreview: {
     eyebrow: "Get in Touch",

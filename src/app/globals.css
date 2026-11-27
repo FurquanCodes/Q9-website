@@ -55,18 +55,40 @@ html {
   background-color: var(--bg);
   color: var(--text);
   color-scheme: dark;
-  scroll-behavior: smooth;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .animate-ping,
+  .animate-bounce,
+  .animate-pulse,
+  .animate-float,
+  .animate-float-delayed,
+  .animate-galaxy-float-1,
+  .animate-galaxy-float-2,
+  .animate-pulse-glow,
+  .animate-beam-sweep {
+    animation: none !important;
+  }
+  .q9-marquee-track {
+    animation-duration: 54s;
+  }
+  .q9-hero-backdrop {
+    animation: none !important;
+  }
+  .q9-nav-enter,
+  .q9-hero-pill,
+  .q9-hero-curtain,
+  .q9-hero-rise,
+  .q9-hero-cta {
+    animation-name: q9-hero-rise-soft !important;
+    animation-duration: 380ms !important;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .q9-hero-hairline {
+    animation-duration: 380ms !important;
   }
 }
 
@@ -75,7 +97,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -105,8 +127,6 @@ body {
 .q9-card {
   background-color: #ffffff;
   background-image: none;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: 20px;
   box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
@@ -121,13 +141,289 @@ body {
   box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.1), 0 0 24px rgba(255, 106, 0, 0.18);
 }
 
+/* Luxury Multi-Layer Depth Card System - Solves White BG blending */
+.q9-card-pro {
+  position: relative;
+  border-radius: 24px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -4px rgba(15, 23, 42, 0.08),
+    0 24px 36px -8px rgba(15, 23, 42, 0.05);
+}
+
+.q9-card-pro:hover {
+  transform: translateY(-6px) scale(1.008);
+  border-color: rgba(234, 88, 12, 0.5);
+  box-shadow: 
+    0 4px 8px rgba(15, 23, 42, 0.04),
+    0 24px 48px -8px rgba(15, 23, 42, 0.16),
+    0 0 32px rgba(234, 88, 12, 0.16);
+}
+
+html:not(.light) .q9-card-pro,
+[data-theme="dark"] .q9-card-pro,
+.dark .q9-card-pro {
+  background: linear-gradient(145deg, rgba(22, 25, 38, 0.85) 0%, rgba(12, 14, 22, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 16px 40px -10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html:not(.light) .q9-card-pro:hover,
+[data-theme="dark"] .q9-card-pro:hover,
+.dark .q9-card-pro:hover {
+  border-color: rgba(255, 122, 0, 0.6);
+  box-shadow: 
+    0 30px 60px -12px rgba(0, 0, 0, 0.85),
+    0 0 36px rgba(255, 106, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Floating animation */
+@keyframes q9-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: q9-float 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: q9-float 6s ease-in-out 2s infinite;
+}
+
+/* Bulletproof Orbital Galaxy Continuous Float */
+@keyframes q9-galaxy-float-1 {
+  0% {
+    transform: translateY(-12px) translateX(-3px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(12px) translateX(3px) rotate(1deg);
+  }
+  100% {
+    transform: translateY(-12px) translateX(-3px) rotate(-1deg);
+  }
+}
+
+@keyframes q9-galaxy-float-2 {
+  0% {
+    transform: translateY(12px) translateX(3px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(-12px) translateX(-3px) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(12px) translateX(3px) rotate(1deg);
+  }
+}
+
+.animate-galaxy-float-1 {
+  animation: q9-galaxy-float-1 4.5s ease-in-out infinite !important;
+}
+
+.animate-galaxy-float-2 {
+  animation: q9-galaxy-float-2 5.5s ease-in-out infinite !important;
+}
+
+/* Pulse glow animation */
+@keyframes q9-pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: q9-pulse-glow 4s ease-in-out infinite;
+}
+
+/* Shimmer beam sweep */
+@keyframes q9-beam-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-beam-sweep {
+  animation: q9-beam-sweep 3.5s ease-in-out infinite;
+}
+
+/* Infinite Marquee (GPU compositor-only) */
+@keyframes q9-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.q9-marquee-track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  will-change: transform;
+  animation: q9-marquee 34s linear infinite;
+}
+
+.q9-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: q9-marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Option 1 First-Load Navbar & Hero Compositor Choreography (transform + opacity only) */
+@keyframes q9-hero-backdrop {
+  0% {
+    opacity: 0.45;
+    transform: scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes q9-nav-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes q9-hero-pill {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes q9-hero-curtain {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes q9-hero-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes q9-hero-cta {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes q9-hero-hairline {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes q9-hero-rise-soft {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.q9-hero-backdrop {
+  animation: q9-hero-backdrop 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.q9-nav-enter {
+  animation: q9-nav-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.q9-hero-pill {
+  animation: q9-hero-pill 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.q9-hero-curtain {
+  animation: q9-hero-curtain 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.q9-hero-rise {
+  animation: q9-hero-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.q9-hero-cta {
+  animation: q9-hero-cta 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.q9-hero-hairline {
+  transform-origin: center;
+  animation: q9-hero-hairline 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Below-the-fold layout/style containment without deferring IntersectionObserver reveals */
+.q9-section-perf {
+  contain: layout style;
+}
+
 html:not(.light) .q9-card,
 [data-theme="dark"] .q9-card,
 .dark .q9-card {
-  background-color: transparent;
-  background-image: linear-gradient(145deg, rgba(24, 27, 40, 0.7) 0%, rgba(14, 16, 24, 0.85) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background-color: rgba(17, 19, 28, 0.94);
+  background-image: linear-gradient(145deg, rgba(24, 27, 40, 0.92) 0%, rgba(14, 16, 24, 0.96) 100%);
   border: 1px solid var(--border);
   box-shadow: 
     0 16px 36px rgba(0, 0, 0, 0.5),
@@ -329,6 +625,8 @@ html.light .q9-bg-grid {
 /* 2. Crisp, Solid White Card Surfaces with High-Definition Borders */
 html.light .q9-card:not(:hover),
 [data-theme="light"] .q9-card:not(:hover),
+html.light .q9-card-pro:not(:hover),
+[data-theme="light"] .q9-card-pro:not(:hover),
 html.light [class*="bg-[#13151f]"]:not(:hover),
 html.light [class*="bg-[#0e1017]"]:not(:hover),
 html.light [class*="bg-[#181a26]"]:not(:hover),
@@ -341,7 +639,10 @@ html.light [class*="from-[#181a24]"]:not(:hover):not([class*="from-orange"]):not
   background-color: #ffffff !important;
   background-image: none !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 
+    0 1px 3px rgba(15, 23, 42, 0.06),
+    0 10px 25px -4px rgba(15, 23, 42, 0.1),
+    0 20px 32px -8px rgba(15, 23, 42, 0.06) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -355,12 +656,16 @@ html.light [class*="bg-[#12141c]"]:not(:hover) {
 /* Card Hover Animation & Glow in Light Mode (Enables smooth lift, orange accent border & shadow) */
 html.light .q9-card:hover,
 [data-theme="light"] .q9-card:hover,
+html.light .q9-card-pro:hover,
+[data-theme="light"] .q9-card-pro:hover,
 html.light [class*="bg-[#0e1017]"]:hover,
 html.light [class*="bg-[#13151f]"]:hover {
   background-color: #ffffff !important;
-  border-color: rgba(234, 88, 12, 0.45) !important;
-  box-shadow: 0 20px 40px -4px rgba(15, 23, 42, 0.12), 0 0 24px rgba(234, 88, 12, 0.12) !important;
-  transform: translateY(-5px);
+  border-color: rgba(234, 88, 12, 0.55) !important;
+  box-shadow: 
+    0 24px 48px -6px rgba(15, 23, 42, 0.18), 
+    0 0 28px rgba(234, 88, 12, 0.18) !important;
+  transform: translateY(-6px);
 }
 
 /* 3. High-Legibility Typography Rules (No Faded or Disappearing Text) */
@@ -569,14 +874,86 @@ html.light ::-webkit-scrollbar-thumb:hover {
 
   /* Prevent horizontal touch jitter and ensure silky native momentum scrolling */
   html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
   }
+}
 
-  /* Header on mobile: fast, crisp blur */
-  header.fixed {
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
+/* ==========================================================
+   INNER PAGES: SCOPED TYPOGRAPHY, SURFACES & FORM CONTROLS
+   ========================================================== */
+.font-display {
+  font-family: var(--font-sora), var(--font-dm-sans), sans-serif;
+}
+
+.q9-inner-on-dark,
+html.light .q9-inner-on-dark,
+html.light .q9-inner-on-dark * {
+  color: #ffffff !important;
+}
+
+.q9-form-field {
+  background-color: #0d1018;
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.q9-form-field:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background-color: #10131d;
+}
+
+.q9-form-field:focus {
+  background-color: #10131d;
+  border-color: #ff7a00;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.q9-form-field[aria-invalid="true"] {
+  border-color: rgba(248, 113, 113, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14) !important;
+}
+
+html.light .q9-form-field {
+  background-color: #FAF9F6 !important;
+  color: #0f172a !important;
+  border-color: rgba(20, 17, 13, 0.14) !important;
+  box-shadow: 0 1px 2px rgba(20, 17, 13, 0.03) !important;
+}
+
+html.light .q9-form-field:hover {
+  border-color: rgba(20, 17, 13, 0.26) !important;
+  background-color: #ffffff !important;
+}
+
+html.light .q9-form-field:focus {
+  background-color: #ffffff !important;
+  border-color: #ea580c !important;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14), 0 1px 2px rgba(20, 17, 13, 0.04) !important;
+}
+
+html.light .q9-form-field[aria-invalid="true"] {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q9-form-field {
+    transition: none;
   }
+}
+
+.q9-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.q9-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

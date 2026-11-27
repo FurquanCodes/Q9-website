@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Clock, Globe, PhoneCall, Building2 } from "lucide-react";
+import { Clock, Globe } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { MapEmbed } from "@/components/contact/MapEmbed";
 import { Reveal } from "@/components/ui/Reveal";
 import { constructMetadata, generateBreadcrumbsJsonLd } from "@/lib/seo";
-import { site } from "@/config/site";
+import { contactContent } from "@/content/contact";
 
 export const metadata: Metadata = constructMetadata({
   title: "Contact Us",
@@ -30,6 +29,44 @@ export default function ContactPage() {
     { name: "Contact", path: "/contact" },
   ]);
 
+  const { hero, channels, hours, location } = contactContent;
+
+  const heroAside = (
+    <div className="w-full lg:w-auto rounded-2xl border border-[#14110D]/[0.09] dark:border-white/[0.09] bg-white dark:bg-[#121520] p-4 sm:p-5 shadow-[0_1px_2px_rgba(20,17,13,0.04),0_10px_26px_-10px_rgba(20,17,13,0.08)] dark:shadow-none">
+      <div className="flex flex-col sm:flex-row lg:flex-col gap-4 sm:gap-6 lg:gap-3.5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F4] dark:bg-white/[0.05] border border-[#14110D]/[0.08] dark:border-white/[0.08] text-[#ea580c] dark:text-[#ff8c1a]">
+            <Clock className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+              {hero.availability.responseLabel}
+            </p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              {hero.availability.responseValue}
+            </p>
+          </div>
+        </div>
+
+        <div className="hidden sm:block lg:hidden w-px bg-[#14110D]/[0.08] dark:bg-white/[0.08]" />
+
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F4] dark:bg-white/[0.05] border border-[#14110D]/[0.08] dark:border-white/[0.08] text-[#ea580c] dark:text-[#ff8c1a]">
+            <Globe className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <div>
+            <p className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+              {hero.availability.timezoneLabel}
+            </p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              {hero.availability.timezoneValue}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <script
@@ -37,139 +74,97 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      {/* 1. Page Hero */}
+      {/* 1. Contact Hero */}
       <PageHero
-        eyebrow="Studio Inquiries"
-        title="Get in Touch"
-        subtitle="Let's discuss your product roadmap, mobile engineering requirements, and collaborative opportunities."
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        subtitle={hero.subtitle}
+        align="left"
+        aside={heroAside}
       />
 
-      {/* 2. Agency Studio Metrics Strip */}
-      <section className="relative z-20 -mt-6 sm:-mt-8 mb-4">
+      {/* 2. Primary Split Workspace: Channels & Form */}
+      <section className="relative bg-[#FBFAF8] dark:bg-[#0c0e15] py-14 sm:py-20">
         <Container>
-          <Reveal>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#13151f]/90 p-4 shadow-xl backdrop-blur-xl">
-              <div className="flex items-center gap-3 p-2">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/30 text-[#ff8c1a]">
-                  <Clock className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Response SLA</div>
-                  <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">&lt; 24 Hours Reply</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 p-2">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 border border-amber-500/30 text-[#ffaa00]">
-                  <Globe className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Studio Timezone</div>
-                  <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">PKT (UTC+5)</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 p-2">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/20 text-slate-700 dark:text-zinc-200">
-                  <PhoneCall className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Direct Line</div>
-                  <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">{site.phoneDisplay}</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 p-2">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
-                  <Building2 className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Headquarters</div>
-                  <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">Rawalpindi, Pakistan</div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 3. Main Split Section: Desk Inquiries & Modern Contact Form */}
-      <Section variant="default">
-        <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
-            {/* Left Column: Direct Channels & Studio Credentials (5 cols) */}
-            <div className="lg:col-span-5 space-y-6">
-              <Reveal delay={0.1}>
-                <div className="mb-4">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#ea580c] dark:text-[#ff8c1a]">Direct Channels</span>
-                  <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Reach Us Directly</h2>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Connect with our engineering leadership through phone, email, or our verified LinkedIn network.
-                  </p>
-                </div>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 items-start">
+            {/* Left Column: Direct Channels & Studio Hours */}
+            <div className="lg:col-span-5 space-y-5">
+              <Reveal delay={0.05}>
+                <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white tracking-tight mb-4">
+                  {channels.heading}
+                </h2>
                 <ContactInfo />
               </Reveal>
 
-              {/* Studio Desk Working Hours Card */}
-              <Reveal delay={0.2}>
-                <div className="rounded-[22px] border border-slate-200 dark:border-white/10 bg-white dark:bg-[#13151f] p-5 shadow-xl">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#d97706] dark:text-[#ffaa00]">Studio Hours</span>
-                  <div className="mt-3 space-y-2 text-sm">
-                    <div className="flex items-center justify-between text-slate-700 dark:text-zinc-300">
-                      <span>Monday – Friday:</span>
-                      <span className="font-semibold text-slate-900 dark:text-white font-mono">09:00 – 18:00 PKT</span>
-                    </div>
-                    <div className="flex items-center justify-between text-slate-600 dark:text-zinc-400">
-                      <span>Saturday – Sunday:</span>
-                      <span className="font-mono text-slate-500 dark:text-zinc-500">By Special Project Appointment</span>
-                    </div>
+              <Reveal delay={0.12}>
+                <div className="rounded-[22px] border border-[#14110D]/[0.09] dark:border-white/[0.09] bg-white dark:bg-[#121520] p-5 sm:p-6 shadow-[0_1px_2px_rgba(20,17,13,0.04),0_10px_28px_-12px_rgba(20,17,13,0.07)] dark:shadow-[0_14px_34px_-12px_rgba(0,0,0,0.65)]">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <Clock
+                      className="h-4 w-4 text-[#ea580c] dark:text-[#ff8c1a]"
+                      aria-hidden="true"
+                    />
+                    <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                      {hours.title}
+                    </h3>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.08] text-xs text-slate-500 dark:text-zinc-400">
-                    We respond to technical project inquiries and RFP submissions within 1 business day.
-                  </div>
+
+                  <dl className="space-y-2.5 text-sm">
+                    <div className="flex items-center justify-between gap-4">
+                      <dt className="text-slate-600 dark:text-zinc-400">
+                        {hours.weekdaysLabel}
+                      </dt>
+                      <dd className="font-semibold text-slate-900 dark:text-white tabular-nums">
+                        {hours.weekdaysValue}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-4">
+                      <dt className="text-slate-500 dark:text-zinc-400">
+                        {hours.weekendLabel}
+                      </dt>
+                      <dd className="text-slate-600 dark:text-zinc-300 text-right">
+                        {hours.weekendValue}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
               </Reveal>
             </div>
 
-            {/* Right Column: Modern Contact Form (7 cols) */}
+            {/* Right Column: Contact Form (Primary Focal Point) */}
             <div className="lg:col-span-7">
-              <Reveal delay={0.15}>
-                <div className="mb-4">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#ea580c] dark:text-[#ff8c1a]">Project Inquiry</span>
-                  <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Send Us a Message</h2>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Tell us about your project requirements, scope, or general inquiry. Our team will review and reply promptly.
-                  </p>
-                </div>
+              <Reveal delay={0.1}>
                 <ContactForm />
               </Reveal>
             </div>
           </div>
         </Container>
-      </Section>
+      </section>
 
-      {/* 4. Dedicated Full-Width Studio Map HQ Section */}
-      <Section variant="alt">
+      {/* 3. Studio Location & Map */}
+      <section className="relative bg-[#FFFDF9] dark:bg-[#090a0f] border-t border-[#14110D]/[0.07] dark:border-white/[0.07] py-14 sm:py-20">
         <Container>
           <Reveal>
-            <div className="mb-8 text-center max-w-2xl mx-auto">
-              <div className="q9-eyebrow mb-2">
-                <span>Studio Location</span>
+            <div className="mb-8 max-w-2xl">
+              <div className="mb-3 inline-flex items-center gap-2.5">
+                <span
+                  className="h-[2px] w-4 rounded-full bg-[#ea580c] dark:bg-[#ff7a00]"
+                  aria-hidden="true"
+                />
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#c2410c] dark:text-[#ff8c1a]">
+                  {location.eyebrow}
+                </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white">
-                Visit Our Rawalpindi Studio HQ
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                {location.title}
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Located in Rawalpindi City Tehsil, Punjab, Pakistan. Our studio space is designed for collaborative sprint planning and technical product architecture sessions.
-              </p>
             </div>
           </Reveal>
 
-          <Reveal delay={0.15}>
+          <Reveal delay={0.08}>
             <MapEmbed />
           </Reveal>
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

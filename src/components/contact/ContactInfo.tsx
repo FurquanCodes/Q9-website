@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Phone, MapPin, Copy, Check } from "lucide-react";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { Mail, Phone, MapPin, Copy, Check, ArrowUpRight } from "lucide-react";
 import { site } from "@/config/site";
 import { features } from "@/config/features";
+import { contactContent } from "@/content/contact";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -23,178 +23,174 @@ function LinkedinIcon({ className }: { className?: string }) {
 export function ContactInfo() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const copyToClipboard = (text: string, key: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
+  const copyToClipboard = (text: string, key: string) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => {
+        setCopiedKey((prev) => (prev === key ? null : prev));
+      }, 2000);
+    }
   };
 
   return (
-    <div className="space-y-4">
-      {/* Email Card */}
-      <a
-        href={`mailto:${site.email}`}
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] rounded-[22px]"
-      >
-        <SpotlightCard
-          spotlightColor="rgba(255, 122, 0, 0.16)"
-          className="flex items-center justify-between p-5 group"
+    <div className="rounded-[24px] border border-[#14110D]/[0.09] dark:border-white/[0.09] bg-white dark:bg-[#121520] divide-y divide-[#14110D]/[0.07] dark:divide-white/[0.07] shadow-[0_1px_2px_rgba(20,17,13,0.04),0_12px_32px_-12px_rgba(20,17,13,0.08)] dark:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.65)] overflow-hidden">
+      {/* Email Row */}
+      <div className="group flex items-center justify-between gap-3 p-5 sm:px-6 transition-colors duration-200 hover:bg-[#FAF8F4]/80 dark:hover:bg-white/[0.025]">
+        <a
+          href={`mailto:${site.email}`}
+          className="flex items-start gap-4 min-w-0 flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ea580c]"
         >
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-500/10 border border-orange-500/30 text-[#ff8c1a] transition-transform duration-300 group-hover:scale-105 shadow-md">
-              <Mail className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a]">
-                Email
-              </span>
-              <p className="mt-1 text-sm sm:text-base font-semibold text-slate-900 dark:text-white break-all transition-colors group-hover:text-[#ff8c1a]">
-                {site.email}
-              </p>
-              <span className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
-                Direct email correspondence
-              </span>
-            </div>
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F4] dark:bg-white/[0.05] border border-[#14110D]/[0.08] dark:border-white/[0.08] text-[#ea580c] dark:text-[#ff8c1a] transition-colors duration-200 group-hover:border-[#ea580c]/30">
+            <Mail className="h-[18px] w-[18px]" aria-hidden="true" />
           </div>
-          <button
-            type="button"
-            onClick={(e) => copyToClipboard(site.email, "email", e)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#13151f] text-slate-700 dark:text-zinc-400 hover:border-[#ff7a00]/50 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
-            aria-label="Copy email address"
-            title="Copy email"
-          >
-            {copiedKey === "email" ? (
-              <Check className="h-4 w-4 text-emerald-400" />
-            ) : (
-              <Copy className="h-4 w-4" />
-            )}
-          </button>
-        </SpotlightCard>
-      </a>
+          <div className="min-w-0">
+            <span className="block text-xs font-medium text-slate-500 dark:text-zinc-400">
+              {contactContent.channels.emailLabel}
+            </span>
+            <span className="mt-0.5 block text-sm font-semibold text-slate-900 dark:text-white break-words transition-colors duration-200 group-hover:text-[#ea580c] dark:group-hover:text-[#ff8c1a]">
+              {site.email}
+            </span>
+          </div>
+        </a>
 
-      {/* Phone Card */}
-      <a
-        href={`tel:${site.phoneTel}`}
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] rounded-[22px]"
-      >
-        <SpotlightCard
-          spotlightColor="rgba(255, 255, 255, 0.12)"
-          className="flex items-center justify-between p-5 group"
+        <button
+          type="button"
+          onClick={() => copyToClipboard(site.email, "email")}
+          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ea580c] ${
+            copiedKey === "email"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+              : "border-[#14110D]/[0.10] dark:border-white/[0.10] bg-[#FAF8F4] dark:bg-white/[0.04] text-slate-600 dark:text-zinc-300 hover:border-[#ea580c]/40 hover:text-slate-900 dark:hover:text-white"
+          }`}
+          aria-label={copiedKey === "email" ? "Email address copied" : "Copy email address"}
+          title={copiedKey === "email" ? "Copied" : "Copy email"}
         >
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/20 text-slate-700 dark:text-zinc-200 transition-transform duration-300 group-hover:scale-105 shadow-md">
-              <Phone className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-300">
-                Phone
-              </span>
-              <p className="mt-1 text-sm sm:text-base font-semibold text-slate-900 dark:text-white transition-colors group-hover:text-[#ff8c1a]">
-                {site.phoneDisplay}
-              </p>
-              <span className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
-                Voice & mobile calls
-              </span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={(e) => copyToClipboard(site.phoneTel, "phone", e)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#13151f] text-slate-700 dark:text-zinc-400 hover:border-[#ff7a00]/50 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
-            aria-label="Copy phone number"
-            title="Copy phone"
-          >
-            {copiedKey === "phone" ? (
-              <Check className="h-4 w-4 text-emerald-400" />
-            ) : (
-              <Copy className="h-4 w-4" />
-            )}
-          </button>
-        </SpotlightCard>
-      </a>
+          {copiedKey === "email" ? (
+            <Check className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+        </button>
+      </div>
 
-      {/* Address Card */}
+      {/* Phone Row */}
+      <div className="group flex items-center justify-between gap-3 p-5 sm:px-6 transition-colors duration-200 hover:bg-[#FAF8F4]/80 dark:hover:bg-white/[0.025]">
+        <a
+          href={`tel:${site.phoneTel}`}
+          className="flex items-start gap-4 min-w-0 flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ea580c]"
+        >
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F4] dark:bg-white/[0.05] border border-[#14110D]/[0.08] dark:border-white/[0.08] text-[#ea580c] dark:text-[#ff8c1a] transition-colors duration-200 group-hover:border-[#ea580c]/30">
+            <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <span className="block text-xs font-medium text-slate-500 dark:text-zinc-400">
+              {contactContent.channels.phoneLabel}
+            </span>
+            <span className="mt-0.5 block text-sm font-semibold text-slate-900 dark:text-white transition-colors duration-200 group-hover:text-[#ea580c] dark:group-hover:text-[#ff8c1a]">
+              {site.phoneDisplay}
+            </span>
+          </div>
+        </a>
+
+        <button
+          type="button"
+          onClick={() => copyToClipboard(site.phoneTel, "phone")}
+          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ea580c] ${
+            copiedKey === "phone"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+              : "border-[#14110D]/[0.10] dark:border-white/[0.10] bg-[#FAF8F4] dark:bg-white/[0.04] text-slate-600 dark:text-zinc-300 hover:border-[#ea580c]/40 hover:text-slate-900 dark:hover:text-white"
+          }`}
+          aria-label={copiedKey === "phone" ? "Phone number copied" : "Copy phone number"}
+          title={copiedKey === "phone" ? "Copied" : "Copy phone"}
+        >
+          {copiedKey === "phone" ? (
+            <Check className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+        </button>
+      </div>
+
+      {/* Office Row */}
       <a
         href={site.mapLinkUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] rounded-[22px]"
+        className="group flex items-center justify-between gap-3 p-5 sm:px-6 transition-colors duration-200 hover:bg-[#FAF8F4]/80 dark:hover:bg-white/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ea580c]"
       >
-        <SpotlightCard
-          spotlightColor="rgba(255, 170, 0, 0.16)"
-          className="flex items-start gap-4 p-5 group"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-500/30 text-[#d97706] dark:text-[#ffaa00] transition-transform duration-300 group-hover:scale-105 shadow-md">
-            <MapPin className="h-5 w-5" aria-hidden="true" />
+        <div className="flex items-start gap-4 min-w-0">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F4] dark:bg-white/[0.05] border border-[#14110D]/[0.08] dark:border-white/[0.08] text-[#ea580c] dark:text-[#ff8c1a] transition-colors duration-200 group-hover:border-[#ea580c]/30">
+            <MapPin className="h-[18px] w-[18px]" aria-hidden="true" />
           </div>
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#d97706] dark:text-[#ffaa00]">
-              Office Location
+          <div className="min-w-0">
+            <span className="block text-xs font-medium text-slate-500 dark:text-zinc-400">
+              {contactContent.channels.officeLabel}
             </span>
-            <p className="mt-1 text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-snug transition-colors group-hover:text-[#ff8c1a]">
+            <span className="mt-0.5 block text-[15px] font-semibold text-slate-900 dark:text-white leading-snug transition-colors duration-200 group-hover:text-[#ea580c] dark:group-hover:text-[#ff8c1a]">
               {site.address.full}
-            </p>
-            <span className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
-              Open location on Google Maps
             </span>
           </div>
-        </SpotlightCard>
+        </div>
+
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-slate-400 dark:text-zinc-500 transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 group-hover:text-[#ea580c] dark:group-hover:text-[#ff8c1a]"
+          aria-hidden="true"
+        />
       </a>
 
-      {/* LinkedIn Card */}
+      {/* LinkedIn Row */}
       <a
         href={site.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] rounded-[22px]"
+        className="group flex items-center justify-between gap-3 p-5 sm:px-6 transition-colors duration-200 hover:bg-[#FAF8F4]/80 dark:hover:bg-white/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ea580c]"
       >
-        <SpotlightCard
-          spotlightColor="rgba(255, 122, 0, 0.16)"
-          className="flex items-start gap-4 p-5 group"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-500/10 border border-orange-500/30 text-[#ff8c1a] transition-transform duration-300 group-hover:scale-105 shadow-md">
-            <LinkedinIcon className="h-5 w-5" />
+        <div className="flex items-start gap-4 min-w-0">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F4] dark:bg-white/[0.05] border border-[#14110D]/[0.08] dark:border-white/[0.08] text-[#ea580c] dark:text-[#ff8c1a] transition-colors duration-200 group-hover:border-[#ea580c]/30">
+            <LinkedinIcon className="h-[18px] w-[18px]" />
           </div>
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ea580c] dark:text-[#ff8c1a]">
-              LinkedIn
+          <div className="min-w-0">
+            <span className="block text-xs font-medium text-slate-500 dark:text-zinc-400">
+              {contactContent.channels.linkedinLabel}
             </span>
-            <p className="mt-1 text-sm sm:text-base font-semibold text-slate-900 dark:text-white transition-colors group-hover:text-[#ff8c1a]">
-              Q9 Technologies
-            </p>
-            <span className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
-              Official company page
+            <span className="mt-0.5 block text-[15px] font-semibold text-slate-900 dark:text-white transition-colors duration-200 group-hover:text-[#ea580c] dark:group-hover:text-[#ff8c1a]">
+              {contactContent.channels.linkedinValue}
             </span>
           </div>
-        </SpotlightCard>
+        </div>
+
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-slate-400 dark:text-zinc-500 transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 group-hover:text-[#ea580c] dark:group-hover:text-[#ff8c1a]"
+          aria-hidden="true"
+        />
       </a>
 
-      {/* WhatsApp Card (Feature Flagged) */}
+      {/* WhatsApp Row (Feature Flagged) */}
       {features.whatsapp && (
         <a
           href={site.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7a00] rounded-[22px]"
+          className="group flex items-center justify-between gap-3 p-5 sm:px-6 transition-colors duration-200 hover:bg-[#FAF8F4]/80 dark:hover:bg-white/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ea580c]"
         >
-          <SpotlightCard
-            spotlightColor="rgba(34, 197, 94, 0.2)"
-            className="flex items-start gap-4 p-5 group"
-          >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 transition-transform duration-300 group-hover:scale-105 shadow-md">
-              <Phone className="h-5 w-5" aria-hidden="true" />
+          <div className="flex items-start gap-4 min-w-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400">
+              <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
             </div>
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                WhatsApp
+            <div className="min-w-0">
+              <span className="block text-xs font-medium text-slate-500 dark:text-zinc-400">
+                {contactContent.channels.whatsappLabel}
               </span>
-              <p className="mt-1 text-sm sm:text-base font-semibold text-white">
+              <span className="mt-0.5 block text-[15px] font-semibold text-slate-900 dark:text-white">
                 {site.phoneDisplay}
-              </p>
+              </span>
             </div>
-          </SpotlightCard>
+          </div>
+
+          <ArrowUpRight
+            className="h-4 w-4 shrink-0 text-slate-400 dark:text-zinc-500 transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </a>
       )}
     </div>

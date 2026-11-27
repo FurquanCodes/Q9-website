@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, Sora } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackgroundBeams } from "@/components/ui/BackgroundBeams";
@@ -16,6 +16,13 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-sora",
   display: "swap",
 });
 
@@ -82,7 +89,7 @@ export default function RootLayout({
   const professionalServiceJsonLd = generateProfessionalServiceJsonLd();
 
   return (
-    <html lang="en" className={`${dmSans.variable} light`} data-theme="light" suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${sora.variable} light`} data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -102,7 +109,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceJsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--primary)] selection:text-white">
+      <body 
+        className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--primary)] selection:text-white"
+        suppressHydrationWarning
+      >
         <ThemeProvider>
           <a
             href="#main-content"

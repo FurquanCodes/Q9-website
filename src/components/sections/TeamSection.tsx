@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { teamMembers, teamContent } from "@/content/team";
 
@@ -29,164 +28,116 @@ interface TeamCardProps {
 
 function TeamMemberCard({ member, index }: TeamCardProps) {
   const [imageError, setImageError] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  // Alternating asymmetrical corner shapes from the reference template:
-  // Even index: Top-Left & Bottom-Right large curves
-  // Odd index: Top-Right & Bottom-Left large curves
-  const isEven = index % 2 === 0;
-
-  const shapeClasses = isEven
-    ? "rounded-tl-[44px] sm:rounded-tl-[64px] rounded-br-[44px] sm:rounded-br-[64px] rounded-tr-2xl rounded-bl-2xl"
-    : "rounded-tr-[44px] sm:rounded-tr-[64px] rounded-bl-[44px] sm:rounded-bl-[64px] rounded-tl-2xl rounded-br-2xl";
-
-  // Alternating warm peach (even) vs cool periwinkle (odd) pastel backdrops
-  const themeClasses = isEven
-    ? "bg-gradient-to-b from-[#fef6ed] via-[#fdecd8] to-[#fce2c2] border-orange-200/70 shadow-[0_12px_36px_-12px_rgba(234,88,12,0.12)] dark:bg-gradient-to-b dark:from-[#1e150f] dark:via-[#160f0a] dark:to-[#0c0805] dark:border-[#ff7a00]/30 dark:shadow-[0_12px_36px_-12px_rgba(255,122,0,0.14)]"
-    : "bg-gradient-to-b from-[#f0f4fa] via-[#e4ecf7] to-[#d6e3f5] border-blue-200/70 shadow-[0_12px_36px_-12px_rgba(37,99,235,0.12)] dark:bg-gradient-to-b dark:from-[#0f1726] dark:via-[#0b101d] dark:to-[#060a12] dark:border-blue-500/30 dark:shadow-[0_12px_36px_-12px_rgba(59,130,246,0.14)]";
-
   const hasPhoto = Boolean(member.avatarUrl && !imageError);
 
   return (
-    <div
-      onClick={() => setIsExpanded((prev) => !prev)}
-      className={`group relative h-[420px] sm:h-[460px] lg:h-[480px] w-full overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-orange-400/80 dark:hover:border-[#ff7a00]/70 cursor-pointer ${shapeClasses} ${themeClasses}`}
-    >
-      {/* Top Floating Action: LinkedIn Button */}
-      <a
-        href={member.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={(e) => e.stopPropagation()}
-        className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/25 text-white/90 hover:bg-[#0077b5] hover:border-[#0077b5] hover:text-white hover:scale-110 transition-all duration-300 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        aria-label={`View ${member.name}'s LinkedIn profile`}
-        title={`Connect with ${member.name} on LinkedIn`}
-      >
-        <LinkedinIcon className="h-4 w-4" />
-        <ArrowUpRight className="sr-only" />
-      </a>
-
-      {/* Main Portrait or Architectural Monogram Avatar */}
-      {hasPhoto ? (
-        <div className="relative h-full w-full">
+    <article className="group flex flex-col h-full overflow-hidden rounded-[20px] border border-[#14110D]/[0.09] dark:border-white/[0.09] bg-white dark:bg-[#121520] shadow-[0_1px_2px_rgba(20,17,13,0.04),0_12px_30px_-12px_rgba(20,17,13,0.08)] dark:shadow-[0_16px_38px_-12px_rgba(0,0,0,0.65)] transition-[transform,border-color,box-shadow] duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-1 hover:border-[#ea580c]/40 dark:hover:border-[#ff7a00]/45">
+      {/* Upper Portrait / Monogram Frame */}
+      <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#F5F1EB] dark:bg-[#171c2b] border-b border-[#14110D]/[0.07] dark:border-white/[0.07]">
+        {hasPhoto ? (
           <Image
             src={member.avatarUrl!}
-            alt={member.name}
+            alt={`${member.name}, ${member.role}`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover object-[center_18%] transition-transform duration-700 ease-out group-hover:scale-105"
+            className="object-cover object-[center_18%] transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03]"
             onError={() => setImageError(true)}
             priority={index < 2}
           />
-        </div>
-      ) : (
-        <div className="relative flex h-full w-full flex-col items-center justify-center p-6 pb-28">
-          {/* Frosted Executive Monogram Avatar */}
-          <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-3xl bg-white/75 dark:bg-white/[0.08] backdrop-blur-md border border-white/60 dark:border-white/15 shadow-xl transition-transform duration-500 group-hover:scale-105">
-            <span
-              className={`text-3xl sm:text-4xl font-black font-mono tracking-wider ${
-                isEven
-                  ? "bg-gradient-to-r from-orange-600 via-amber-500 to-orange-400 bg-clip-text text-transparent dark:from-white dark:via-orange-200 dark:to-[#ffaa00]"
-                  : "bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400 bg-clip-text text-transparent dark:from-white dark:via-blue-200 dark:to-[#60a5fa]"
-              }`}
-            >
-              {member.initials}
-            </span>
-          </div>
-
-          <span className="mt-4 inline-flex items-center rounded-full bg-white/60 dark:bg-white/[0.06] backdrop-blur-sm border border-black/5 dark:border-white/10 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
-            {member.department.split("&")[0].trim()}
-          </span>
-        </div>
-      )}
-
-      {/* Integrated Bottom Vignette & Typography */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end bg-gradient-to-t from-slate-950/95 via-slate-950/75 via-50% to-transparent p-5 sm:p-6 pt-24 text-left transition-all duration-300">
-        {/* Name (Bold White in both themes) */}
-        <h3 className="text-xl sm:text-2xl font-extrabold !text-white tracking-tight drop-shadow-md">
-          {member.name}
-        </h3>
-
-        {/* Role (Readable white subtitle) */}
-        <p className="mt-0.5 text-xs sm:text-sm font-medium !text-white/95 drop-shadow-sm">
-          {member.role}
-        </p>
-
-        {/* Department Eyebrow */}
-        <p className="mt-1 text-[11px] font-mono uppercase tracking-wider text-[#ffaa00] font-semibold drop-shadow-sm">
-          {member.department}
-        </p>
-
-        {/* Narrative Bio & Specialties (Smoothly revealed on hover on desktop, or tap on mobile) */}
-        <div
-          className={`grid transition-all duration-400 ease-in-out ${
-            isExpanded
-              ? "grid-rows-[1fr]"
-              : "grid-rows-[0fr] lg:group-hover:grid-rows-[1fr]"
-          }`}
-        >
-          <div className="overflow-hidden">
-            <p className="mt-2 text-xs !text-white/95 leading-relaxed font-light line-clamp-3">
-              {member.bio}
-            </p>
-
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {member.specialties.map((spec) => (
-                <span
-                  key={spec}
-                  className="rounded-full bg-white/20 backdrop-blur-md border border-white/25 px-2.5 py-0.5 text-[10px] font-medium !text-white shadow-sm"
-                >
-                  {spec}
-                </span>
-              ))}
+        ) : (
+          <div className="relative flex h-full w-full flex-col items-center justify-center p-6">
+            <div
+              className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-20"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(20, 17, 13, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(20, 17, 13, 0.06) 1px, transparent 1px)",
+                backgroundSize: "28px 28px",
+              }}
+              aria-hidden="true"
+            />
+            <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-2xl border border-[#14110D]/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#121520] shadow-[0_6px_20px_-6px_rgba(20,17,13,0.12)] transition-transform duration-300 [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105">
+              <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#ea580c] dark:text-[#ff8c1a]">
+                {member.initials}
+              </span>
             </div>
           </div>
+        )}
+
+        {/* LinkedIn Action */}
+        <a
+          href={member.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute top-3.5 right-3.5 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/92 dark:bg-[#090a0f]/85 border border-[#14110D]/[0.10] dark:border-white/[0.15] text-slate-800 dark:text-white hover:bg-[#0077b5] hover:border-[#0077b5] hover:text-white dark:hover:bg-[#0077b5] transition-colors duration-200 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ea580c]"
+          aria-label={`View ${member.name}'s LinkedIn profile`}
+          title={`Connect with ${member.name} on LinkedIn`}
+        >
+          <LinkedinIcon className="h-4 w-4" />
+          <ArrowUpRight className="sr-only" />
+        </a>
+      </div>
+
+      {/* Lower Editorial Info Block */}
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#c2410c] dark:text-[#ff8c1a]">
+            {member.role}
+          </p>
+          <h3 className="mt-1 font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+            {member.name}
+          </h3>
+          <p className="mt-2.5 text-xs sm:text-[13.5px] leading-relaxed text-slate-600 dark:text-zinc-400 line-clamp-3">
+            {member.bio}
+          </p>
         </div>
 
-        {/* Touch device helper hint */}
-        <div className="lg:hidden mt-2 pt-1 border-t border-white/10 flex items-center justify-between text-[11px] font-medium text-white/70">
-          <span>{isExpanded ? "Tap to collapse" : "Tap for bio & skills"}</span>
-          <span className="text-[#ffaa00] text-xs font-bold">{isExpanded ? "▲" : "▼"}</span>
+        <div className="mt-4 pt-3.5 border-t border-[#14110D]/[0.07] dark:border-white/[0.07] flex flex-wrap gap-1.5">
+          {member.specialties.slice(0, 2).map((spec) => (
+            <span
+              key={spec}
+              className="rounded-md border border-[#14110D]/[0.08] dark:border-white/[0.08] bg-[#FAF8F4] dark:bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-zinc-300"
+            >
+              {spec}
+            </span>
+          ))}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 export function TeamSection() {
   return (
-    <Section variant="surface">
+    <section className="relative bg-[#FBFAF8] dark:bg-[#0c0e15] py-14 sm:py-20">
       <Container>
-        {/* Editorial Section Header with Top-Left Ambient Warm Glow */}
-        <div className="relative mb-12 sm:mb-16 max-w-2xl text-left">
-          {/* Subtle warm ambient aura matching reference screenshot */}
-          <div
-            className="pointer-events-none absolute -top-16 -left-12 h-64 w-64 rounded-full bg-gradient-to-br from-orange-400/20 via-amber-300/10 to-transparent blur-3xl dark:from-orange-500/10 dark:via-transparent"
-            aria-hidden="true"
-          />
-
-          <Reveal>
-            <div className="q9-eyebrow mb-2">
-              <span>{teamContent.eyebrow}</span>
+        <Reveal>
+          <div className="mb-10 sm:mb-12 max-w-2xl">
+            <div className="mb-3 inline-flex items-center gap-2.5">
+              <span
+                className="h-[2px] w-4 rounded-full bg-[#ea580c] dark:bg-[#ff7a00]"
+                aria-hidden="true"
+              />
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#c2410c] dark:text-[#ff8c1a]">
+                {teamContent.eyebrow}
+              </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               {teamContent.title}
             </h2>
             <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-zinc-400 leading-relaxed">
               {teamContent.subtitle}
             </p>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
 
-        {/* 4-Column Responsive Grid with Alternating Shapes & Pastels */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {teamMembers.map((member, index) => (
-            <Reveal key={member.id} delay={0.1 * (index + 1)}>
+            <Reveal key={member.id} delay={0.07 * index} className="h-full">
               <TeamMemberCard member={member} index={index} />
             </Reveal>
           ))}
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

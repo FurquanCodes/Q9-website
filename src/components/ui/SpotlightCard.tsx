@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useCallback } from "react";
+import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
 import { cn } from "@/lib/utils";
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -12,22 +13,23 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(255, 122, 0, 0.12)",
+  spotlightColor = "rgba(255, 106, 0, 0.10)",
   ...props
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
   const [isFocused, setIsFocused] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState(0);
+  const shouldReduceMotion = useHydratedReducedMotion();
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!divRef.current || isFocused) return;
-
-    const div = divRef.current;
-    const rect = div.getBoundingClientRect();
-
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  }, [isFocused]);
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!divRef.current || isFocused || shouldReduceMotion) return;
+      const rect = divRef.current.getBoundingClientRect();
+      setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    },
+    [isFocused, shouldReduceMotion]
+  );
 
   const handleFocus = () => {
     setIsFocused(true);
@@ -40,7 +42,7 @@ export function SpotlightCard({
   };
 
   const handleMouseEnter = () => {
-    setOpacity(1);
+    if (!shouldReduceMotion) setOpacity(1);
   };
 
   const handleMouseLeave = () => {
@@ -48,7 +50,7 @@ export function SpotlightCard({
   };
 
   const resolvedSpotlight = spotlightColor.includes("255, 255, 255")
-    ? "rgba(234, 88, 12, 0.14)"
+    ? "rgba(255, 106, 0, 0.10)"
     : spotlightColor;
 
   return (
@@ -60,27 +62,27 @@ export function SpotlightCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "q9-card group relative overflow-hidden rounded-[22px] border border-slate-200/90 dark:border-[rgba(255,255,255,0.08)] bg-white dark:bg-[#13151f]/85 p-7 sm:p-8 dark:backdrop-blur-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.06)] dark:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#ea580c]/50 dark:hover:border-[#ff7a00]/50",
+        "q9-card-pro group relative overflow-hidden rounded-[22px] sm:rounded-[24px] border border-[#14110D]/[0.1] dark:border-white/[0.09] ring-1 ring-inset ring-white/80 dark:ring-white/[0.04] bg-white dark:bg-[#121520] p-4 sm:p-6 shadow-[0_1px_2px_rgba(20,17,13,0.05),0_8px_24px_-8px_rgba(20,17,13,0.09)] dark:shadow-[0_12px_36px_-10px_rgba(0,0,0,0.65)] transition-[transform,border-color,box-shadow] duration-300 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-1 hover:border-amber-500/45 dark:hover:border-[#ff7a00]/45 hover:shadow-[0_2px_4px_rgba(20,17,13,0.06),0_16px_36px_-10px_rgba(180,83,9,0.14)]",
         className
       )}
       {...props}
     >
-      {/* Dynamic Cursor-following Spotlight Gradient (Optimized for both Light & Dark modes) */}
+      {/* Dynamic Cursor-following Radial Spotlight */}
       <div
-        className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity,
-          background: `radial-gradient(420px circle at ${position.x}px ${position.y}px, ${resolvedSpotlight}, transparent 75%)`,
+          background: `radial-gradient(380px circle at ${position.x}px ${position.y}px, ${resolvedSpotlight}, transparent 74%)`,
         }}
         aria-hidden="true"
       />
 
-      {/* Border Spotlight Glow */}
+      {/* Crisp Border Spotlight Glow */}
       <div
-        className="pointer-events-none absolute -inset-px rounded-[22px] border border-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-px rounded-[24px] border border-transparent transition-opacity duration-300"
         style={{
           opacity,
-          background: `radial-gradient(320px circle at ${position.x}px ${position.y}px, rgba(234, 88, 12, 0.5), transparent 70%) border-box`,
+          background: `radial-gradient(280px circle at ${position.x}px ${position.y}px, rgba(255, 115, 22, 0.42), transparent 70%) border-box`,
           WebkitMask:
             "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor",
@@ -90,7 +92,7 @@ export function SpotlightCard({
       />
 
       {/* Card Content */}
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10 h-full">{children}</div>
     </div>
   );
 }

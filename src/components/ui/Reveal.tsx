@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { cn } from "@/lib/utils";
+import React, { useSyncExternalStore } from "react";
+import { motion } from "framer-motion";
+import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -13,31 +13,53 @@ interface RevealProps {
   amount?: number;
 }
 
+const emptySubscribe = () => () => {};
+const EASE_OUT_UI = [0.23, 1, 0.32, 1] as const;
+
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.5,
-  yOffset = 20,
+  duration = 0.52,
+  yOffset = 22,
   className,
-  amount = 0.1,
+  amount = 0.12,
 }: RevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const shouldReduceMotion = useHydratedReducedMotion();
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
 
   if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount }}
+        transition={{ duration: 0.25, delay: Math.min(delay, 0.15) }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount, margin: "0px 0px -20px 0px" }}
+      viewport={{ once: true, amount, margin: "0px 0px -24px 0px" }}
       transition={{
         duration,
         delay,
-        ease: [0.22, 1, 0.36, 1], // Smooth cubic-bezier deceleration
+        ease: EASE_OUT_UI,
       }}
-      className={cn(className)}
+      className={className}
     >
       {children}
     </motion.div>

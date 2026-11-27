@@ -1,8 +1,14 @@
-import React from "react";
-import { ArrowRight } from "lucide-react";
+"use client";
+
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
+import { ArrowRight, Send } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
+import { homeContent } from "@/content/home";
+
+const EASE_OUT_UI = [0.23, 1, 0.32, 1] as const;
 
 interface CTABannerProps {
   headline?: string;
@@ -12,47 +18,110 @@ interface CTABannerProps {
 }
 
 export function CTABanner({
-  headline = "Simpler Tomorrow",
-  paragraph = "Have an app idea or need native iOS and Android engineering? Let's connect and build something people will actually use.",
-  buttonText = "Get in touch",
-  buttonHref = "/contact",
+  headline = homeContent.ctaBanner.headline,
+  paragraph = homeContent.ctaBanner.paragraph,
+  buttonText = homeContent.ctaBanner.buttonText,
+  buttonHref = homeContent.ctaBanner.buttonHref,
 }: CTABannerProps) {
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(bannerRef, { once: true, amount: 0.16 });
+  const shouldReduceMotion = useHydratedReducedMotion();
+
+  const words = headline.trim().split(/\s+/);
+  const hasMultipleWords = words.length > 1;
+  const lastWord = hasMultipleWords ? words.pop() : "";
+  const leadingText = words.join(" ");
+
   return (
-    <section className="relative overflow-hidden py-16 sm:py-24">
+    <section className="q9-section-perf dark:bg-[#090a0f] relative overflow-hidden py-8 sm:py-12">
       <Container>
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-slate-200 dark:border-white/10 bg-white dark:bg-gradient-to-br dark:from-[#181a24]/95 dark:via-[#13151f]/95 dark:to-[#0c0d13]/98 px-5 py-12 sm:px-16 sm:py-24 text-center shadow-xl dark:shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_50px_rgba(255,106,0,0.1)] backdrop-blur-2xl">
-            {/* Top illuminated laser line */}
-            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff7a00] to-transparent shadow-[0_0_20px_rgba(255,122,0,0.8)]" />
-
-            {/* Ambient inner radial glow */}
-            <div
-              className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[650px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,106,0,0.2)_0%,rgba(255,170,0,0.08)_40%,transparent_70%)] blur-3xl"
-              aria-hidden="true"
-            />
-
-            <div className="relative z-10 mx-auto max-w-2xl">
-              <div className="q9-eyebrow mb-5">
-                <span>Start a Project</span>
+        <motion.div
+          ref={bannerRef}
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : undefined}
+          transition={{ duration: shouldReduceMotion ? 0.24 : 0.44, ease: EASE_OUT_UI }}
+          className="relative mx-auto max-w-4xl overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[#14110D]/[0.11] dark:border-white/[0.1] ring-1 ring-inset ring-white dark:ring-white/[0.04] bg-white dark:bg-[#121520] shadow-[0_1px_2px_rgba(20,17,13,0.06),0_18px_40px_-16px_rgba(20,17,13,0.12)] dark:shadow-[0_20px_50px_-16px_rgba(0,0,0,0.72)]"
+        >
+          {/* Two-Panel Editorial Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.95fr]">
+            {/* Left Content Panel */}
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : undefined}
+              transition={{
+                duration: shouldReduceMotion ? 0.24 : 0.46,
+                delay: shouldReduceMotion ? 0 : 0.1,
+                ease: EASE_OUT_UI,
+              }}
+              className="px-5 py-6 sm:px-8 sm:py-7 lg:px-9 lg:py-8 text-left"
+            >
+              <div className="inline-flex items-center gap-2 mb-3">
+                <span
+                  className="h-[2px] w-4 rounded-full bg-[#ea580c] dark:bg-[#ff6a00]"
+                  aria-hidden="true"
+                />
+                <span className="text-[11px] font-mono font-semibold tracking-[0.14em] uppercase text-[#b45309] dark:text-[#ff8533]">
+                  {homeContent.ctaBanner.eyebrow}
+                </span>
               </div>
 
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                <span className="animate-shimmer">{headline}</span>
+              <h2
+                className="text-2xl sm:text-[30px] lg:text-[34px] font-extrabold tracking-[-0.025em] leading-[1.12] text-[#0f172a] dark:text-white"
+                style={{
+                  fontFamily: "var(--font-sora), var(--font-dm-sans), sans-serif",
+                }}
+              >
+                {hasMultipleWords ? (
+                  <>
+                    <span>{leadingText} </span>
+                    <span className="text-[#d97706] dark:text-[#ff7a00]">{lastWord}</span>
+                  </>
+                ) : (
+                  headline
+                )}
               </h2>
 
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-zinc-400">
+              <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400 max-w-md">
                 {paragraph}
               </p>
+            </motion.div>
 
-              <div className="mt-10 flex justify-center">
-                <Button href={buttonHref} variant="primary" size="lg" className="group">
-                  <span>{buttonText}</span>
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-                </Button>
-              </div>
-            </div>
+            {/* Right Action Panel */}
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : undefined}
+              transition={{
+                duration: shouldReduceMotion ? 0.24 : 0.46,
+                delay: shouldReduceMotion ? 0 : 0.16,
+                ease: EASE_OUT_UI,
+              }}
+              className="px-5 pb-6 pt-0 sm:px-8 sm:pb-7 lg:py-8 lg:px-8 lg:border-l lg:border-[#14110D]/[0.08] lg:dark:border-white/[0.08] lg:bg-[#FAF8F4] lg:dark:bg-[#0e1019] flex flex-col sm:flex-row lg:flex-col justify-center gap-2.5"
+            >
+              <Button
+                href={buttonHref}
+                variant="primary"
+                size="lg"
+                className="q9-btn-primary group w-full sm:flex-1 lg:flex-none justify-center text-white transition-[transform,box-shadow] duration-200 active:scale-[0.98] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5"
+              >
+                <Send className="mr-2 h-4 w-4 text-white" aria-hidden="true" />
+                <span className="text-white">{buttonText}</span>
+                <ArrowRight
+                  className="ml-2 h-4 w-4 text-white transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Button>
+
+              <Button
+                href={homeContent.ctaBanner.secondaryButtonHref}
+                variant="secondary"
+                size="lg"
+                className="w-full sm:flex-1 lg:flex-none justify-center transition-[transform,border-color,box-shadow] duration-200 active:scale-[0.98] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5"
+              >
+                <span>{homeContent.ctaBanner.secondaryButtonText}</span>
+              </Button>
+            </motion.div>
           </div>
-        </Reveal>
+        </motion.div>
       </Container>
     </section>
   );

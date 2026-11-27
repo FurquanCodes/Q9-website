@@ -55,18 +55,18 @@ const HOLOGRAM_CONE_FRAGMENT = /* glsl */ `
 
   void main() {
     // Soft vertical fade: crisp luminous glow at podium emitter, dissolving smoothly upward
-    float bottomFade = smoothstep(0.0, 0.09, vUv.y);
-    float topFade = 1.0 - smoothstep(0.24, 1.0, vUv.y);
+    float bottomFade = smoothstep(0.0, 0.12, vUv.y);
+    float topFade = 1.0 - smoothstep(0.18, 0.96, vUv.y);
     float verticalMask = bottomFade * topFade;
 
-    // Soft radial Fresnel so projection edges never look sharp or boxy
+    // Smooth volumetric edge feather so beam sides dissolve seamlessly without hard cutoffs
     float facing = abs(dot(normalize(vNormalWorld), normalize(vViewDir)));
-    float softCore = pow(facing, 1.65);
-    float holoEdge = pow(1.0 - facing, 2.4) * 0.42 * (1.0 - vUv.y * 0.6);
+    float edgeFeather = smoothstep(0.0, 0.42, facing);
+    float softCore = pow(facing, 1.55) * edgeFeather;
 
     // Subtle upward-drifting holographic horizontal scanlines
     float scanWave = sin(vUv.y * 92.0 - uTime * 3.8) * 0.5 + 0.5;
-    float scanBoost = 0.84 + scanWave * 0.24;
+    float scanBoost = 0.86 + scanWave * 0.22;
 
     vec3 warmAmber = vec3(1.0, 0.64, 0.16);
     vec3 ivoryCore = vec3(1.0, 0.94, 0.78);
@@ -74,7 +74,7 @@ const HOLOGRAM_CONE_FRAGMENT = /* glsl */ `
     vec3 slateCore = vec3(0.72, 0.82, 0.96);
 
     vec3 col = mix(warmAmber, ivoryCore, smoothstep(0.0, 0.45, 1.0 - vUv.y));
-    float alpha = verticalMask * (softCore * 0.84 + holoEdge) * scanBoost * uOpacity * (1.0 + uPulse * 0.65);
+    float alpha = verticalMask * softCore * scanBoost * uOpacity * (1.0 + uPulse * 0.55);
 
     if (uIsDark > 0.5) {
       col = mix(darkOrange, slateCore, smoothstep(0.0, 0.5, 1.0 - vUv.y));
@@ -288,12 +288,14 @@ function FloatingOrbitIcon({
         renderOrder={20}
         onPointerOver={(e) => {
           e.stopPropagation();
+          if (e.pointerType !== "mouse") return;
           if (iconHoveredRef) iconHoveredRef.current = true;
           document.body.style.cursor = "pointer";
           setHovered(true);
         }}
         onPointerOut={(e) => {
           e.stopPropagation();
+          if (e.pointerType !== "mouse") return;
           if (iconHoveredRef) iconHoveredRef.current = false;
           document.body.style.cursor = "auto";
           setHovered(false);
@@ -560,7 +562,7 @@ export function HologramStage({
       <pointLight position={[2.8, 1.8, -3.6]} color={isDark ? "#FF6A00" : "#FF8B1F"} intensity={isDark ? 1.8 : 3.2} distance={14} decay={1.5} />
       <pointLight position={[0, -1.35, 0.35]} color={isDark ? "#FF6A00" : "#FF9F1C"} intensity={isDark ? 0.85 : 2.5} distance={4.8} decay={2} />
 
-      <Environment key={isDark ? "holo-dark" : "holo-light"} resolution={liteMode ? 64 : 128} frames={1}>
+      <Environment key={isDark ? "holo-dark" : "holo-light"} resolution={liteMode ? 32 : 64} frames={1}>
         <group>
           <Lightformer
             form="rect"
@@ -611,7 +613,7 @@ export function HologramStage({
           rotation={[-Math.PI / 2, 0, 0]}
           renderOrder={1}
         >
-          <planeGeometry args={[4.4, 4.4]} />
+          <planeGeometry args={[3.5, 3.5]} />
           <meshBasicMaterial
             map={shadowTexture}
             transparent
@@ -722,7 +724,7 @@ export function HologramStage({
           position={[0, podiumCfg.baseY + 0.002, 0]}
           rotation={[-Math.PI / 2, 0, 0]}
         >
-          <ringGeometry args={[1.44, 1.72, 80]} />
+          <ringGeometry args={[1.34, 1.58, 80]} />
           <meshBasicMaterial
             color={isDark ? "#2D3548" : "#E5CCA0"}
             transparent

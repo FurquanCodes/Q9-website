@@ -148,8 +148,8 @@ function PhoneCameraRig() {
     const vHalfTan = Math.tan(THREE.MathUtils.degToRad(persp.fov) / 2);
     const hHalfTan = vHalfTan * aspect;
     const neededZForWidth =
-      hHalfTan > 0 ? (isNarrow ? 2.08 : 1.98) / hHalfTan : camCfg.position[2];
-    const neededZForHeight = vHalfTan > 0 ? 2.74 / vHalfTan : camCfg.position[2];
+      hHalfTan > 0 ? (isNarrow ? 1.98 : 1.92) / hHalfTan : camCfg.position[2];
+    const neededZForHeight = vHalfTan > 0 ? 2.44 / vHalfTan : camCfg.position[2];
 
     persp.position.set(
       camCfg.position[0],
@@ -365,7 +365,7 @@ export function HolographicPhone3D({
         onPointerCancel={finishDrag}
         onPointerLeave={handlePointerLeave}
         aria-label={`Interactive 3D flagship Android phone showcasing ${activeApp.name}. Drag horizontally to rotate 360 degrees.`}
-        className={`relative w-full h-[455px] sm:h-[570px] lg:h-[630px] touch-pan-y select-none ${
+        className={`relative w-full h-[490px] sm:h-[600px] lg:h-[665px] touch-pan-y select-none ${
           isDraggingUI ? "cursor-grabbing" : "cursor-grab"
         }`}
       >

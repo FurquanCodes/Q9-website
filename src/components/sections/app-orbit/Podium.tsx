@@ -41,17 +41,17 @@ const BEAM_FRAGMENT_SHADER = /* glsl */ `
 
   void main() {
     // Crisp luminous lift right above emitter, feathering organically up into the glass slab
-    float bottomFade = smoothstep(0.0, 0.08, vUv.y);
-    float topFade = 1.0 - smoothstep(0.32, 1.0, vUv.y);
+    float bottomFade = smoothstep(0.0, 0.12, vUv.y);
+    float topFade = 1.0 - smoothstep(0.24, 0.98, vUv.y);
     float verticalMask = bottomFade * topFade;
 
+    // Smooth volumetric edge feathering so beam sides dissolve seamlessly without sharp cutoffs
     float facing = abs(dot(normalize(vNormalWorld), normalize(vViewDir)));
-    // Soft outer veil + crisp glass-pillar rim sheen (echoes reference vertical reflection)
-    float radialSoft = pow(facing, 1.6);
-    float pillarRim = pow(1.0 - facing, 2.6) * 0.45 * (1.0 - vUv.y * 0.65);
+    float edgeFeather = smoothstep(0.0, 0.42, facing);
+    float radialSoft = pow(facing, 1.55) * edgeFeather;
 
     vec3 col = mix(uColor, uCoreColor, smoothstep(0.0, 0.4, 1.0 - vUv.y));
-    float alpha = verticalMask * (radialSoft * 0.85 + pillarRim) * uOpacity * uPulse;
+    float alpha = verticalMask * radialSoft * uOpacity * uPulse;
     gl_FragColor = vec4(col, alpha);
   }
 `;

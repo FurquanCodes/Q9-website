@@ -8,7 +8,7 @@ function PhoneSkeleton() {
   return (
     <div
       aria-label="Loading 3D Android phone showcase"
-      className="relative flex h-[455px] sm:h-[595px] lg:h-[655px] w-full max-w-[540px] flex-col items-center justify-center"
+      className="relative flex h-[490px] sm:h-[600px] lg:h-[665px] w-full max-w-[540px] flex-col items-center justify-center"
     >
       <div className="h-[340px] sm:h-[420px] w-[175px] sm:w-[215px] rounded-[24px] bg-gradient-to-b from-amber-200/35 via-white/75 to-orange-200/30 dark:from-[#161926] dark:via-[#11131d] dark:to-[#161926] border border-[#D4A24C]/30 shadow-lg" />
       <div className="mt-5 h-7 w-48 rounded-full bg-amber-300/30 blur-sm" />

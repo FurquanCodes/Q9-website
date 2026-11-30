@@ -166,11 +166,10 @@ const PinnedStudioNote = memo(function PinnedStudioNote({
         <span className="absolute top-[5px] left-[6px] h-[11px] w-[17px] rotate-[30deg] rounded-full bg-[#3d2109]/38 dark:bg-black/75 blur-[2.5px]" />
         {/* 3D Glossy Burnt-Orange Enamel Pinhead */}
         <span
-          className={`relative h-[14px] w-[14px] rounded-full bg-[radial-gradient(circle_at_32%_28%,#fed7aa_0%,#f97316_38%,#c2410c_78%,#7c2d12_100%)] ring-1 ring-[#7c2d12]/45 transition-shadow duration-300 ${
-            isHovered
+          className={`relative h-[14px] w-[14px] rounded-full bg-[radial-gradient(circle_at_32%_28%,#fed7aa_0%,#f97316_38%,#c2410c_78%,#7c2d12_100%)] ring-1 ring-[#7c2d12]/45 transition-shadow duration-300 ${isHovered
               ? "shadow-[0_3px_7px_rgba(234,88,12,0.45),inset_0_1px_1.5px_rgba(255,255,255,0.75)]"
               : "shadow-[0_2px_4px_rgba(0,0,0,0.38),inset_0_1px_1px_rgba(255,255,255,0.55)]"
-          }`}
+            }`}
         >
           <span className="absolute top-[2px] left-[3px] h-[3.5px] w-[3.5px] rounded-full bg-white/85" />
         </span>
@@ -267,11 +266,10 @@ const PinnedStudioNote = memo(function PinnedStudioNote({
           height="22"
           viewBox="0 0 22 22"
           aria-hidden="true"
-          className={`pointer-events-none absolute bottom-0 right-0 origin-top-left transition-transform duration-300 ease-out ${
-            isHovered && !shouldReduceMotion
+          className={`pointer-events-none absolute bottom-0 right-0 origin-top-left transition-transform duration-300 ease-out ${isHovered && !shouldReduceMotion
               ? "scale-[1.28] -translate-x-[1px] -translate-y-[1px]"
               : "scale-100"
-          }`}
+            }`}
         >
           <defs>
             <linearGradient id="q9CornerCurlLight" x1="0" y1="0" x2="1" y2="1">

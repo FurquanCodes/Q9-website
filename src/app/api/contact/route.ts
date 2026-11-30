@@ -24,8 +24,13 @@ function getTransporter(user: string, pass: string): MailTransporter {
     return cachedTransporter.transporter;
   }
   const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
     auth: { user, pass },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
   });
   cachedTransporter = { key, transporter };
   return transporter;
@@ -121,7 +126,7 @@ export async function POST(request: NextRequest) {
   }
 
   const gmailUser = process.env.GMAIL_USER?.trim();
-  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.trim();
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
   const receiverEmail =
     process.env.CONTACT_RECEIVER_EMAIL?.trim() || gmailUser || site.email;
 

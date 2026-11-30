@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import {
@@ -179,15 +179,22 @@ export function ProductsShowcase() {
 
   const categories = ["All", "Photography", "Productivity", "Utilities"];
 
-  const filteredProducts = productsList.filter((p: ProductItem) => {
-    if (activeCategory === "All") return true;
-    return p.category === activeCategory;
-  });
+  const filteredProducts = useMemo(
+    () =>
+      productsList.filter((p: ProductItem) => {
+        if (activeCategory === "All") return true;
+        return p.category === activeCategory;
+      }),
+    [activeCategory]
+  );
 
-  const shelfCategories =
-    activeCategory === "All"
-      ? ["Photography", "Productivity", "Utilities"]
-      : [activeCategory];
+  const shelfCategories = useMemo(
+    () =>
+      activeCategory === "All"
+        ? ["Photography", "Productivity", "Utilities"]
+        : [activeCategory],
+    [activeCategory]
+  );
 
   useEffect(() => {
     if (!selectedProduct) return;

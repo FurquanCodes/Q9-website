@@ -305,17 +305,28 @@ export function AppOrbit({ hasLogoSvg = false }: AppOrbitProps) {
     []
   );
 
-  // Sync responsive & hardware capability checks on resize
+  // Sync responsive & hardware capability checks on resize (rAF-throttled)
   useEffect(() => {
+    let rafId = 0;
     const checkCapabilities = () => {
+      rafId = 0;
       const narrow = window.innerWidth < 640;
-      setIsMobile(narrow);
+      setIsMobile((prev) => (prev === narrow ? prev : narrow));
       const cores = navigator.hardwareConcurrency ?? 8;
-      setIsLowEnd(narrow || cores <= 4);
+      const low = narrow || cores <= 4;
+      setIsLowEnd((prev) => (prev === low ? prev : low));
     };
 
-    window.addEventListener("resize", checkCapabilities);
-    return () => window.removeEventListener("resize", checkCapabilities);
+    const onResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(checkCapabilities);
+    };
+
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   // Pause rendering when browser tab is hidden
@@ -552,7 +563,7 @@ export function AppOrbit({ hasLogoSvg = false }: AppOrbitProps) {
           <WebGLErrorBoundary fallback={<AppOrbitFallback apps={apps} isDark={isDark} />}>
             <Canvas
               frameloop={isActive ? "always" : "demand"}
-              dpr={isMobile ? [1.25, 1.75] : [cam.dpr[0], cam.dpr[1]]}
+              dpr={isMobile ? [1, 1.5] : [cam.dpr[0], cam.dpr[1]]}
               camera={{
                 position: [cam.position[0], cam.position[1], cam.position[2]],
                 fov: cam.fov,

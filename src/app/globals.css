@@ -69,7 +69,8 @@ html {
   .animate-galaxy-float-1,
   .animate-galaxy-float-2,
   .animate-pulse-glow,
-  .animate-beam-sweep {
+  .animate-beam-sweep,
+  .q9-particle-float {
     animation: none !important;
   }
   .q9-marquee-track {
@@ -250,6 +251,23 @@ html:not(.light) .q9-card-pro:hover,
   animation: q9-pulse-glow 4s ease-in-out infinite;
 }
 
+/* GPU-composited ambient floating particle */
+@keyframes q9-particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(var(--p-drift-x, 0px), var(--p-drift-y, -24px), 0) scale(1.12);
+    opacity: 0.82;
+  }
+}
+
+.q9-particle-float {
+  will-change: transform, opacity;
+  animation: q9-particle-float var(--p-duration, 6s) ease-in-out var(--p-delay, 0s) infinite;
+}
+
 /* Shimmer beam sweep */
 @keyframes q9-beam-sweep {
   0% {
@@ -332,8 +350,8 @@ html:not(.light) .q9-card-pro:hover,
 
 @keyframes q9-hero-curtain {
   0% {
-    opacity: 0;
-    transform: translate3d(0, 108%, 0);
+    opacity: 1;
+    transform: translate3d(0, 104%, 0);
   }
   100% {
     opacity: 1;

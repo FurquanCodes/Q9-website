@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useCallback } from "react";
+import React, { useRef, useCallback, useEffect } from "react";
 import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
 import { cn } from "@/lib/utils";
 
@@ -17,37 +17,60 @@ export function SpotlightCard({
   ...props
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
-  const [isFocused, setIsFocused] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
+  const isFocusedRef = useRef(false);
+  const rafIdRef = useRef<number>(0);
+  const latestCoordsRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const shouldReduceMotion = useHydratedReducedMotion();
+
+  useEffect(() => {
+    return () => {
+      if (rafIdRef.current) {
+        window.cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, []);
+
+  const setSpotlightOpacity = useCallback((val: string) => {
+    divRef.current?.style.setProperty("--spot-opacity", val);
+  }, []);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!divRef.current || isFocused || shouldReduceMotion) return;
+      if (!divRef.current || isFocusedRef.current || shouldReduceMotion) return;
       const rect = divRef.current.getBoundingClientRect();
-      setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+      latestCoordsRef.current = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      };
+      if (rafIdRef.current) return;
+      rafIdRef.current = window.requestAnimationFrame(() => {
+        rafIdRef.current = 0;
+        const el = divRef.current;
+        if (!el) return;
+        el.style.setProperty("--spot-x", `${latestCoordsRef.current.x}px`);
+        el.style.setProperty("--spot-y", `${latestCoordsRef.current.y}px`);
+      });
     },
-    [isFocused, shouldReduceMotion]
+    [shouldReduceMotion]
   );
 
-  const handleFocus = () => {
-    setIsFocused(true);
-    setOpacity(1);
-  };
+  const handleFocus = useCallback(() => {
+    isFocusedRef.current = true;
+    setSpotlightOpacity("1");
+  }, [setSpotlightOpacity]);
 
-  const handleBlur = () => {
-    setIsFocused(false);
-    setOpacity(0);
-  };
+  const handleBlur = useCallback(() => {
+    isFocusedRef.current = false;
+    setSpotlightOpacity("0");
+  }, [setSpotlightOpacity]);
 
-  const handleMouseEnter = () => {
-    if (!shouldReduceMotion) setOpacity(1);
-  };
+  const handleMouseEnter = useCallback(() => {
+    if (!shouldReduceMotion) setSpotlightOpacity("1");
+  }, [shouldReduceMotion, setSpotlightOpacity]);
 
-  const handleMouseLeave = () => {
-    setOpacity(0);
-  };
+  const handleMouseLeave = useCallback(() => {
+    setSpotlightOpacity("0");
+  }, [setSpotlightOpacity]);
 
   const resolvedSpotlight = spotlightColor.includes("255, 255, 255")
     ? "rgba(255, 106, 0, 0.10)"
@@ -71,8 +94,8 @@ export function SpotlightCard({
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
-          opacity,
-          background: `radial-gradient(380px circle at ${position.x}px ${position.y}px, ${resolvedSpotlight}, transparent 74%)`,
+          opacity: "var(--spot-opacity, 0)",
+          background: `radial-gradient(380px circle at var(--spot-x, 0px) var(--spot-y, 0px), ${resolvedSpotlight}, transparent 74%)`,
         }}
         aria-hidden="true"
       />
@@ -81,8 +104,9 @@ export function SpotlightCard({
       <div
         className="pointer-events-none absolute -inset-px rounded-[24px] border border-transparent transition-opacity duration-300"
         style={{
-          opacity,
-          background: `radial-gradient(280px circle at ${position.x}px ${position.y}px, rgba(255, 115, 22, 0.42), transparent 70%) border-box`,
+          opacity: "var(--spot-opacity, 0)",
+          background:
+            "radial-gradient(280px circle at var(--spot-x, 0px) var(--spot-y, 0px), rgba(255, 115, 22, 0.42), transparent 70%) border-box",
           WebkitMask:
             "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor",

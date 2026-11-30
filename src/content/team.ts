@@ -25,7 +25,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "ehsan-rahim",
     name: "Ehsan Rahim",
-    role: "Marketing Director",
+    role: "Co-Founder & Marketing Director",
     department: "Growth & Market Strategy",
     bio: "Leading market expansion, user acquisition strategies, and strategic industry collaboration to connect Q9's applications with global audiences.",
     linkedin: "https://www.linkedin.com/in/ehsan-rahim-233692347/",

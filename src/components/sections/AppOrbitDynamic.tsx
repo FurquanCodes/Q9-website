@@ -66,11 +66,11 @@ export function AppOrbitDynamic(props: AppOrbitProps) {
 
     delayTimer = setTimeout(() => {
       if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-        idleId = window.requestIdleCallback(triggerLoad, { timeout: 1500 });
+        idleId = window.requestIdleCallback(triggerLoad, { timeout: 2500 });
       } else {
         triggerLoad();
       }
-    }, 750);
+    }, 2200);
 
     return () => {
       observer?.disconnect();

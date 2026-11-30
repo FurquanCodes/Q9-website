@@ -24,10 +24,9 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 interface TeamCardProps {
   member: (typeof teamMembers)[number];
-  index: number;
 }
 
-function TeamMemberCard({ member, index }: TeamCardProps) {
+function TeamMemberCard({ member }: TeamCardProps) {
   const [imageError, setImageError] = useState(false);
   const hasPhoto = Boolean(member.avatarUrl && !imageError);
 
@@ -43,7 +42,6 @@ function TeamMemberCard({ member, index }: TeamCardProps) {
             sizes="(max-width: 640px) 260px, (max-width: 1024px) 50vw, 25vw"
             className="object-cover object-[center_18%] transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03]"
             onError={() => setImageError(true)}
-            priority={index < 2}
           />
         ) : (
           <div className="relative flex h-full w-full flex-col items-center justify-center p-6">
@@ -168,9 +166,9 @@ export function TeamSection() {
           ref={mobileTrackRef}
           className="sm:hidden -mx-5 px-5 flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-pl-5 q9-no-scrollbar pb-2"
         >
-          {teamMembers.map((member, index) => (
+          {teamMembers.map((member) => (
             <div key={member.id} className="w-[260px] shrink-0 snap-start">
-              <TeamMemberCard member={member} index={index} />
+              <TeamMemberCard member={member} />
             </div>
           ))}
         </div>
@@ -179,7 +177,7 @@ export function TeamSection() {
         <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {teamMembers.map((member, index) => (
             <Reveal key={member.id} delay={0.07 * index} className="h-full">
-              <TeamMemberCard member={member} index={index} />
+              <TeamMemberCard member={member} />
             </Reveal>
           ))}
         </div>

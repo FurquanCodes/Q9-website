@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Sora } from "next/font/google";
+import { Caveat, DM_Sans, Sora } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackgroundBeams } from "@/components/ui/BackgroundBeams";
@@ -23,6 +23,13 @@ const sora = Sora({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-sora",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -89,7 +96,7 @@ export default function RootLayout({
   const professionalServiceJsonLd = generateProfessionalServiceJsonLd();
 
   return (
-    <html lang="en" className={`${dmSans.variable} ${sora.variable} light`} data-theme="light" suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${sora.variable} ${caveat.variable} light`} data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

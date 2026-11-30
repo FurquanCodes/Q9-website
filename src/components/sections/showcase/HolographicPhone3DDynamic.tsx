@@ -7,6 +7,7 @@ import type { HolographicPhone3DProps } from "./HolographicPhone3D";
 function PhoneSkeleton() {
   return (
     <div
+      role="status"
       aria-label="Loading 3D Android phone showcase"
       className="relative flex h-[490px] sm:h-[600px] lg:h-[665px] w-full max-w-[540px] flex-col items-center justify-center"
     >

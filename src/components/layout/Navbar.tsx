@@ -29,12 +29,16 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let scrollRafId = 0;
+
+    const updateScrollState = () => {
+      scrollRafId = 0;
       const currentY = Math.max(0, window.scrollY);
-      setIsScrolled(currentY > 20);
+      const nextScrolled = currentY > 20;
+      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
       if (currentY < 80) {
-        setIsHidden(false);
+        setIsHidden((prev) => (prev ? false : prev));
         lastScrollYRef.current = currentY;
         return;
       }
@@ -43,21 +47,25 @@ export function Navbar() {
       if (Math.abs(delta) < 8) return;
 
       if (delta > 8) {
-        setIsHidden(true);
+        setIsHidden((prev) => (prev ? prev : true));
       } else if (delta < -8) {
-        setIsHidden(false);
+        setIsHidden((prev) => (prev ? false : prev));
       }
 
       lastScrollYRef.current = currentY;
     };
 
+    const handleScroll = () => {
+      if (scrollRafId) return;
+      scrollRafId = window.requestAnimationFrame(updateScrollState);
+    };
+
     lastScrollYRef.current = Math.max(0, window.scrollY);
-    const rafId = window.requestAnimationFrame(() => {
-      setIsScrolled(window.scrollY > 20);
-    });
+    const initRafId = window.requestAnimationFrame(updateScrollState);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
-      window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(initRafId);
+      if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);

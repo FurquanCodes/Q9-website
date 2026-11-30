@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
@@ -35,18 +35,45 @@ function LinkedinIcon({ className }: { className?: string }) {
 export function FoundersNote() {
   const { founderNote } = homeContent;
   const [imageError, setImageError] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [spotOpacity, setSpotOpacity] = useState(0);
 
   const cardRef = useRef<HTMLDivElement>(null);
+  const rafIdRef = useRef<number>(0);
+  const latestPosRef = useRef({ x: 0, y: 0 });
   const isInView = useInView(cardRef, { once: true, amount: 0.14 });
   const isVisible = useInView(cardRef, { amount: 0.08 });
   const shouldReduceMotion = useHydratedReducedMotion();
 
+  useEffect(() => {
+    return () => {
+      if (rafIdRef.current) {
+        window.cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, []);
+
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    const el = cardRef.current;
+    if (!el || shouldReduceMotion) return;
+    const rect = el.getBoundingClientRect();
+    latestPosRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    if (rafIdRef.current) return;
+    rafIdRef.current = window.requestAnimationFrame(() => {
+      rafIdRef.current = 0;
+      const target = cardRef.current;
+      if (!target) return;
+      target.style.setProperty("--fn-spot-x", `${latestPosRef.current.x}px`);
+      target.style.setProperty("--fn-spot-y", `${latestPosRef.current.y}px`);
+    });
+  }, [shouldReduceMotion]);
+
+  const handleMouseEnter = useCallback(() => {
+    if (!shouldReduceMotion) {
+      cardRef.current?.style.setProperty("--fn-spot-opacity", "1");
+    }
+  }, [shouldReduceMotion]);
+
+  const handleMouseLeave = useCallback(() => {
+    cardRef.current?.style.setProperty("--fn-spot-opacity", "0");
   }, []);
 
   // Split quote into the signature rule sentence + follow-up sentences for richer editorial hierarchy
@@ -74,19 +101,23 @@ export function FoundersNote() {
       {/* Ambient Floating Golden Particles (Light Mode only) */}
       <div className="dark:hidden pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {FOUNDER_PARTICLES.map((p) => (
-          <motion.span
+          <span
             key={p.id}
-            style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
-            animate={
-              isVisible
-                ? {
-                    y: shouldReduceMotion ? 0 : [0, -18, 0],
-                    opacity: [0.25, 0.85, 0.25],
-                  }
-                : { opacity: 0.25 }
+            style={
+              {
+                left: p.left,
+                top: p.top,
+                width: p.size,
+                height: p.size,
+                "--p-drift-x": "0px",
+                "--p-drift-y": "-18px",
+                "--p-duration": `${p.duration}s`,
+                "--p-delay": `${p.delay}s`,
+                animationPlayState:
+                  isVisible && !shouldReduceMotion ? "running" : "paused",
+              } as React.CSSProperties
             }
-            transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-orange-400 shadow-[0_0_10px_rgba(245,158,11,0.7)]"
+            className="q9-particle-float absolute rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-orange-400 shadow-[0_0_10px_rgba(245,158,11,0.7)]"
           />
         ))}
       </div>
@@ -114,8 +145,8 @@ export function FoundersNote() {
           <motion.div
             ref={cardRef}
             onMouseMove={handleMouseMove}
-            onMouseEnter={() => setSpotOpacity(1)}
-            onMouseLeave={() => setSpotOpacity(0)}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
             initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.965 }}
             animate={isInView ? { opacity: 1, scale: 1 } : undefined}
             transition={{ duration: shouldReduceMotion ? 0.24 : 0.48, ease: EASE_OUT_UI }}
@@ -125,8 +156,9 @@ export function FoundersNote() {
             <div
               className="pointer-events-none absolute -inset-px transition-opacity duration-300"
               style={{
-                opacity: spotOpacity,
-                background: `radial-gradient(460px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 106, 0, 0.08), transparent 72%)`,
+                opacity: "var(--fn-spot-opacity, 0)",
+                background:
+                  "radial-gradient(460px circle at var(--fn-spot-x, 0px) var(--fn-spot-y, 0px), rgba(255, 106, 0, 0.08), transparent 72%)",
               }}
               aria-hidden="true"
             />

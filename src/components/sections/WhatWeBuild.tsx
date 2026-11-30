@@ -131,19 +131,23 @@ export function WhatWeBuild() {
       {/* Ambient Floating Golden Particles (Light Mode only) */}
       <div className="dark:hidden pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {AMBIENT_DOTS.map((d) => (
-          <motion.span
+          <span
             key={d.id}
-            style={{ left: d.left, top: d.top, width: d.size, height: d.size }}
-            animate={
-              isVisible
-                ? {
-                    y: shouldReduceMotion ? 0 : [0, -20, 0],
-                    opacity: [0.25, 0.8, 0.25],
-                  }
-                : { opacity: 0.25 }
+            style={
+              {
+                left: d.left,
+                top: d.top,
+                width: d.size,
+                height: d.size,
+                "--p-drift-x": "0px",
+                "--p-drift-y": "-20px",
+                "--p-duration": `${d.duration}s`,
+                "--p-delay": `${d.delay}s`,
+                animationPlayState:
+                  isVisible && !shouldReduceMotion ? "running" : "paused",
+              } as React.CSSProperties
             }
-            transition={{ duration: d.duration, delay: d.delay, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-orange-400 shadow-[0_0_10px_rgba(245,158,11,0.65)]"
+            className="q9-particle-float absolute rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-orange-400 shadow-[0_0_10px_rgba(245,158,11,0.65)]"
           />
         ))}
       </div>

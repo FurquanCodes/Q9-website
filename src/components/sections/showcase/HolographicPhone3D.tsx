@@ -248,12 +248,21 @@ export function HolographicPhone3D({
   }, []);
 
   useEffect(() => {
+    let rafId = 0;
     const onResize = () => {
-      const cores = navigator.hardwareConcurrency ?? 8;
-      setIsLowEnd(window.innerWidth < 640 || cores <= 4);
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const cores = navigator.hardwareConcurrency ?? 8;
+        const low = window.innerWidth < 640 || cores <= 4;
+        setIsLowEnd((prev) => (prev === low ? prev : low));
+      });
     };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   useEffect(() => {
@@ -381,7 +390,7 @@ export function HolographicPhone3D({
           >
             <Canvas
               frameloop={isActive ? "always" : "demand"}
-              dpr={isLowEnd ? [1.25, 1.75] : [camCfg.dpr[0], camCfg.dpr[1]]}
+              dpr={isLowEnd ? [1, 1.5] : [camCfg.dpr[0], camCfg.dpr[1]]}
               camera={{
                 position: [
                   camCfg.position[0],

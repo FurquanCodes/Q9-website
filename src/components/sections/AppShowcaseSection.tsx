@@ -102,12 +102,11 @@ export function AppShowcaseSection() {
   const shouldReduceMotion = mounted && Boolean(prefersReducedMotion);
 
   useEffect(() => {
-    const checkViewport = () => {
-      setIsDesktop(window.innerWidth >= 1024);
-    };
-    checkViewport();
-    window.addEventListener("resize", checkViewport);
-    return () => window.removeEventListener("resize", checkViewport);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   // Curated 5 apps: SLDR, Recoverit, MiPlay, Flybot, AI Translator
@@ -216,31 +215,23 @@ export function AppShowcaseSection() {
       {/* Ambient Floating Yellowish Particles Across Showcase Stage (Light Mode only) */}
       <div className="dark:hidden pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {STAGE_YELLOW_PARTICLES.map((p) => (
-          <motion.span
+          <span
             key={p.id}
-            style={{
-              left: p.left,
-              top: p.top,
-              width: p.size,
-              height: p.size,
-            }}
-            animate={
-              isCurrentlyVisible && !shouldReduceMotion
-                ? {
-                    y: [0, -28, 0],
-                    x: [0, p.driftX, 0],
-                    opacity: [0.25, 0.85, 0.25],
-                    scale: [0.85, 1.15, 0.85],
-                  }
-                : { opacity: 0.4 }
+            style={
+              {
+                left: p.left,
+                top: p.top,
+                width: p.size,
+                height: p.size,
+                "--p-drift-x": `${p.driftX}px`,
+                "--p-drift-y": "-28px",
+                "--p-duration": `${p.duration}s`,
+                "--p-delay": `${p.delay}s`,
+                animationPlayState:
+                  isCurrentlyVisible && !shouldReduceMotion ? "running" : "paused",
+              } as React.CSSProperties
             }
-            transition={{
-              duration: p.duration,
-              delay: p.delay,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute rounded-full bg-gradient-to-br from-yellow-200 via-yellow-400 to-amber-400 shadow-[0_0_12px_rgba(250,204,21,0.75)]"
+            className="q9-particle-float absolute rounded-full bg-gradient-to-br from-yellow-200 via-yellow-400 to-amber-400 shadow-[0_0_12px_rgba(250,204,21,0.75)]"
           />
         ))}
       </div>

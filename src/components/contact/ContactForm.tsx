@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
@@ -32,6 +32,7 @@ export function ContactForm({ onSuccess, isModal = false }: ContactFormProps) {
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [feedbackMessage, setFeedbackMessage] = useState<string>("");
   const [isRateLimited, setIsRateLimited] = useState(false);
+  const rateLimitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shouldReduceMotion = useHydratedReducedMotion();
 
   useEffect(() => {
@@ -40,7 +41,12 @@ export function ContactForm({ onSuccess, isModal = false }: ContactFormProps) {
       setIsBotTimeChecked(true);
     }, 3000);
 
-    return () => clearTimeout(botTimer);
+    return () => {
+      clearTimeout(botTimer);
+      if (rateLimitTimerRef.current) {
+        clearTimeout(rateLimitTimerRef.current);
+      }
+    };
   }, []);
 
   const {
@@ -96,7 +102,10 @@ export function ContactForm({ onSuccess, isModal = false }: ContactFormProps) {
 
         // 10-second client-side rate limit
         setIsRateLimited(true);
-        setTimeout(() => {
+        if (rateLimitTimerRef.current) {
+          clearTimeout(rateLimitTimerRef.current);
+        }
+        rateLimitTimerRef.current = setTimeout(() => {
           setIsRateLimited(false);
         }, 10000);
 

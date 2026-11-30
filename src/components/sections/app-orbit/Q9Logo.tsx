@@ -141,170 +141,97 @@ function SvgExtrudedQ9({ svgPath, isDark = false }: { svgPath: string; isDark?: 
 }
 
 /**
- * Builds crisp bespoke geometric shapes for "Q", "9", and the sweeping tapered
- * gold-orange crescent swoosh around the "9" when /public/logo/q9.svg is absent.
+ * Builds the interlocking geometric "Q" (dark) and "9" (orange) 3D monogram
+ * matching the studio's signature circular + diagonal-chevron structure
+ * while preserving the existing 3D bevels, lighting, and material palette.
  */
 function ProceduralQ9Mark({ isDark = false }: { isDark?: boolean }) {
   const cfg = APP_ORBIT_CONFIG.logo;
 
-  const { qGeom, nineGeom, swooshGeom } = useMemo(() => {
-    // 1. Sleek bold geometric "Q" (ring + clean diagonal tail)
-    const qOuter = new THREE.Shape();
-    const qx = -0.39;
-    const qy = 0.02;
-    const qOuterR = 0.35;
-    const qInnerR = 0.195;
-
-    qOuter.absarc(qx, qy, qOuterR, 0, Math.PI * 2, false);
-    const qHole = new THREE.Path();
-    qHole.absarc(qx, qy, qInnerR, 0, Math.PI * 2, true);
-    qOuter.holes.push(qHole);
-
-    // Sharp diagonal Q leg cutting cleanly through the lower-right rim
-    const qTail = new THREE.Shape();
-    qTail.moveTo(qx + 0.02, qy - 0.12);
-    qTail.lineTo(qx + 0.14, qy - 0.06);
-    qTail.lineTo(qx + 0.37, qy - 0.39);
-    qTail.lineTo(qx + 0.22, qy - 0.42);
-    qTail.closePath();
-
-    const qExtrude = new THREE.ExtrudeGeometry([qOuter, qTail], {
+  const { qRingGeom, qTailGeom, nineGeom } = useMemo(() => {
+    const extrudeOpts = {
       depth: cfg.extrudeDepth,
       bevelEnabled: true,
       bevelThickness: cfg.bevelThickness,
       bevelSize: cfg.bevelSize,
       bevelSegments: cfg.bevelSegments,
       curveSegments: 64,
-    });
-    // Preserve ExtrudeGeometry's native smooth bevel normals; apply subtle slant via Matrix4
-    qExtrude.applyMatrix4(
-      new THREE.Matrix4().makeShear(0.14, 0, 0, 0, 0, 0)
-    );
+    };
 
-    // 2. Bold geometric "9" (upper ring + sweeping descending spine)
-    const nineShape = new THREE.Shape();
-    const nx = 0.33;
+    // 1. Upright geometric circular "Q" ring (left)
+    const qx = -0.34;
+    const qy = 0.07;
+    const qOuterR = 0.39;
+    const qInnerR = 0.21;
+
+    const qRingShape = new THREE.Shape();
+    qRingShape.absarc(qx, qy, qOuterR, 0, Math.PI * 2, false);
+    const qHole = new THREE.Path();
+    qHole.absarc(qx, qy, qInnerR, 0, Math.PI * 2, true);
+    qRingShape.holes.push(qHole);
+
+    const qRingExtrude = new THREE.ExtrudeGeometry(qRingShape, extrudeOpts);
+
+    // 2. Signature diagonal "Q" ribbon tail cutting from inside the Q ring down-right
+    // to meet the 9's diagonal leg at the bottom chevron vertex (0.25, -0.44)
+    const qTailShape = new THREE.Shape();
+    qTailShape.moveTo(-0.34, -0.02);
+    qTailShape.lineTo(-0.15, -0.02);
+    qTailShape.quadraticCurveTo(-0.10, -0.02, -0.07, -0.06);
+    qTailShape.lineTo(0.25, -0.44);
+    qTailShape.lineTo(0.10, -0.44);
+    qTailShape.quadraticCurveTo(0.05, -0.44, 0.02, -0.40);
+    qTailShape.closePath();
+
+    const qTailExtrude = new THREE.ExtrudeGeometry(qTailShape, extrudeOpts);
+
+    // 3. Interlocking geometric "9" (right, overlapping the Q ring, with a clearly separated
+    // circular loop and a sleek 45° diagonal stem extending down-left to (0.25, -0.44))
+    const nx = 0.343;
     const ny = 0.12;
-    const nOuterR = 0.295;
-    const nInnerR = 0.155;
+    const nOuterR = 0.33;
+    const nInnerR = 0.17;
 
-    // Outer silhouette of "9": top loop + descending curved stem
-    nineShape.moveTo(nx + nOuterR, ny);
-    nineShape.absarc(nx, ny, nOuterR, 0, Math.PI * 1.62, false);
-    // Lower curve into bottom of loop
-    nineShape.bezierCurveTo(
-      nx + 0.06,
-      ny - nOuterR + 0.01,
-      nx + 0.16,
-      ny - 0.18,
-      nx + 0.14,
-      ny - 0.24
-    );
-    // Sweep down along the inner spine of the descending leg
-    nineShape.bezierCurveTo(
-      nx + 0.07,
-      ny - 0.37,
-      nx - 0.08,
-      ny - 0.46,
-      nx - 0.25,
-      ny - 0.48
-    );
-    nineShape.lineTo(nx - 0.21, ny - 0.61);
-    // Outer spine sweep back up to right edge of loop
-    nineShape.bezierCurveTo(
-      nx + 0.04,
-      ny - 0.59,
-      nx + 0.28,
-      ny - 0.41,
-      nx + nOuterR,
-      ny - 0.06
-    );
+    const nineShape = new THREE.Shape();
+    const startAngle = -Math.PI / 4; // exact -45° tangent for a straight 45° diagonal stem
+    const endAngle = Math.PI * 1.44; // bottom of the 9 ring curves cleanly into the inner stem
+    const tangentX = nx + nOuterR * Math.cos(startAngle);
+    const tangentY = ny + nOuterR * Math.sin(startAngle);
+
+    nineShape.moveTo(tangentX, tangentY);
+    nineShape.absarc(nx, ny, nOuterR, startAngle, endAngle, false);
+    // Straight inner edge of the 9's diagonal stem (parallel to the outer edge, uniform width)
+    nineShape.lineTo(0.14, -0.33);
+    nineShape.lineTo(0.25, -0.44);
+    // Straight 45° outer edge back up-right to the circle's tangent point
+    nineShape.lineTo(tangentX, tangentY);
     nineShape.closePath();
 
     const nineHole = new THREE.Path();
     nineHole.absarc(nx, ny, nInnerR, 0, Math.PI * 2, true);
     nineShape.holes.push(nineHole);
 
-    const nineExtrude = new THREE.ExtrudeGeometry(nineShape, {
-      depth: cfg.extrudeDepth,
-      bevelEnabled: true,
-      bevelThickness: cfg.bevelThickness,
-      bevelSize: cfg.bevelSize,
-      bevelSegments: cfg.bevelSegments,
-      curveSegments: 64,
-    });
-    nineExtrude.applyMatrix4(
-      new THREE.Matrix4().makeShear(0.14, 0, 0, 0, 0, 0)
-    );
-
-    // 3. Tapered elliptical gold-orange swoosh wrapping dynamically around the "9"
-    const swooshShape = new THREE.Shape();
-    const steps = 128;
-    const startAngle = -Math.PI * 0.86;
-    const endAngle = Math.PI * 0.68;
-    const rx = 0.82;
-    const ry = 0.34;
-    const tilt = THREE.MathUtils.degToRad(26);
-    const cosT = Math.cos(tilt);
-    const sinT = Math.sin(tilt);
-    const cx = 0.08;
-    const cy = -0.02;
-
-    const toPoint = (angle: number, radialOffset: number) => {
-      const px = (rx + radialOffset) * Math.cos(angle);
-      const py = (ry + radialOffset * 0.72) * Math.sin(angle);
-      return new THREE.Vector2(
-        cx + px * cosT - py * sinT,
-        cy + px * sinT + py * cosT
-      );
-    };
-
-    const outerPts: THREE.Vector2[] = [];
-    const innerPts: THREE.Vector2[] = [];
-
-    for (let i = 0; i <= steps; i++) {
-      const u = i / steps;
-      const angle = THREE.MathUtils.lerp(startAngle, endAngle, u);
-      // Smooth taper to razor-sharp tips at both ends, thickest near the right arc
-      const taper = Math.pow(Math.sin(u * Math.PI), 0.78);
-      const halfWidth = 0.002 + 0.068 * taper;
-      outerPts.push(toPoint(angle, halfWidth));
-      innerPts.push(toPoint(angle, -halfWidth));
-    }
-
-    swooshShape.moveTo(outerPts[0].x, outerPts[0].y);
-    for (let i = 1; i < outerPts.length; i++) {
-      swooshShape.lineTo(outerPts[i].x, outerPts[i].y);
-    }
-    for (let i = innerPts.length - 1; i >= 0; i--) {
-      swooshShape.lineTo(innerPts[i].x, innerPts[i].y);
-    }
-    swooshShape.closePath();
-
-    const swooshExtrude = new THREE.ExtrudeGeometry(swooshShape, {
-      depth: cfg.extrudeDepth * 0.56,
-      bevelEnabled: false,
-      curveSegments: 64,
-    });
+    const nineExtrude = new THREE.ExtrudeGeometry(nineShape, extrudeOpts);
 
     return {
-      qGeom: qExtrude,
+      qRingGeom: qRingExtrude,
+      qTailGeom: qTailExtrude,
       nineGeom: nineExtrude,
-      swooshGeom: swooshExtrude,
     };
   }, [cfg.extrudeDepth, cfg.bevelThickness, cfg.bevelSize, cfg.bevelSegments]);
 
   useEffect(() => {
     return () => {
-      qGeom.dispose();
+      qRingGeom.dispose();
+      qTailGeom.dispose();
       nineGeom.dispose();
-      swooshGeom.dispose();
     };
-  }, [qGeom, nineGeom, swooshGeom]);
+  }, [qRingGeom, qTailGeom, nineGeom]);
 
   return (
-    <group position={[0, 0.02, cfg.zOffset]} scale={[1.05, 1.05, 1]}>
-      <mesh geometry={qGeom} renderOrder={16}>
+    <group position={[0.02, 0.03, cfg.zOffset]} scale={[1.08, 1.08, 1]}>
+      {/* Dark "Q" circular ring */}
+      <mesh geometry={qRingGeom} renderOrder={16}>
         <meshPhysicalMaterial
           color={isDark ? "#F8FAFC" : cfg.blackMaterial.color}
           emissive={isDark ? "#FFFFFF" : "#000000"}
@@ -316,7 +243,9 @@ function ProceduralQ9Mark({ isDark = false }: { isDark?: boolean }) {
           envMapIntensity={cfg.blackMaterial.envMapIntensity}
         />
       </mesh>
-      <mesh geometry={nineGeom} renderOrder={16}>
+
+      {/* Dark "Q" diagonal tail sitting slightly proud for crisp 3D overlap */}
+      <mesh geometry={qTailGeom} position={[0, 0, 0.008]} renderOrder={18}>
         <meshPhysicalMaterial
           color={isDark ? "#F8FAFC" : cfg.blackMaterial.color}
           emissive={isDark ? "#FFFFFF" : "#000000"}
@@ -328,12 +257,9 @@ function ProceduralQ9Mark({ isDark = false }: { isDark?: boolean }) {
           envMapIntensity={cfg.blackMaterial.envMapIntensity}
         />
       </mesh>
-      <mesh
-        geometry={swooshGeom}
-        position={[0, 0, 0.012]}
-        rotation={[0.06, -0.04, 0]}
-        renderOrder={17}
-      >
+
+      {/* Orange interlocking "9" overlapping the Q ring */}
+      <mesh geometry={nineGeom} position={[0, 0, 0.004]} renderOrder={17}>
         <meshPhysicalMaterial
           color={isDark ? "#FF6A00" : cfg.swooshMaterial.color}
           emissive={isDark ? "#FF6A00" : cfg.swooshMaterial.emissive}

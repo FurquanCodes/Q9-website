@@ -314,8 +314,8 @@ export function Hero() {
 
   const studioStats = [
     {
-      value: "12+",
-      label: "Published Apps",
+      value: "25+",
+      label: "Published",
       sublabel: "Android & iOS",
       icon: Smartphone,
     },

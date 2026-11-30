@@ -183,10 +183,10 @@ export async function POST(request: NextRequest) {
         <title>New Website Inquiry — ${escapeHtml(site.name)}</title>
       </head>
       <body style="margin: 0; padding: 0; background-color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0f172a;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f4f4f5; padding: 24px 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f4f4f5; padding: 12px 6px;">
           <tr>
             <td align="center">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e4e4e7; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e4e4e7;">
                 <!-- Top Brand Accent Bar -->
                 <tr>
                   <td style="height: 4px; background-color: #ff6a00; background-image: linear-gradient(90deg, #ea580c 0%, #ff6a00 55%, #f59e0b 100%); font-size: 0; line-height: 0;">&nbsp;</td>
@@ -194,28 +194,30 @@ export async function POST(request: NextRequest) {
 
                 <!-- Obsidian Brand Header -->
                 <tr>
-                  <td style="background-color: #090a0f; padding: 20px 24px;">
+                  <td style="background-color: #090a0f; padding: 16px 18px;">
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                       <tr>
                         <td valign="middle">
                           <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                              <td valign="middle" style="width: 34px; height: 34px; background-color: #ff6a00; border-radius: 9px; text-align: center; font-weight: 800; font-size: 15px; color: #ffffff; letter-spacing: -0.02em;">
-                                Q9
+                              <td valign="middle" width="32" style="width: 32px;">
+                                <div style="width: 32px; height: 32px; line-height: 32px; background-color: #ff6a00; border-radius: 8px; text-align: center; font-weight: 800; font-size: 14px; color: #ffffff; letter-spacing: -0.02em;">
+                                  Q9
+                                </div>
                               </td>
-                              <td valign="middle" style="padding-left: 12px;">
-                                <div style="font-size: 14px; font-weight: 800; color: #ffffff; letter-spacing: 0.05em; line-height: 1.2;">
+                              <td valign="middle" style="padding-left: 10px;">
+                                <div style="font-size: 13px; font-weight: 800; color: #ffffff; letter-spacing: 0.04em; line-height: 1.2; white-space: nowrap;">
                                   Q9 TECHNOLOGIES
                                 </div>
-                                <div style="font-size: 10px; font-weight: 600; color: #ff8c1a; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 2px;">
+                                <div style="font-size: 9.5px; font-weight: 600; color: #ff8c1a; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px; white-space: nowrap;">
                                   Simpler Tomorrow
                                 </div>
                               </td>
                             </tr>
                           </table>
                         </td>
-                        <td align="right" valign="middle">
-                          <span style="display: inline-block; padding: 5px 10px; border-radius: 9999px; background-color: #241710; border: 1px solid #7c2d12; color: #ff9f43; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
+                        <td align="right" valign="middle" style="padding-left: 8px;">
+                          <span style="display: inline-block; padding: 4px 9px; border-radius: 9999px; background-color: #241710; border: 1px solid #7c2d12; color: #ff9f43; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;">
                             New Inquiry
                           </span>
                         </td>
@@ -226,39 +228,47 @@ export async function POST(request: NextRequest) {
 
                 <!-- Main Body -->
                 <tr>
-                  <td style="padding: 26px 24px 22px 24px;">
-                    <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; line-height: 1.3;">
+                  <td style="padding: 20px 18px 20px 18px;">
+                    <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; line-height: 1.25;">
                       New Website Inquiry
                     </h1>
-                    <p style="margin: 6px 0 20px 0; font-size: 12px; color: #64748b;">
+                    <p style="margin: 5px 0 18px 0; font-size: 12px; color: #64748b; line-height: 1.4;">
                       Received ${escapeHtml(receivedAt)} PKT &bull; via Contact Form
                     </p>
 
-                    <!-- Sender Details Card -->
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #fafaf9; border: 1px solid #e7e5e4; border-radius: 12px; margin-bottom: 22px;">
+                    <!-- Sender Details Card (Stacked Mobile-Proof Rows) -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #fafaf9; border: 1px solid #e7e5e4; border-radius: 12px; margin-bottom: 20px;">
                       <tr>
-                        <td style="padding: 16px 18px;">
-                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size: 15px; line-height: 1.45;">
+                        <td style="padding: 4px 16px;">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                              <td style="padding: 8px 12px 8px 0; font-size: 14px; font-weight: 600; color: #64748b; width: 90px; vertical-align: top;">Name</td>
-                              <td style="padding: 8px 0; font-size: 15.5px; font-weight: 700; color: #0f172a;">${escapeHtml(safeName)}</td>
-                            </tr>
-                            <tr>
-                              <td style="padding: 8px 12px 8px 0; font-size: 14px; font-weight: 600; color: #64748b; vertical-align: top; border-top: 1px solid #f0efed;">Email</td>
-                              <td style="padding: 8px 0; font-size: 15px; border-top: 1px solid #f0efed;">
-                                <a href="mailto:${escapeHtml(safeEmail)}" style="color: #ea580c; font-weight: 600; text-decoration: none;">${escapeHtml(safeEmail)}</a>
+                              <td style="padding: 11px 0;">
+                                <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 3px;">Name</div>
+                                <div style="font-size: 15.5px; font-weight: 700; color: #0f172a; line-height: 1.35; word-break: break-word;">${escapeHtml(safeName)}</div>
                               </td>
                             </tr>
                             <tr>
-                              <td style="padding: 8px 12px 8px 0; font-size: 14px; font-weight: 600; color: #64748b; vertical-align: top; border-top: 1px solid #f0efed;">Phone</td>
-                              <td style="padding: 8px 0; font-size: 15px; border-top: 1px solid #f0efed;">${phoneHtml}</td>
+                              <td style="padding: 11px 0; border-top: 1px solid #eceae6;">
+                                <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 3px;">Email</div>
+                                <div style="font-size: 15px; line-height: 1.35; word-break: break-all;">
+                                  <a href="mailto:${escapeHtml(safeEmail)}" style="color: #ea580c; font-weight: 600; text-decoration: none;">${escapeHtml(safeEmail)}</a>
+                                </div>
+                              </td>
                             </tr>
                             <tr>
-                              <td style="padding: 8px 12px 8px 0; font-size: 14px; font-weight: 600; color: #64748b; vertical-align: top; border-top: 1px solid #f0efed;">Topic</td>
-                              <td style="padding: 8px 0; border-top: 1px solid #f0efed;">
-                                <span style="display: inline-block; padding: 3px 10px; border-radius: 6px; background-color: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; font-size: 13px; font-weight: 700;">
-                                  ${escapeHtml(safeSubject)}
-                                </span>
+                              <td style="padding: 11px 0; border-top: 1px solid #eceae6;">
+                                <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 3px;">Phone</div>
+                                <div style="font-size: 15px; line-height: 1.35;">${phoneHtml}</div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td style="padding: 11px 0; border-top: 1px solid #eceae6;">
+                                <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 5px;">Topic</div>
+                                <div>
+                                  <span style="display: inline-block; padding: 3px 10px; border-radius: 6px; background-color: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; font-size: 13px; font-weight: 700;">
+                                    ${escapeHtml(safeSubject)}
+                                  </span>
+                                </div>
                               </td>
                             </tr>
                           </table>
@@ -267,18 +277,18 @@ export async function POST(request: NextRequest) {
                     </table>
 
                     <!-- Message Label -->
-                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #64748b; margin-bottom: 8px;">
+                    <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 8px;">
                       Message
                     </div>
 
                     <!-- Message Quote Card -->
-                    <div style="background-color: #fffbf5; border: 1px solid #fde6c4; border-left: 4px solid #ea580c; border-radius: 10px; padding: 16px 18px; font-size: 15.5px; line-height: 1.65; color: #1e293b; white-space: pre-wrap;">${escapeHtml(message)}</div>
+                    <div style="background-color: #fffbf5; border: 1px solid #fde6c4; border-left: 4px solid #ea580c; border-radius: 10px; padding: 14px 16px; font-size: 15px; line-height: 1.65; color: #1e293b; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;">${escapeHtml(message)}</div>
 
                     <!-- Quick Reply Button -->
-                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top: 24px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top: 20px;">
                       <tr>
                         <td style="border-radius: 10px; background-color: #ea580c;">
-                          <a href="${escapeHtml(replyHref)}" style="display: inline-block; padding: 11px 22px; font-size: 13.5px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 10px;">
+                          <a href="${escapeHtml(replyHref)}" style="display: inline-block; padding: 11px 20px; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 10px;">
                             Reply to ${escapeHtml(safeName)} &rarr;
                           </a>
                         </td>
@@ -289,7 +299,7 @@ export async function POST(request: NextRequest) {
 
                 <!-- Footer -->
                 <tr>
-                  <td style="background-color: #fafaf9; border-top: 1px solid #e7e5e4; padding: 16px 24px; text-align: center;">
+                  <td style="background-color: #fafaf9; border-top: 1px solid #e7e5e4; padding: 14px 18px; text-align: center;">
                     <p style="margin: 0; font-size: 11.5px; color: #64748b; line-height: 1.5;">
                       <strong style="color: #0f172a;">${escapeHtml(site.name)}</strong> &bull; ${escapeHtml(site.address.line1)}, ${escapeHtml(site.address.city)}
                     </p>

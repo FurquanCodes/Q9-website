@@ -210,7 +210,7 @@ export async function POST(request: NextRequest) {
                               alt="Q9 Technologies — Simpler Tomorrow"
                               width="180"
                               height="40"
-                              style="display: block; height: 40px; width: auto; max-width: 190px; border: 0; color: #ffffff; font-size: 13px; font-weight: 700;"
+                              style="display: block; height: 40px; width: auto; max-width: 190px; border: 0; color: #090a0f; font-size: 1px; line-height: 1px;"
                             />
                           </a>
                         </td>

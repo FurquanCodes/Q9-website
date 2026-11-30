@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useHydratedReducedMotion } from "@/hooks/useHydratedReducedMotion";
-import { Quote, ArrowUpRight, Sparkles } from "lucide-react";
+import { Quote, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { homeContent } from "@/content/home";
@@ -277,7 +277,7 @@ export function FoundersNote() {
                 }}
                 className="flex-1 space-y-4 text-left"
               >
-                {/* Eyebrow Badge */}
+                {/* Editorial Eyebrow */}
                 <motion.div
                   initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
                   animate={isInView ? { opacity: 1, x: 0 } : undefined}
@@ -286,10 +286,13 @@ export function FoundersNote() {
                     delay: shouldReduceMotion ? 0 : 0.26,
                     ease: EASE_OUT_UI,
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 dark:border-white/12 bg-amber-50/75 dark:bg-white/[0.04] px-3 py-1"
+                  className="inline-flex items-center gap-2.5"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#d97706] dark:text-[#ff8533]" />
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#b45309] dark:text-[#ff8533] font-mono">
+                  <span
+                    className="h-[2px] w-6 rounded-full bg-[#d97706] dark:bg-[#ff8533]"
+                    aria-hidden="true"
+                  />
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b45309] dark:text-[#ff8533]">
                     Founder&apos;s Engineering Perspective
                   </span>
                 </motion.div>

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { contactFormSchema } from "@/lib/schema";
@@ -12,6 +14,24 @@ const RATE_LIMIT_MAX_REQUESTS = 5;
 const ipRequestLog = new Map<string, number[]>();
 
 type MailTransporter = ReturnType<typeof nodemailer.createTransport>;
+
+let cachedLogoBuffer: Buffer | null | undefined;
+
+function getLogoBuffer(): Buffer | null {
+  if (cachedLogoBuffer !== undefined) return cachedLogoBuffer;
+  try {
+    const logoPath = path.join(
+      process.cwd(),
+      "public",
+      "images",
+      "q9-logo-transparent.png"
+    );
+    cachedLogoBuffer = fs.existsSync(logoPath) ? fs.readFileSync(logoPath) : null;
+  } catch {
+    cachedLogoBuffer = null;
+  }
+  return cachedLogoBuffer;
+}
 
 let cachedTransporter: {
   key: string;
@@ -153,7 +173,10 @@ export async function POST(request: NextRequest) {
     timeZone: "Asia/Karachi",
   }).format(new Date());
   const replyHref = `mailto:${encodeURIComponent(safeEmail)}?subject=${encodeURIComponent(`Re: ${safeSubject}`)}`;
-  const logoUrl = `${site.url.replace(/\/$/, "")}/images/q9-logo-transparent.png`;
+  const logoBuffer = getLogoBuffer();
+  const logoSrc = logoBuffer
+    ? "cid:q9-logo"
+    : `${request.nextUrl.origin}/images/q9-logo-transparent.png`;
 
   const transporter = getTransporter(gmailUser, gmailAppPassword);
 
@@ -201,11 +224,11 @@ export async function POST(request: NextRequest) {
                         <td valign="middle">
                           <a href="${escapeHtml(site.url)}" style="text-decoration: none; display: inline-block;">
                             <img
-                              src="${escapeHtml(logoUrl)}"
+                              src="${escapeHtml(logoSrc)}"
                               alt="Q9 Technologies — Simpler Tomorrow"
                               width="144"
                               height="32"
-                              style="display: block; height: 32px; width: auto; max-width: 155px; border: 0;"
+                              style="display: block; height: 32px; width: auto; max-width: 155px; border: 0; color: #ffffff; font-size: 13px; font-weight: 700;"
                             />
                           </a>
                         </td>
@@ -317,6 +340,17 @@ export async function POST(request: NextRequest) {
       subject: `[Website Inquiry] ${safeSubject}`,
       text: textBody,
       html: htmlBody,
+      attachments: logoBuffer
+        ? [
+            {
+              filename: "q9-logo.png",
+              content: logoBuffer,
+              contentType: "image/png",
+              cid: "q9-logo",
+              contentDisposition: "inline",
+            },
+          ]
+        : undefined,
     });
 
     return NextResponse.json(

@@ -81,7 +81,7 @@ export const homeContent = {
   ] as FactItem[],
   founderNote: {
     quote:
-      "We build with a simple rule: never ship an app you wouldn't gladly put on your own phone. The world doesn't need another app with ten menus and push notifications every hour. We build software that gets straight to the point, works reliably offline, and respects the person holding the device.",
+      "We build with a simple rule: Never ship an app you wouldn't gladly put on your own phone. The world doesn't need another app with ten menus and push notifications every hour. We build software that gets straight to the point, works reliably offline, and respects the person holding the device.",
     author: "Nadir Abbas",
     role: "CEO & Founder",
     avatarUrl: "/images/team/nadir-abbas.jpg",
